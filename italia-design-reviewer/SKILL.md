@@ -15,7 +15,7 @@ Mandato, pubblico, contenuto o artefatto, formato, vincoli tecnici, identità au
 Fissa versione dell'artefatto, mandato e fonti. Esamina gerarchia, griglia, leggibilità, coerenza token, pertinenza immagini, varietà compositiva, contenuti, interazioni e accessibilità. Per documenti e slide renderizza tutte le pagine; per web verifica stati e viewport. Registra rilievi puntuali con evidenza, gravità interna e correzione proposta; non attribuire conformità ufficiale né modificare senza mandato.
 
 ## Protocollo di qualità e gate di verifica (adattamento AIGConsulting)
-Registrare per ciascun controllo: identificativo, versione artefatto, pagina/slide/viewport, criterio, evidenza osservata, esito PASS/FAIL/NON_VERIFICATO/NON_APPLICABILE, gravità e proposta. Non trasformare preferenze editoriali in obblighi normativi.
+Registrare per ciascun controllo: identificativo, versione artefatto, pagina/slide/viewport, criterio, evidenza osservata, esito PASS/FAIL/NON_VERIFICABILE/NON_APPLICABILE (NON_VERIFICABILE: controllo non eseguibile in questa revisione, con il motivo), gravità e proposta. Non trasformare preferenze editoriali in obblighi normativi.
 - Q01 Integrità: confronto con testo, dati e fonti autorizzati; nessuna alterazione sostanziale non richiesta.
 - Q02 Gerarchia: titolo dominante, livelli distinguibili, percorso di lettura coerente; verificare a dimensione reale.
 - Q03 Composizione: margini, griglie, allineamenti, spazi e assenza di collisioni o clipping; controllo di tutte le pagine/slide.
