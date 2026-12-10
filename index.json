@@ -1,0 +1,69 @@
+{
+  "version": "0.1.0",
+  "skills": [
+    {
+      "name": "italia-design-orchestrator",
+      "path": "italia-design-orchestrator/SKILL.md"
+    },
+    {
+      "name": "italia-design-system",
+      "path": "italia-design-system/SKILL.md"
+    },
+    {
+      "name": "italia-web-designer",
+      "path": "italia-web-designer/SKILL.md"
+    },
+    {
+      "name": "italia-app-designer",
+      "path": "italia-app-designer/SKILL.md"
+    },
+    {
+      "name": "italia-ui-components",
+      "path": "italia-ui-components/SKILL.md"
+    },
+    {
+      "name": "italia-document-designer",
+      "path": "italia-document-designer/SKILL.md"
+    },
+    {
+      "name": "italia-presentation-designer",
+      "path": "italia-presentation-designer/SKILL.md"
+    },
+    {
+      "name": "italia-infographic-designer",
+      "path": "italia-infographic-designer/SKILL.md"
+    },
+    {
+      "name": "italia-data-visualization",
+      "path": "italia-data-visualization/SKILL.md"
+    },
+    {
+      "name": "italia-visual-communication",
+      "path": "italia-visual-communication/SKILL.md"
+    },
+    {
+      "name": "italia-conversational-ui",
+      "path": "italia-conversational-ui/SKILL.md"
+    },
+    {
+      "name": "italia-ai-assistant-designer",
+      "path": "italia-ai-assistant-designer/SKILL.md"
+    },
+    {
+      "name": "italia-content-design",
+      "path": "italia-content-design/SKILL.md"
+    },
+    {
+      "name": "italia-accessibility",
+      "path": "italia-accessibility/SKILL.md"
+    },
+    {
+      "name": "italia-responsive-design",
+      "path": "italia-responsive-design/SKILL.md"
+    },
+    {
+      "name": "italia-design-reviewer",
+      "path": "italia-design-reviewer/SKILL.md"
+    }
+  ]
+}
