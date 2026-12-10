@@ -35,3 +35,6 @@ Copiare le cartelle degli skill nella directory supportata dal client, ad esempi
 - [Fondamenti](https://designers.italia.it/design-system/fondamenti/)
 - [Visualizzazione dati](https://designers.italia.it/design-system/fondamenti/visualizzazione-dati/)
 - [Profilo assistente virtuale](https://designers.italia.it/risorse-per-progettare/progettare/contenuti-e-linguaggio/crea-il-profilo-di-un-assistente-virtuale/)
+
+## Stati ed esiti
+Le sigle di stato seguono il [vocabolario comune](https://github.com/aigconsulting/skills-core/blob/main/status-vocabulary.md) (bozza 0.1.0). Controllo: `python3 <skills-core>/scripts/check_status_vocabulary.py .`
