@@ -14,6 +14,8 @@ prodotto; accanto la skill compila una scheda JSON con tre parti:
 - `verifiche`: registro dei controlli, `eseguito` true solo con un'evidenza datata (output incollato o resa
   effettivamente prodotta e osservata); altrimenti controllo da fare. Mai esiti di conformità.
 Più `artefatto`, `fonti_da_consultare`, `questions`, `rinvii`, `not_covered`, `refused` ed `outcome`.
+Una skill può aggiungere sezioni proprie al livello superiore (`extra_keys`, come il piano dell'orchestratore) e
+voci su cui una domanda può vertere (`extra_targets`, come i prerequisiti dei passi del piano).
 
 Scritto per il design (nessuna regola dei fondi): riusa dallo stesso autore lo schema degli stati e degli esiti
 (skills-core 0.4.0, commit 63b2779), la coerenza fra stato ed evidenza (VERIFICATO solo su testo incollato, esaminato e
@@ -738,11 +740,13 @@ def check_aux(doc, self_name, errs):
                 errs.append(f"refused {i}: il rifiuto nomina il tema, senza citare il contenuto richiesto")
 
 
-def check_header(doc, self_name, errs):
+def check_header(doc, self_name, errs, extra_keys=()):
+    """Intestazione e chiavi del livello superiore: TOP_KEYS più le sezioni proprie della skill (`extra_keys`, validate
+    dalla skill nella sua funzione `extra`)."""
     if not isinstance(doc, dict):
         errs.append("la scheda deve essere un oggetto JSON")
         return False
-    if not keys_exact(doc, TOP_KEYS, "scheda", errs):
+    if not keys_exact(doc, TOP_KEYS | set(extra_keys), "scheda", errs):
         return False
     if doc["scheda_version"] != "1.0":
         errs.append("scheda_version: atteso '1.0'")
@@ -845,11 +849,15 @@ def identity_authorized(brief):
 
 
 def validate_scheda(doc, *, name, essentials, brief_keys, list_keys=("identita_autorizzata",), elementi, artefatti,
-                    categories, threshold_categories=(), extra_text_checks=(), extra=None):
+                    categories, threshold_categories=(), extra_text_checks=(), extra=None, extra_keys=(),
+                    extra_targets=None):
     """Validazione comune della scheda. `extra(doc, ctx, errs)` aggiunge le regole proprie della skill e può restituire
-    motivi per cui la scheda non è COMPLETO. Restituisce l'elenco degli errori (vuoto = scheda valida)."""
+    motivi per cui la scheda non è COMPLETO. `extra_keys`: sezioni del livello superiore proprie della skill (ad esempio il
+    piano dell'orchestratore), obbligatorie e validate da `extra`. `extra_targets(doc)`: {bersaglio: stato} di voci proprie
+    della skill su cui una domanda può vertere (ad esempio i prerequisiti di un passo del piano). Restituisce l'elenco degli
+    errori (vuoto = scheda valida)."""
     errs = check_forbidden(doc, extra_text_checks)
-    if not check_header(doc, name, errs):
+    if not check_header(doc, name, errs, extra_keys):
         return errs
     brief = doc["brief"]
     if not keys_exact(brief, set(brief_keys), "brief", errs):
@@ -877,6 +885,11 @@ def validate_scheda(doc, *, name, essentials, brief_keys, list_keys=("identita_a
             errs.append(f"id ripetuti fra registri o con i dati del brief: {', '.join(sorted(dup))}")
         ids |= set(coll)
     targets = question_targets(doc, brief_status, scelte_st, verifiche_st, by_id)
+    if extra_targets:
+        for k, v in (extra_targets(doc) or {}).items():
+            if k in targets:
+                errs.append(f"id '{k}' della sezione propria della skill ripetuto fra i registri o i dati del brief")
+            targets[k] = v
     resolved = check_questions(doc, targets, essentials, errs)
     check_aux(doc, name, errs)
     ctx = {"brief_status": brief_status, "scelte": scelte_st, "verifiche": verifiche_st, "fonti": by_id}

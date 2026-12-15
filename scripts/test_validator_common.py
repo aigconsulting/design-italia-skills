@@ -287,5 +287,36 @@ class Repo(unittest.TestCase):
             self.assertIn("Stato: non ancora eseguiti con un agente isolato", tc, name)
 
 
+class SezioniProprie(unittest.TestCase):
+    """Sezioni del livello superiore e bersagli delle domande propri di una skill (extra_keys, extra_targets)."""
+
+    def setUp(self):
+        d, v, ex = pilot_skills()["italia-conversational-ui"]
+        self.mod = load_validator(d, v)
+        self.doc = json.loads(ex.read_text(encoding="utf-8"))
+
+    def run_with(self, doc, **kw):
+        m = self.mod
+        return vc.validate_scheda(doc, name=m.SELF, essentials=m.ESSENZIALI, brief_keys=m.BRIEF, elementi=m.ELEMENTI,
+                                  artefatti=m.ARTEFATTI, categories=m.FONTI, extra=m.extra, **kw)
+
+    def test_extra_key_required_and_allowed(self):
+        self.assertEqual(self.run_with(self.doc), [])
+        self.assertTrue(any("chiavi mancanti: piano" in e for e in self.run_with(self.doc, extra_keys=("piano",))))
+        doc = dict(self.doc, piano=[])
+        self.assertEqual(self.run_with(doc, extra_keys=("piano",)), [])
+        self.assertTrue(any("chiavi non ammesse: piano" in e for e in self.run_with(doc)))
+
+    def test_extra_targets_for_questions(self):
+        doc = copy.deepcopy(self.doc)
+        doc["outcome"], doc["outcome_reason"] = "PARZIALE", "resta aperto un prerequisito di un passo"
+        doc["questions"] = [{"id": "q1", "text": "Chi userà il servizio del secondo passo?", "resolves": "p2.pubblico"}]
+        self.assertTrue(any("resolves 'p2.pubblico'" in e for e in self.run_with(doc)))
+        self.assertEqual(self.run_with(doc, extra_targets=lambda d: {"p2.pubblico": "MANCANTE"}), [])
+        self.assertTrue(any("resolves 'p2.pubblico' ha stato DICHIARATO" in e
+                            for e in self.run_with(doc, extra_targets=lambda d: {"p2.pubblico": "DICHIARATO"})))
+        self.assertTrue(any("ripetuto" in e for e in self.run_with(doc, extra_targets=lambda d: {"mandato": "MANCANTE"})))
+
+
 if __name__ == "__main__":
     unittest.main(verbosity=1)
