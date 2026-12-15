@@ -159,7 +159,18 @@
     },
     {
       "name": "italia-ai-assistant-designer",
-      "path": "italia-ai-assistant-designer/SKILL.md"
+      "path": "italia-ai-assistant-designer/SKILL.md",
+      "version": "067fef65f881",
+      "files": [
+        "SKILL.md",
+        "references/ai-assistant-designer-template.md",
+        "references/example-ai-assistant-designer.json",
+        "references/test-cases.md",
+        "scripts/check_skill.py",
+        "scripts/test_ai_assistant_designer.py",
+        "scripts/validate_ai_assistant_designer.py",
+        "scripts/validator_common.py"
+      ]
     },
     {
       "name": "italia-content-design",
