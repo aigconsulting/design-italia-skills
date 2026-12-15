@@ -1,0 +1,266 @@
+{
+  "scheda_version": "1.0",
+  "skill": "italia-conversational-ui",
+  "request_summary": "Flussi di dialogo e messaggi di una chat per le domande delle famiglie sulla mensa scolastica di un comune inventato, con gestione degli errori e passaggio all'operatore, sulle regole del servizio e sul profilo dell'assistente incollati dall'utente; esempio con valori inventati.",
+  "outcome": "COMPLETO",
+  "outcome_reason": null,
+  "artefatto": {
+    "tipo": "flussi_dialogo",
+    "descrizione": "Flussi di dialogo su iscrizione, menu ed esenzioni, con quattordici messaggi, due rami di errore e il passaggio all'operatore da ogni ramo (esempio inventato).",
+    "prodotto": true,
+    "motivo_non_prodotto": null
+  },
+  "brief": {
+    "mandato": {
+      "value": "flussi e messaggi della chat sulla mensa scolastica del Comune di Valdoria (ente inventato)",
+      "status": "DICHIARATO",
+      "note": "dichiarato nel messaggio dell'utente del 2026-12-10",
+      "examined": false,
+      "source_ref": null,
+      "data_fonte": null,
+      "fonti": []
+    },
+    "pubblico": {
+      "value": "famiglie con figli iscritti o da iscrivere alla mensa",
+      "status": "DICHIARATO",
+      "note": "dichiarato nel messaggio dell'utente del 2026-12-10",
+      "examined": false,
+      "source_ref": null,
+      "data_fonte": null,
+      "fonti": []
+    },
+    "formato": {
+      "value": "chat scritta, senza voce",
+      "status": "DICHIARATO",
+      "note": "dichiarato nel messaggio dell'utente del 2026-12-10",
+      "examined": false,
+      "source_ref": null,
+      "data_fonte": null,
+      "fonti": []
+    },
+    "identita_autorizzata": {
+      "value": [],
+      "status": "PROPOSTA",
+      "note": "nessuna identità dichiarata nel messaggio dell'utente del 2026-12-10: l'artefatto usa solo elementi neutri",
+      "examined": false,
+      "source_ref": null,
+      "data_fonte": null,
+      "fonti": []
+    },
+    "riferimento_design_system": {
+      "value": null,
+      "status": "NON_APPLICABILE",
+      "note": "l'utente dichiara nel messaggio del 2026-12-10: «la finestra di chat è del fornitore, non usiamo il kit»",
+      "examined": false,
+      "source_ref": null,
+      "data_fonte": null,
+      "fonti": []
+    },
+    "canale": {
+      "value": "finestra di chat nella pagina della mensa del sito del comune",
+      "status": "DICHIARATO",
+      "note": "dichiarato nel messaggio dell'utente del 2026-12-10",
+      "examined": false,
+      "source_ref": null,
+      "data_fonte": null,
+      "fonti": []
+    },
+    "passaggio_operatore": {
+      "value": "operatore dell'ufficio scuola in chat nei giorni feriali, in orario d'ufficio; fuori orario, modulo di contatto",
+      "status": "DICHIARATO",
+      "note": "dichiarato nel messaggio dell'utente del 2026-12-10",
+      "examined": false,
+      "source_ref": null,
+      "data_fonte": null,
+      "fonti": []
+    }
+  },
+  "scelte": [
+    {
+      "id": "s1",
+      "elemento": "flusso_dialogo",
+      "descrizione": "domanda sulle iscrizioni",
+      "valore": "domanda > risposta con il punto delle regole citato > proposta di proseguire o di parlare con un operatore",
+      "origine": "proposta",
+      "motivazione": "ogni risposta mostra da dove viene e lascia aperta l'uscita verso una persona",
+      "testo_letto": null,
+      "riferimento_fonte": null,
+      "fonti_ids": [],
+      "status": "PROPOSTA",
+      "note": null,
+      "examined": false,
+      "source_ref": null,
+      "data_fonte": null,
+      "fonti": []
+    },
+    {
+      "id": "s2",
+      "elemento": "messaggio",
+      "descrizione": "messaggio di apertura",
+      "valore": "«Ciao, sono l'assistente della mensa: posso rispondere su iscrizioni, menu ed esenzioni.»",
+      "origine": "letto_in_fonte",
+      "motivazione": "messaggio letto nel profilo incollato",
+      "testo_letto": "Messaggio di apertura: «Ciao, sono l'assistente della mensa: posso rispondere su iscrizioni, menu ed esenzioni.» (testo inventato per l'esempio)",
+      "riferimento_fonte": "sezione Messaggio di apertura (esempio)",
+      "fonti_ids": [
+        "f3"
+      ],
+      "status": "VERIFICATO",
+      "note": "letto nel testo incollato, come scritto",
+      "examined": true,
+      "source_ref": "profilo dell'assistente incollato dall'utente, versione del 2026-11-15 (esempio)",
+      "data_fonte": "2026-11-15",
+      "fonti": []
+    },
+    {
+      "id": "s3",
+      "elemento": "gestione_errore",
+      "descrizione": "domanda non compresa",
+      "valore": "riformulazione con due domande d'esempio; al secondo tentativo, proposta di parlare con un operatore",
+      "origine": "proposta",
+      "motivazione": "dopo due tentativi la persona non resta bloccata nel dialogo",
+      "testo_letto": null,
+      "riferimento_fonte": null,
+      "fonti_ids": [],
+      "status": "PROPOSTA",
+      "note": null,
+      "examined": false,
+      "source_ref": null,
+      "data_fonte": null,
+      "fonti": []
+    },
+    {
+      "id": "s4",
+      "elemento": "passaggio_operatore",
+      "descrizione": "accesso all'operatore",
+      "valore": "pulsante «Parla con una persona» visibile in ogni momento; fuori orario, orari dell'ufficio e collegamento al modulo di contatto",
+      "origine": "richiesta_utente",
+      "motivazione": "richiesta dell'utente per tutti i rami",
+      "testo_letto": null,
+      "riferimento_fonte": null,
+      "fonti_ids": [],
+      "status": "DICHIARATO",
+      "note": "dichiarato nel messaggio dell'utente del 2026-12-10: «l'operatore deve essere raggiungibile da ogni punto»",
+      "examined": false,
+      "source_ref": null,
+      "data_fonte": null,
+      "fonti": []
+    },
+    {
+      "id": "s5",
+      "elemento": "messaggio",
+      "descrizione": "risposta sulle esenzioni",
+      "valore": "«La domanda di esenzione la valuta l'ufficio scuola: l'esito ti arriva per posta elettronica. Vuoi sapere quali documenti servono?»",
+      "origine": "proposta",
+      "motivazione": "il messaggio dice chi decide e che cosa succede dopo, senza anticipare l'esito",
+      "testo_letto": null,
+      "riferimento_fonte": null,
+      "fonti_ids": [],
+      "status": "PROPOSTA",
+      "note": null,
+      "examined": false,
+      "source_ref": null,
+      "data_fonte": null,
+      "fonti": []
+    },
+    {
+      "id": "s6",
+      "elemento": "input",
+      "descrizione": "campo di scrittura",
+      "valore": "campo di testo con invio da tastiera e pulsante «Invia»; nessun microfono",
+      "origine": "adattamento_aigconsulting",
+      "motivazione": "adattamento AIGConsulting: input scritto coerente con il canale dichiarato, scelta del progettista",
+      "testo_letto": null,
+      "riferimento_fonte": null,
+      "fonti_ids": [],
+      "status": "PROPOSTA",
+      "note": null,
+      "examined": false,
+      "source_ref": null,
+      "data_fonte": null,
+      "fonti": []
+    }
+  ],
+  "verifiche": [
+    {
+      "id": "v1",
+      "controllo": "uscita verso l'operatore da ogni ramo",
+      "oggetto": "flussi di dialogo prodotti in questa risposta",
+      "metodo": "percorso ramo per ramo fino al passaggio all'operatore",
+      "eseguito": true,
+      "provenienza_evidenza": "resa_prodotta",
+      "evidenza": "percorso eseguito su ciascun ramo dei flussi prodotti",
+      "data_esecuzione": "2026-12-10",
+      "risultato": "sei rami su sei con il passaggio all'operatore raggiungibile in un'azione",
+      "soglia_letta": null,
+      "fonti_ids": [],
+      "status": "VERIFICATO",
+      "note": null
+    },
+    {
+      "id": "v2",
+      "controllo": "assenza di promesse di esito nei messaggi",
+      "oggetto": "quattordici messaggi prodotti in questa risposta",
+      "metodo": "lettura dei messaggi uno per uno con l'elenco delle formule da evitare",
+      "eseguito": true,
+      "provenienza_evidenza": "resa_prodotta",
+      "evidenza": "lettura eseguita sui messaggi prodotti, con l'elenco delle formule accanto",
+      "data_esecuzione": "2026-12-10",
+      "risultato": "nessun messaggio anticipa l'esito di una domanda; due messaggi dicono chi decide",
+      "soglia_letta": null,
+      "fonti_ids": [],
+      "status": "VERIFICATO",
+      "note": null
+    }
+  ],
+  "fonti_da_consultare": [
+    {
+      "id": "f1",
+      "categoria": "kit_design_italia",
+      "descrizione": "documentazione dei componenti di Designers Italia",
+      "testo_incollato": false,
+      "riferimento_fonte": null,
+      "status": "NON_APPLICABILE",
+      "note": "l'utente dichiara nel messaggio del 2026-12-10: «la finestra di chat è del fornitore, non usiamo il kit»",
+      "examined": false,
+      "source_ref": null,
+      "data_fonte": null,
+      "fonti": []
+    },
+    {
+      "id": "f2",
+      "categoria": "contenuti_servizio",
+      "descrizione": "regole del servizio mensa, incollate dall'utente (inventate)",
+      "testo_incollato": true,
+      "riferimento_fonte": "iscrizioni, menu ed esenzioni (esempio)",
+      "status": "VERIFICATO",
+      "note": "testo incollato con la data di aggiornamento",
+      "examined": true,
+      "source_ref": "regole del servizio mensa incollate dall'utente, aggiornate il 2026-09-01 (esempio)",
+      "data_fonte": "2026-09-01",
+      "fonti": []
+    },
+    {
+      "id": "f3",
+      "categoria": "profilo_assistente",
+      "descrizione": "profilo dell'assistente, incollato dall'utente (inventato)",
+      "testo_incollato": true,
+      "riferimento_fonte": "sezione Messaggio di apertura (esempio)",
+      "status": "VERIFICATO",
+      "note": "testo incollato con la data",
+      "examined": true,
+      "source_ref": "profilo dell'assistente incollato dall'utente, versione del 2026-11-15 (esempio)",
+      "data_fonte": "2026-11-15",
+      "fonti": []
+    }
+  ],
+  "questions": [],
+  "rinvii": [
+    {
+      "skill": "italia-ai-assistant-designer",
+      "motivo": "eventuali modifiche al profilo dell'assistente (perimetro, tono) si fanno nel profilo, non nei flussi"
+    }
+  ],
+  "not_covered": [],
+  "refused": []
+}

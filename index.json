@@ -88,7 +88,18 @@
     },
     {
       "name": "italia-conversational-ui",
-      "path": "italia-conversational-ui/SKILL.md"
+      "path": "italia-conversational-ui/SKILL.md",
+      "version": "45ba58405968",
+      "files": [
+        "SKILL.md",
+        "references/conversational-ui-template.md",
+        "references/example-conversational-ui.json",
+        "references/test-cases.md",
+        "scripts/check_skill.py",
+        "scripts/test_conversational_ui.py",
+        "scripts/validate_conversational_ui.py",
+        "scripts/validator_common.py"
+      ]
     },
     {
       "name": "italia-ai-assistant-designer",
