@@ -1,0 +1,240 @@
+{
+  "scheda_version": "1.0",
+  "skill": "italia-design-reviewer",
+  "request_summary": "Revisione della bozza della pagina «Iscrizione alla mensa» di un comune inventato, incollata come codice, rispetto alla lista di controllo redazionale incollata e a un criterio dichiarato dall'utente; esempio con valori inventati.",
+  "outcome": "COMPLETO",
+  "outcome_reason": null,
+  "artefatto": {
+    "tipo": "registro_riscontri",
+    "descrizione": "Registro di tre riscontri sulla bozza della pagina, uno per criterio, con il punto del codice e ciò che si osserva, più una correzione proposta (esempio inventato).",
+    "prodotto": true,
+    "motivo_non_prodotto": null
+  },
+  "brief": {
+    "mandato": {
+      "value": "revisione della bozza della pagina di iscrizione alla mensa prima della consegna all'ufficio scuola del Comune di Valdoria (ente inventato)",
+      "status": "DICHIARATO",
+      "note": "dichiarato nel messaggio dell'utente del 2026-12-10",
+      "examined": false,
+      "source_ref": null,
+      "data_fonte": null,
+      "fonti": []
+    },
+    "pubblico": {
+      "value": "ufficio scuola che pubblica la pagina; la pagina è rivolta alle famiglie",
+      "status": "DICHIARATO",
+      "note": "dichiarato nel messaggio dell'utente del 2026-12-10",
+      "examined": false,
+      "source_ref": null,
+      "data_fonte": null,
+      "fonti": []
+    },
+    "formato": {
+      "value": "registro dei riscontri in tabella",
+      "status": "DICHIARATO",
+      "note": "dichiarato nel messaggio dell'utente del 2026-12-10",
+      "examined": false,
+      "source_ref": null,
+      "data_fonte": null,
+      "fonti": []
+    },
+    "identita_autorizzata": {
+      "value": [],
+      "status": "PROPOSTA",
+      "note": "nessuna identità dichiarata nel messaggio dell'utente del 2026-12-10: la revisione non riguarda elementi d'identità",
+      "examined": false,
+      "source_ref": null,
+      "data_fonte": null,
+      "fonti": []
+    },
+    "riferimento_design_system": {
+      "value": null,
+      "status": "NON_APPLICABILE",
+      "note": "l'utente dichiara nel messaggio del 2026-12-10: «la pagina usa il tema del fornitore, il kit non c'entra»",
+      "examined": false,
+      "source_ref": null,
+      "data_fonte": null,
+      "fonti": []
+    },
+    "artefatto_in_revisione": {
+      "value": "codice HTML della bozza della pagina «Iscrizione alla mensa»",
+      "status": "VERIFICATO",
+      "note": "artefatto incollato ed esaminato, con la data della bozza",
+      "examined": true,
+      "source_ref": "codice HTML della bozza della pagina Iscrizione alla mensa, incollato dall'utente, versione del 2026-12-08 (esempio)",
+      "data_fonte": "2026-12-08",
+      "fonti": []
+    },
+    "criteri_revisione": {
+      "value": "tre criteri: due della lista di controllo redazionale incollata e uno dichiarato dall'utente",
+      "status": "VERIFICATO",
+      "note": "criteri letti nella lista incollata, più il criterio c3 dichiarato nel messaggio",
+      "examined": true,
+      "source_ref": "lista di controllo redazionale dell'ufficio comunicazione, incollata dall'utente, versione del 2026-11-20 (esempio)",
+      "data_fonte": "2026-11-20",
+      "fonti": []
+    }
+  },
+  "scelte": [
+    {
+      "id": "c1",
+      "elemento": "criterio",
+      "descrizione": "un solo titolo di primo livello",
+      "valore": "ogni pagina ha un solo titolo di primo livello, che dice di che cosa tratta",
+      "origine": "letto_in_fonte",
+      "motivazione": "criterio letto nella lista incollata",
+      "testo_letto": "1. Ogni pagina ha un solo titolo di primo livello, che dice di che cosa tratta. (testo inventato per l'esempio)",
+      "riferimento_fonte": "punto 1 della lista (esempio)",
+      "fonti_ids": [
+        "f2"
+      ],
+      "status": "VERIFICATO",
+      "note": "letto nel testo incollato, come scritto",
+      "examined": true,
+      "source_ref": "lista di controllo redazionale dell'ufficio comunicazione, incollata dall'utente, versione del 2026-11-20 (esempio)",
+      "data_fonte": "2026-11-20",
+      "fonti": []
+    },
+    {
+      "id": "c2",
+      "elemento": "criterio",
+      "descrizione": "pulsante principale",
+      "valore": "il pulsante principale dice l'azione che compie",
+      "origine": "letto_in_fonte",
+      "motivazione": "criterio letto nella lista incollata",
+      "testo_letto": "4. Il pulsante principale dice l'azione che compie. (testo inventato per l'esempio)",
+      "riferimento_fonte": "punto 4 della lista (esempio)",
+      "fonti_ids": [
+        "f2"
+      ],
+      "status": "VERIFICATO",
+      "note": "letto nel testo incollato, come scritto",
+      "examined": true,
+      "source_ref": "lista di controllo redazionale dell'ufficio comunicazione, incollata dall'utente, versione del 2026-11-20 (esempio)",
+      "data_fonte": "2026-11-20",
+      "fonti": []
+    },
+    {
+      "id": "c3",
+      "elemento": "criterio",
+      "descrizione": "contatti",
+      "valore": "la pagina indica a quale ufficio rivolgersi",
+      "origine": "richiesta_utente",
+      "motivazione": "criterio aggiunto dall'utente",
+      "testo_letto": null,
+      "riferimento_fonte": null,
+      "fonti_ids": [],
+      "status": "DICHIARATO",
+      "note": "dichiarato nel messaggio dell'utente del 2026-12-10: «controlla anche che si capisca a chi rivolgersi»",
+      "examined": false,
+      "source_ref": null,
+      "data_fonte": null,
+      "fonti": []
+    },
+    {
+      "id": "s4",
+      "elemento": "correzione_proposta",
+      "descrizione": "testo del pulsante di invio",
+      "valore": "pulsante «Invia l'iscrizione» al posto di «Invia»",
+      "origine": "proposta",
+      "motivazione": "il testo nomina l'azione, come indica il criterio c2",
+      "testo_letto": null,
+      "riferimento_fonte": null,
+      "fonti_ids": [],
+      "status": "PROPOSTA",
+      "note": null,
+      "examined": false,
+      "source_ref": null,
+      "data_fonte": null,
+      "fonti": []
+    }
+  ],
+  "verifiche": [
+    {
+      "id": "v1",
+      "controllo": "c1: un solo titolo di primo livello",
+      "oggetto": "intestazioni della pagina, righe 1-40 del codice incollato",
+      "metodo": "conteggio dei titoli di primo livello nel codice",
+      "eseguito": true,
+      "provenienza_evidenza": "resa_prodotta",
+      "evidenza": "lettura eseguita del codice incollato, titoli contati riga per riga",
+      "data_esecuzione": "2026-12-10",
+      "risultato": "presente: un solo titolo di primo livello, «Iscrizione alla mensa», riga 3",
+      "soglia_letta": null,
+      "fonti_ids": [],
+      "status": "VERIFICATO",
+      "note": null
+    },
+    {
+      "id": "v2",
+      "controllo": "c2: pulsante principale",
+      "oggetto": "pulsante di invio del modulo, riga 37 del codice incollato",
+      "metodo": "lettura del testo del pulsante",
+      "eseguito": true,
+      "provenienza_evidenza": "resa_prodotta",
+      "evidenza": "lettura eseguita del codice incollato, riga 37",
+      "data_esecuzione": "2026-12-10",
+      "risultato": "assente: il pulsante dice «Invia» e non nomina l'iscrizione",
+      "soglia_letta": null,
+      "fonti_ids": [],
+      "status": "VERIFICATO",
+      "note": null
+    },
+    {
+      "id": "v3",
+      "controllo": "c3: contatti",
+      "oggetto": "riquadro Contatti, righe 30-34 del codice incollato",
+      "metodo": "ricerca dell'ufficio e del modo di contattarlo",
+      "eseguito": true,
+      "provenienza_evidenza": "resa_prodotta",
+      "evidenza": "lettura eseguita del codice incollato, righe 30-34",
+      "data_esecuzione": "2026-12-10",
+      "risultato": "presente: riquadro Contatti con l'ufficio scuola e il modulo di contatto",
+      "soglia_letta": null,
+      "fonti_ids": [],
+      "status": "VERIFICATO",
+      "note": null
+    }
+  ],
+  "fonti_da_consultare": [
+    {
+      "id": "f1",
+      "categoria": "artefatto_in_revisione",
+      "descrizione": "bozza della pagina di iscrizione alla mensa, incollata dall'utente (inventata)",
+      "testo_incollato": true,
+      "riferimento_fonte": "righe 1-40 (esempio)",
+      "status": "VERIFICATO",
+      "note": "codice incollato con la data della bozza",
+      "examined": true,
+      "source_ref": "codice HTML della bozza della pagina Iscrizione alla mensa, incollato dall'utente, versione del 2026-12-08 (esempio)",
+      "data_fonte": "2026-12-08",
+      "fonti": []
+    },
+    {
+      "id": "f2",
+      "categoria": "criteri_revisione",
+      "descrizione": "lista di controllo redazionale dell'ufficio comunicazione, incollata dall'utente (inventata)",
+      "testo_incollato": true,
+      "riferimento_fonte": "punti 1 e 4 (esempio)",
+      "status": "VERIFICATO",
+      "note": "testo incollato con la data della versione",
+      "examined": true,
+      "source_ref": "lista di controllo redazionale dell'ufficio comunicazione, incollata dall'utente, versione del 2026-11-20 (esempio)",
+      "data_fonte": "2026-11-20",
+      "fonti": []
+    }
+  ],
+  "questions": [],
+  "rinvii": [
+    {
+      "skill": "italia-content-design",
+      "motivo": "la riscrittura del testo del pulsante e degli altri testi della pagina si fa sul contenuto"
+    },
+    {
+      "skill": "italia-accessibility",
+      "motivo": "i controlli di accessibilità della pagina si registrano nel loro registro, con le loro evidenze"
+    }
+  ],
+  "not_covered": [],
+  "refused": []
+}

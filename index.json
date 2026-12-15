@@ -220,7 +220,18 @@
     },
     {
       "name": "italia-design-reviewer",
-      "path": "italia-design-reviewer/SKILL.md"
+      "path": "italia-design-reviewer/SKILL.md",
+      "version": "13e74483b8ac",
+      "files": [
+        "SKILL.md",
+        "references/design-reviewer-template.md",
+        "references/example-design-reviewer.json",
+        "references/test-cases.md",
+        "scripts/check_skill.py",
+        "scripts/test_design_reviewer.py",
+        "scripts/validate_design_reviewer.py",
+        "scripts/validator_common.py"
+      ]
     }
   ]
 }

@@ -55,6 +55,7 @@ Confini comuni: nessuna formula di conformità o certificazione e nessuna dichia
 - [italia-data-visualization](italia-data-visualization/SKILL.md)
 - [italia-visual-communication](italia-visual-communication/SKILL.md)
 - [italia-ai-assistant-designer](italia-ai-assistant-designer/SKILL.md)
+- [italia-design-reviewer](italia-design-reviewer/SKILL.md)
 
 Le altre skill restano nella forma storica finché non vengono pilotate.
 
