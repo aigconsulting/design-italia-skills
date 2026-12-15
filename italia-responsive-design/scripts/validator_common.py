@@ -161,6 +161,7 @@ THIRD_PARTY_RE = re.compile(r"\b(?:ci|mi|gli|le|vi)\s+(?:ha|hanno)\s+(?:detto|ri
 SENT_ONLY_RE = re.compile(r"\b(?:ti mando|te l[oaie] (?:mando|giro|passo)|ti giro|ti allego|allegat\w+ alla mail|"
                           r"ce l'ho|ce l'abbiamo|lo trovi su|è sul sito)\b", re.I)
 PASTED_RE = re.compile(r"\bincoll\w+", re.I)
+PASTED_NOTE_RE = re.compile(r"(?<!non )(?<!né )\bincollat\w*", re.I)
 FUTURE_DOC_RE = re.compile(r"\b(?:incoller(?:ò|emo)|mander(?:ò|emo)|scriver(?:ò|emo)|arriver(?:à|anno)|"
                            r"(?:incoll|mand|gir|pass)(?:o|iamo)\s+(?:dopo|più avanti|domani|appena))", re.I)
 # «tutti/qualsiasi» rende MANCANTE un dato solo se riferito al soggetto (ente, committente, pubblico), non agli elementi.
@@ -685,7 +686,22 @@ def question_targets(doc, brief_status, scelte_st, verifiche_st, by_id):
     return t
 
 
-def check_questions(doc, targets, essentials, errs):
+def essential_of(res, essentials, by_id, essential_sources):
+    """Tema 2: una domanda che chiede di incollare un testo può risolvere il dato essenziale o l'id della fonte PROPOSTA
+    della categoria che lo porta (`essential_sources`: {essenziale: categoria}); restituisce l'essenziale risolto o None."""
+    if res in essentials:
+        return res
+    f = (by_id or {}).get(res)
+    if isinstance(f, dict) and f.get("status") == "PROPOSTA":
+        for k in essentials:
+            if (essential_sources or {}).get(k) == f.get("categoria"):
+                return k
+    return None
+
+
+def check_questions(doc, targets, essentials, errs, by_id=None, essential_sources=None):
+    """Domande: al massimo 3; ordine unico: prima gli essenziali aperti nell'ordine della SKILL (anche tramite la fonte
+    PROPOSTA che li porta), poi le altre."""
     qs = doc["questions"]
     if len(qs) > MAX_QUESTIONS:
         errs.append(f"questions: massimo {MAX_QUESTIONS} domande per volta (trovate {len(qs)})")
@@ -716,14 +732,16 @@ def check_questions(doc, targets, essentials, errs):
         elif res in resolved:
             errs.append(f"{lab}: '{res}' è già oggetto di un'altra domanda")
         resolved.add(res)
-        (ess_at if res in essentials and targets.get(res) in OPEN else other_at).append(i)
-    order = [essentials.index(q.get("resolves")) for q in qs if isinstance(q, dict) and q.get("resolves") in essentials
-             and targets.get(q.get("resolves")) in OPEN]
+        ess = essential_of(res, essentials, by_id, essential_sources)
+        (ess_at if ess and targets.get(ess) in OPEN else other_at).append(i)
+    effective = [essential_of(q.get("resolves"), essentials, by_id, essential_sources) for q in qs if isinstance(q, dict)]
+    order = [essentials.index(k) for k in effective if k and targets.get(k) in OPEN]
     if order != sorted(order) or (ess_at and other_at and min(other_at) < max(ess_at)):
-        errs.append("questions: priorità ai dati essenziali: prima quelli aperti, nell'ordine della SKILL, poi le altre domande")
+        errs.append("questions: priorità ai dati essenziali: prima quelli aperti, nell'ordine della SKILL, poi le altre domande "
+                    "(un essenziale DICHIARATO solo citato non è aperto: la domanda che ne chiede il testo viene dopo)")
     open_ess = [k for k in essentials if targets.get(k) in OPEN]
     need = min(MAX_QUESTIONS, len(open_ess))
-    if len(resolved & set(open_ess)) < need:
+    if len(set(effective) & set(open_ess)) < need:
         errs.append(f"questions: dati essenziali aperti ({', '.join(open_ess)}): servono almeno {need} domande che li risolvano, "
                     "nell'ordine di priorità")
     conflicts = [k for k, v in targets.items() if v == "CONFLITTO_FONTI"]
@@ -810,6 +828,9 @@ def outcome_rules(doc, errs, *, brief_status, essentials, categories, scelte_st,
                     + ", ".join(missing_cats) + ")")
     art = doc.get("artefatto") if isinstance(doc.get("artefatto"), dict) else {}
     examined = [f for f in by_id.values() if f.get("examined") is True]
+    # Tema 2: un testo c'è anche quando è incollato come dato del brief (contenuto letto, oggetto incollato).
+    pasted_brief = [k for k, f in doc["brief"].items() if isinstance(f, dict) and (f.get("examined") is True or (
+        f.get("status") == "DICHIARATO" and isinstance(f.get("note"), str) and PASTED_NOTE_RE.search(f["note"])))]
     if required:
         why = ", ".join(unknown or stuck)
         if outcome != required:
@@ -827,10 +848,13 @@ def outcome_rules(doc, errs, *, brief_status, essentials, categories, scelte_st,
     if outcome in ("BLOCCATO_DA_DATI", "BLOCCATO_DA_FONTI"):
         errs.append(f"outcome {outcome} senza un dato essenziale aperto: usare PARZIALE o COMPLETO")
         return
-    if not examined and len(doc["questions"]) < MAX_QUESTIONS and by_id:
+    if not examined and not pasted_brief and len(doc["questions"]) < MAX_QUESTIONS and by_id:
         wanted = {k for k, f in by_id.items() if f.get("status") == "PROPOSTA"}
-        if wanted and not (resolved & wanted):
-            errs.append("questions: nessun testo incollato: una domanda ne chiede uno (resolves: id di una fonte PROPOSTA)")
+        asks = any(isinstance(q, dict) and q.get("resolves") in brief_names(doc) and isinstance(q.get("text"), str)
+                   and DOC_REQUEST_RE.search(q["text"]) for q in doc["questions"])
+        if wanted and not (resolved & wanted) and not asks:
+            errs.append("questions: nessuna fonte incollata ed esaminata: una domanda chiede di incollare un testo (resolves: "
+                        "il dato del brief a cui il testo serve oppure l'id di una fonte PROPOSTA)")
     blockers = []
     for k, st in brief_status.items():
         fact = doc["brief"].get(k) or {}
@@ -872,12 +896,14 @@ def identity_authorized(brief):
 
 def validate_scheda(doc, *, name, essentials, brief_keys, list_keys=("identita_autorizzata",), elementi, artefatti,
                     categories, threshold_categories=(), extra_text_checks=(), extra=None, extra_keys=(),
-                    extra_targets=None):
+                    extra_targets=None, essential_sources=None):
     """Validazione comune della scheda. `extra(doc, ctx, errs)` aggiunge le regole proprie della skill e può restituire
     motivi per cui la scheda non è COMPLETO. `extra_keys`: sezioni del livello superiore proprie della skill (ad esempio il
     piano dell'orchestratore), obbligatorie e validate da `extra`. `extra_targets(doc)`: {bersaglio: stato} di voci proprie
-    della skill su cui una domanda può vertere (ad esempio i prerequisiti di un passo del piano). Restituisce l'elenco degli
-    errori (vuoto = scheda valida)."""
+    della skill su cui una domanda può vertere (ad esempio i prerequisiti di un passo del piano). `essential_sources`:
+    {essenziale: categoria di fonte che ne porta il testo} (default: la categoria con lo stesso nome); una domanda che
+    chiede di incollare quel testo può risolvere l'id della fonte PROPOSTA al posto dell'essenziale (Tema 2). Restituisce
+    l'elenco degli errori (vuoto = scheda valida)."""
     errs = check_forbidden(doc, extra_text_checks)
     if not check_header(doc, name, errs, extra_keys):
         return errs
@@ -912,7 +938,9 @@ def validate_scheda(doc, *, name, essentials, brief_keys, list_keys=("identita_a
             if k in targets:
                 errs.append(f"id '{k}' della sezione propria della skill ripetuto fra i registri o i dati del brief")
             targets[k] = v
-    resolved = check_questions(doc, targets, essentials, errs)
+    if essential_sources is None:
+        essential_sources = {k: k for k in essentials if k in categories}
+    resolved = check_questions(doc, targets, essentials, errs, by_id, essential_sources)
     check_aux(doc, name, errs)
     ctx = {"brief_status": brief_status, "scelte": scelte_st, "verifiche": verifiche_st, "fonti": by_id}
     extra_blockers = (extra(doc, ctx, errs) or ()) if extra else ()

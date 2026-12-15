@@ -36,10 +36,10 @@ Altri dati del brief: `formato` (app nativa, web app, area riservata, dashboard)
 2. Elencare `fonti_da_consultare` per categoria: `kit_design_italia`, `linee_guida_piattaforma` (testo delle linee guida iOS o Android che l'utente vuole seguire), `contenuti_servizio` (regole e dati del servizio). NON_APPLICABILE solo per dichiarazione dell'utente.
 3. Produrre l'artefatto e registrare in `scelte` le decisioni (`flusso`, `schermata`, `navigazione`, `stato_vuoto`, `stato_caricamento`, `stato_errore`, `stato_successo`, `azione`, `componente`, `testo`, `identita_visiva`, `altro`). Per ogni flusso prodotto registrare almeno lo stato vuoto, il caricamento e l'errore, con il percorso di recupero; se uno non è trattato, nominarlo in `not_covered`. Componenti e regole di piattaforma letti nel testo incollato sono `letto_in_fonte` con `testo_letto` e punto; le altre decisioni sono `proposta` o `adattamento_aigconsulting`; le richieste dell'utente `richiesta_utente`. Le motivazioni sono neutre (niente «deve»).
 4. Registrare in `verifiche` i controlli sull'artefatto prodotto: ogni compito ha un flusso, ogni schermata ha i suoi stati, ogni errore ha un'uscita; per un prototipo almeno un controllo. Prove con utenti, su dispositivi o con lettori di schermo: eseguite solo con il resoconto incollato; altrimenti da fare. Controlli di accessibilità: rinvio a `italia-accessibility`.
-5. Domande: al massimo 3, solo su dati aperti, prima `mandato` e `pubblico`. Esempi che passano il validatore:
-   - Domanda: «Quale servizio o app deve essere progettato?»
-   - Domanda: «Chi userà l'app: cittadini, imprese o personale dell'ente?»
-   - Domanda: «Quali compiti devono poter svolgere le persone con l'app?»
+5. Domande: al massimo 3, in un ordine unico: prima gli essenziali aperti (MANCANTE, DA_CONFERMARE, CONFLITTO_FONTI, NON_VERIFICABILE) nell'ordine `mandato`, `pubblico`; poi le altre (testi da incollare, dati non essenziali, voci aperte). Una domanda che chiede di incollare un testo risolve il dato del brief a cui il testo serve (anche un essenziale DICHIARATO solo citato, che non è aperto e quindi viene dopo gli aperti) oppure l'id della fonte PROPOSTA che lo porterà; se nessun testo è incollato ed esaminato, una delle domande ne chiede uno. Esempi che passano il validatore (fra parentesi il `resolves`):
+   - Domanda: «Quale servizio o app deve essere progettato?» (`resolves`: `mandato`)
+   - Domanda: «Chi userà l'app: cittadini, imprese o personale dell'ente?» (`resolves`: `pubblico`)
+   - Domanda: «Quali compiti devono poter svolgere le persone con l'app?» (`resolves`: `compiti_principali`)
 6. Compilare con il [modello](references/app-designer-template.md) (esempio con valori inventati: [example-app-designer.json](references/example-app-designer.json)) e validare dalla cartella della skill con `python3 scripts/validate_app_designer.py scheda.json`. Casi di prova: [test-cases.md](references/test-cases.md).
 
 ## Output

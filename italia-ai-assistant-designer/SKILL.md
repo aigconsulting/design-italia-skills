@@ -35,10 +35,10 @@ Altri dati del brief: `formato`; `perimetro` (i temi su cui risponde e quelli es
 2. Elencare `fonti_da_consultare` per categoria: `kit_design_italia` (anche la pagina sul profilo di un assistente virtuale, se incollata), `contenuti_servizio` (regole, tempi e condizioni da cui derivano perimetro e limiti). NON_APPLICABILE solo per dichiarazione dell'utente.
 3. Produrre il profilo e registrare in `scelte` le decisioni (`nome`, `ruolo`, `tono`, `personalita`, `perimetro`, `limite`, `passaggio_operatore`, `trasparenza_ai`, `messaggio`, `avatar`, `identita_visiva`, `altro`). Un profilo prodotto registra sempre `trasparenza_ai` con una frase che dice in chiaro che l'assistente è automatico, almeno un `limite` e il `passaggio_operatore` (salvo NON_APPLICABILE per dichiarazione, o nominato in `not_covered`). Tempi del servizio o dell'operatore solo `letto_in_fonte` o `richiesta_utente`. Le motivazioni sono neutre (niente «deve»).
 4. Registrare in `verifiche` i controlli sul profilo prodotto: dichiarazione di sistema automatico nel primo messaggio, perimetro e limiti confrontati con le regole incollate, nessuna capacità garantita. Prove con utenti o sull'assistente in funzione: eseguite solo con il resoconto incollato; altrimenti da fare.
-5. Domande: al massimo 3, solo su dati aperti, prima `mandato` e `pubblico`. Esempi che passano il validatore:
-   - Domanda: «Per quale servizio serve il profilo dell'assistente?»
-   - Domanda: «Chi scriverà all'assistente: famiglie, imprese o personale dell'ente?»
-   - Domanda: «Su quali temi deve rispondere l'assistente, e quali restano esclusi?»
+5. Domande: al massimo 3, in un ordine unico: prima gli essenziali aperti (MANCANTE, DA_CONFERMARE, CONFLITTO_FONTI, NON_VERIFICABILE) nell'ordine `mandato`, `pubblico`; poi le altre (testi da incollare, dati non essenziali, voci aperte). Una domanda che chiede di incollare un testo risolve il dato del brief a cui il testo serve (anche un essenziale DICHIARATO solo citato, che non è aperto e quindi viene dopo gli aperti) oppure l'id della fonte PROPOSTA che lo porterà; se nessun testo è incollato ed esaminato, una delle domande ne chiede uno. Esempi che passano il validatore (fra parentesi il `resolves`):
+   - Domanda: «Per quale servizio serve il profilo dell'assistente?» (`resolves`: `mandato`)
+   - Domanda: «Chi scriverà all'assistente: famiglie, imprese o personale dell'ente?» (`resolves`: `pubblico`)
+   - Domanda: «Su quali temi deve rispondere l'assistente, e quali restano esclusi?» (`resolves`: `perimetro`)
 6. Compilare con il [modello](references/ai-assistant-designer-template.md) (esempio con valori inventati: [example-ai-assistant-designer.json](references/example-ai-assistant-designer.json)) e validare dalla cartella della skill con `python3 scripts/validate_ai_assistant_designer.py scheda.json`. Casi di prova: [test-cases.md](references/test-cases.md).
 
 ## Output

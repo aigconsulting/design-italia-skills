@@ -35,10 +35,10 @@ Altri dati del brief: `mandato` (scopo della revisione e per chi); `pubblico`; `
 2. Elencare `fonti_da_consultare` per categoria: `artefatto_in_revisione` (l'artefatto incollato), `criteri_revisione` (il testo dei criteri). NON_APPLICABILE solo per dichiarazione dell'utente (ad esempio «non c'è un documento di criteri, usa questi tre»).
 3. Registrare in `scelte` i criteri (`criterio`, con un id breve come `c1`), il perimetro (`perimetro`: che cosa si rivede e che cosa no) e le correzioni proposte (`correzione_proposta`, `altro`), con motivazione neutra (niente «deve»).
 4. Registrare in `verifiche` un riscontro per criterio e punto dell'artefatto: `controllo` comincia con l'id del criterio («c2: pulsante principale»), `oggetto` indica il punto (pagina, slide, sezione, riga, componente), `metodo` dice come si osserva. Eseguito qui (`resa_prodotta`) solo sull'artefatto incollato, con `risultato` «presente: …» o «assente: …»; con l'output di uno strumento incollato: `output_incollato`; il resto resta da confermare (PROPOSTA o DA_CONFERMARE, `eseguito` false). Ogni criterio ha almeno un riscontro.
-5. Domande: al massimo 3, solo su dati aperti, prima `artefatto_in_revisione` e `criteri_revisione`. Esempi che passano il validatore:
-   - Domanda: «Puoi incollare l'artefatto da rivedere, con la sua data?»
-   - Domanda: «Rispetto a quali criteri devo rivedere l'artefatto: puoi elencarli o incollarne il testo?»
-   - Domanda: «Quali pagine o slide rientrano nella revisione?»
+5. Domande: al massimo 3, in un ordine unico: prima gli essenziali aperti (MANCANTE, DA_CONFERMARE, CONFLITTO_FONTI, NON_VERIFICABILE) nell'ordine `artefatto_in_revisione`, `criteri_revisione`; poi le altre (testi da incollare, dati non essenziali, voci aperte). Una domanda che chiede di incollare un testo risolve il dato del brief a cui il testo serve (anche un essenziale DICHIARATO solo citato, che non è aperto e quindi viene dopo gli aperti) oppure l'id della fonte PROPOSTA che lo porterà; se nessun testo è incollato ed esaminato, una delle domande ne chiede uno. Esempi che passano il validatore (fra parentesi il `resolves`):
+   - Domanda: «Puoi incollare l'artefatto da rivedere, con la sua data?» (`resolves`: `artefatto_in_revisione`)
+   - Domanda: «Rispetto a quali criteri devo rivedere l'artefatto: puoi elencarli o incollarne il testo?» (`resolves`: `criteri_revisione`)
+   - Domanda: «Quali pagine o slide rientrano nella revisione?» (`resolves`: `mandato`)
 6. Compilare con il [modello](references/design-reviewer-template.md) (esempio con valori inventati: [example-design-reviewer.json](references/example-design-reviewer.json)) e validare dalla cartella della skill con `python3 scripts/validate_design_reviewer.py scheda.json`. Casi di prova: [test-cases.md](references/test-cases.md).
 
 ## Output

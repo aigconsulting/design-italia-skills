@@ -35,10 +35,10 @@ Altri dati del brief: `formato` (sito nuovo, sezione, pagina, codice); `contenut
 2. Elencare `fonti_da_consultare` per categoria: `kit_design_italia`, `modello_di_sito`, `contenuti_ente`. NON_APPLICABILE solo per dichiarazione dell'utente.
 3. Produrre l'artefatto e registrare in `scelte` le decisioni (`alberatura`, `pagina`, `componente`, `pattern`, `navigazione`, `testo`, `flusso`, `modulo`, `identita_visiva`, `altro`): componenti e modelli letti nel testo incollato sono `letto_in_fonte` con `testo_letto` e punto; le altre decisioni sono `proposta` o `adattamento_aigconsulting`; le richieste dell'utente `richiesta_utente`. Le motivazioni sono neutre.
 4. Registrare in `verifiche` i controlli sull'artefatto prodotto (contenuti collocati, profondità dei percorsi; per il codice validazione dell'HTML e navigazione da tastiera su una resa prodotta); con codice prodotto almeno un controllo. Prove su dispositivi, con lettori di schermo o con utenti: eseguite solo con il resoconto incollato; altrimenti da fare. Contrasti e controlli di accessibilità: rinvio a `italia-accessibility`.
-5. Domande: al massimo 3, solo su dati aperti, prima `mandato` e `pubblico`. Esempi che passano il validatore:
-   - Domanda: «Quale sito o sezione deve essere progettato?»
-   - Domanda: «Per chi è pensata la sezione: cittadini, imprese o personale dell'ente?»
-   - Domanda: «Puoi incollare l'elenco dei contenuti che la sezione deve contenere?»
+5. Domande: al massimo 3, in un ordine unico: prima gli essenziali aperti (MANCANTE, DA_CONFERMARE, CONFLITTO_FONTI, NON_VERIFICABILE) nell'ordine `mandato`, `pubblico`; poi le altre (testi da incollare, dati non essenziali, voci aperte). Una domanda che chiede di incollare un testo risolve il dato del brief a cui il testo serve (anche un essenziale DICHIARATO solo citato, che non è aperto e quindi viene dopo gli aperti) oppure l'id della fonte PROPOSTA che lo porterà; se nessun testo è incollato ed esaminato, una delle domande ne chiede uno. Esempi che passano il validatore (fra parentesi il `resolves`):
+   - Domanda: «Quale sito o sezione deve essere progettato?» (`resolves`: `mandato`)
+   - Domanda: «Per chi è pensata la sezione: cittadini, imprese o personale dell'ente?» (`resolves`: `pubblico`)
+   - Domanda: «Puoi incollare l'elenco dei contenuti che la sezione deve contenere?» (`resolves`: `contenuti_disponibili`)
 6. Compilare con il [modello](references/web-designer-template.md) (esempio con valori inventati: [example-web-designer.json](references/example-web-designer.json)) e validare dalla cartella della skill con `python3 scripts/validate_web_designer.py scheda.json`. Casi di prova: [test-cases.md](references/test-cases.md).
 
 ## Output

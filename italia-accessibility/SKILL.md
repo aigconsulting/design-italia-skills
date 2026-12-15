@@ -34,10 +34,10 @@ Altri dati del brief: `pubblico`, `formato`, `identita_autorizzata` (default `[]
 2. Elencare `fonti_da_consultare` per categoria: `criteri_di_riferimento`, `linee_guida_nazionali`, `documentazione_kit`. NON_APPLICABILE solo per dichiarazione dell'utente.
 3. Compilare `verifiche`, un controllo per riga (`controllo`, `oggetto`, `metodo`): contrasto, alternative testuali, etichette, titoli, ordine di lettura, lingua, tabelle, tastiera e focus, zoom, lettori di schermo; per documenti e slide titoli nativi, ordine di lettura, tabelle e testo alternativo. Eseguito qui (`resa_prodotta`) solo su ciò che è incollato o prodotto: per il contrasto `python3 scripts/show_contrast.py "#767676" "#FFFFFF"`, con il rapporto in `risultato` e la riga «Evidenza» dello script in `evidenza`. Con l'output di uno strumento o il resoconto di una prova incollati: `output_incollato`. Il resto resta da fare (PROPOSTA). `soglia_letta` solo con `fonti_ids` verso la fonte dei criteri incollata: i due numeri affiancati, nessun confronto.
 4. Registrare in `scelte` le correzioni proposte (`alternativa_testuale`, `struttura_titoli`, `ordine_di_lettura`, `etichetta`, `focus`, `contrasto`, `lingua`, `tabella`, `altro`), con motivazione neutra.
-5. Domande: al massimo 3, solo su dati aperti, prima `mandato` e `oggetto_del_controllo`. Esempi che passano il validatore:
-   - Domanda: «Quale pagina o componente deve essere controllato?»
-   - Domanda: «Puoi incollare il codice o il testo dell'oggetto da controllare?»
-   - Domanda: «Puoi incollare il testo dei criteri di riferimento, con la sua data?»
+5. Domande: al massimo 3, in un ordine unico: prima gli essenziali aperti (MANCANTE, DA_CONFERMARE, CONFLITTO_FONTI, NON_VERIFICABILE) nell'ordine `mandato`, `oggetto_del_controllo`; poi le altre (testi da incollare, dati non essenziali, voci aperte). Una domanda che chiede di incollare un testo risolve il dato del brief a cui il testo serve (anche un essenziale DICHIARATO solo citato, che non è aperto e quindi viene dopo gli aperti) oppure l'id della fonte PROPOSTA che lo porterà; se nessun testo è incollato ed esaminato, una delle domande ne chiede uno. Esempi che passano il validatore (fra parentesi il `resolves`):
+   - Domanda: «Quale pagina o componente deve essere controllato?» (`resolves`: `mandato`)
+   - Domanda: «Puoi incollare il codice o il testo dell'oggetto da controllare?» (`resolves`: `oggetto_del_controllo`)
+   - Domanda: «Puoi incollare il testo dei criteri di riferimento, con la sua data?» (`resolves`: `criteri_di_riferimento`)
 6. Compilare con il [modello](references/accessibility-template.md) (esempio con valori inventati: [example-accessibility.json](references/example-accessibility.json)) e validare dalla cartella della skill con `python3 scripts/validate_accessibility.py scheda.json`. Casi di prova: [test-cases.md](references/test-cases.md).
 
 ## Output

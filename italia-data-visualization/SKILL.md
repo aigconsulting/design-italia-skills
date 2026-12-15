@@ -41,10 +41,10 @@ Altri dati del brief: `pubblico`; `formato` (SVG, PNG, codice, tabella; dove sar
    - un grafico prodotto registra `tipo_grafico` (motivato in modo neutro), `asse`, `unita_misura` e `fonte_dati`; una tabella prodotta `unita_misura` e `fonte_dati`;
    - i colori si scrivono in esadecimale (`#RRGGBB`); scale e misure scelte qui sono `proposta` o `adattamento_aigconsulting`, mai regole.
 4. Registrare in `verifiche` i controlli: con due o più colori il calcolo del contrasto di ogni coppia usata, eseguendo `python3 scripts/show_contrast.py "#1F5F99" "#FFFFFF"` e riportando in `risultato` il rapporto e in `evidenza` la riga «Evidenza» dello script, con la data; lo script non applica soglie e la scheda non ne affianca: il confronto con il testo di un criterio si fa in `italia-accessibility` (rinvio richiesto quando c'è un controllo del contrasto). Per un file o un codice prodotto almeno un controllo (numeri confrontati con la tabella, asse da zero, altezze proporzionali).
-5. Domande: al massimo 3, solo su dati aperti, prima `mandato` e `dati`. Esempi che passano il validatore:
-   - Domanda: «Quale grafico serve e per quale servizio o documento?»
-   - Domanda: «Puoi incollare la tabella dei dati, con la data e la fonte?»
-   - Domanda: «Che cosa deve permettere di confrontare il grafico?»
+5. Domande: al massimo 3, in un ordine unico: prima gli essenziali aperti (MANCANTE, DA_CONFERMARE, CONFLITTO_FONTI, NON_VERIFICABILE) nell'ordine `mandato`, `dati`; poi le altre (testi da incollare, dati non essenziali, voci aperte). Una domanda che chiede di incollare un testo risolve il dato del brief a cui il testo serve (anche un essenziale DICHIARATO solo citato, che non è aperto e quindi viene dopo gli aperti) oppure l'id della fonte PROPOSTA che lo porterà; se nessun testo è incollato ed esaminato, una delle domande ne chiede uno. Esempi che passano il validatore (fra parentesi il `resolves`):
+   - Domanda: «Quale grafico serve e per quale servizio o documento?» (`resolves`: `mandato`)
+   - Domanda: «Puoi incollare la tabella dei dati, con la data e la fonte?» (`resolves`: `dati`)
+   - Domanda: «Che cosa deve permettere di confrontare il grafico?» (`resolves`: `obiettivo_grafico`)
 6. Compilare con il [modello](references/data-visualization-template.md) (esempio con valori inventati: [example-data-visualization.json](references/example-data-visualization.json)) e validare dalla cartella della skill con `python3 scripts/validate_data_visualization.py scheda.json`. Casi di prova: [test-cases.md](references/test-cases.md).
 
 ## Output

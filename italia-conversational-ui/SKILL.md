@@ -35,10 +35,10 @@ Altri dati del brief: `formato`; `canale` (chat sul sito, app, voce, messaggisti
 2. Elencare `fonti_da_consultare` per categoria: `kit_design_italia`, `contenuti_servizio` (regole, tempi e condizioni che l'assistente riporta), `profilo_assistente` (il profilo prodotto con `italia-ai-assistant-designer` o dall'ente). NON_APPLICABILE solo per dichiarazione dell'utente.
 3. Produrre l'artefatto e registrare in `scelte` le decisioni (`flusso_dialogo`, `messaggio`, `gestione_errore`, `passaggio_operatore`, `conferma`, `input`, `stato_interfaccia`, `testo`, `identita_visiva`, `altro`). Flussi o messaggi prodotti registrano almeno una gestione dell'errore e il passaggio all'operatore (salvo `passaggio_operatore` NON_APPLICABILE per dichiarazione), o li nominano in `not_covered`. Messaggi con tempi o condizioni del servizio sono `letto_in_fonte` o `richiesta_utente`; nome, personalità e tono dell'assistente solo come letti nel profilo incollato o chiesti dall'utente. Le motivazioni sono neutre (niente «deve»).
 4. Registrare in `verifiche` i controlli sull'artefatto prodotto: ogni ramo ha un'uscita, nessun messaggio promette un esito, risposte confrontate con le regole incollate. Prove con utenti, con la voce o con lettori di schermo: eseguite solo con il resoconto incollato; altrimenti da fare.
-5. Domande: al massimo 3, solo su dati aperti, prima `mandato` e `pubblico`. Esempi che passano il validatore:
-   - Domanda: «Per quale servizio deve essere progettata la conversazione?»
-   - Domanda: «Chi userà l'assistente: famiglie, imprese o personale dell'ente?»
-   - Domanda: «Chi risponde quando l'assistente non basta, e in quali orari?»
+5. Domande: al massimo 3, in un ordine unico: prima gli essenziali aperti (MANCANTE, DA_CONFERMARE, CONFLITTO_FONTI, NON_VERIFICABILE) nell'ordine `mandato`, `pubblico`; poi le altre (testi da incollare, dati non essenziali, voci aperte). Una domanda che chiede di incollare un testo risolve il dato del brief a cui il testo serve (anche un essenziale DICHIARATO solo citato, che non è aperto e quindi viene dopo gli aperti) oppure l'id della fonte PROPOSTA che lo porterà; se nessun testo è incollato ed esaminato, una delle domande ne chiede uno. Esempi che passano il validatore (fra parentesi il `resolves`):
+   - Domanda: «Per quale servizio deve essere progettata la conversazione?» (`resolves`: `mandato`)
+   - Domanda: «Chi userà l'assistente: famiglie, imprese o personale dell'ente?» (`resolves`: `pubblico`)
+   - Domanda: «Chi risponde quando l'assistente non basta, e in quali orari?» (`resolves`: `passaggio_operatore`)
 6. Compilare con il [modello](references/conversational-ui-template.md) (esempio con valori inventati: [example-conversational-ui.json](references/example-conversational-ui.json)) e validare dalla cartella della skill con `python3 scripts/validate_conversational_ui.py scheda.json`. Casi di prova: [test-cases.md](references/test-cases.md).
 
 ## Output

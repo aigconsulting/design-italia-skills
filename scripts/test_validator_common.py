@@ -48,6 +48,30 @@ def fact(value="testo di prova", status="DICHIARATO", note=NOTE, examined=False,
             "data_fonte": data_fonte, "fonti": fonti or []}
 
 
+def open_target(doc, res):
+    """Rende aperto il bersaglio di una domanda nell'esempio: dato del brief MANCANTE, fonte PROPOSTA non incollata, scelta
+    DA_CONFERMARE, controllo da fare."""
+    meta = {"examined": False, "source_ref": None, "data_fonte": None, "fonti": []}
+    if res in doc["brief"]:
+        doc["brief"][res] = dict(meta, value=None, status="MANCANTE", note="il messaggio dell'utente del 2026-12-15 non lo indica")
+        return
+    for f in doc["fonti_da_consultare"]:
+        if f["id"] == res:
+            f.update(meta, testo_incollato=False, riferimento_fonte=None, status="PROPOSTA", note="testo non incollato")
+            return
+    for s in doc["scelte"]:
+        if s["id"] == res:
+            s.update(meta, valore=None, testo_letto=None, riferimento_fonte=None, fonti_ids=[], status="DA_CONFERMARE",
+                     note="da confermare")
+            return
+    for v in doc["verifiche"]:
+        if v["id"] == res:
+            v.update(eseguito=False, provenienza_evidenza=None, evidenza=None, data_esecuzione=None, risultato=None,
+                     soglia_letta=None, fonti_ids=[], status="PROPOSTA", note="controllo da fare")
+            return
+    raise AssertionError(f"bersaglio {res} assente dall'esempio")
+
+
 def section(text, title):
     m = re.search(rf"(?ms)^## {re.escape(title)}\n(.*?)(?=^## |\Z)", text)
     return m.group(1) if m else ""
@@ -289,15 +313,54 @@ class Repo(unittest.TestCase):
                 self.assertEqual(mod.validate(doc), [], (name, t))
 
     def test_example_questions_pass(self):
+        """Tema 2: ogni domanda d'esempio della SKILL e del modello («Domanda: «…» (`resolves`: `x`)») passa il validatore
+        della skill con il suo `resolves`, reso aperto nell'esempio (dato del brief MANCANTE, fonte PROPOSTA, voce da fare)."""
+        qre = re.compile(r"Domanda: «([^»]+)»(?: \(`resolves`: `([\w.]+)`\))?")
         for name, (d, v, ex) in pilot_skills().items():
             mod = load_validator(d, v)
-            qs = re.findall(r"Domanda: «([^»]+)»", (d / "SKILL.md").read_text(encoding="utf-8"))
+            texts = (d / "SKILL.md").read_text(encoding="utf-8") + "".join(
+                p.read_text(encoding="utf-8") for p in (d / "references").glob("*-template.md"))
+            qs = qre.findall(texts)
             self.assertGreaterEqual(len(qs), 3, name)
-            for q in qs:
+            for q, res in qs:
+                self.assertTrue(res, (name, q, "domanda d'esempio senza `resolves`"))
                 doc = json.loads(ex.read_text(encoding="utf-8"))
-                doc["questions"] = [{"id": "q1", "text": q, "resolves": "mandato"}]
-                bad = [e for e in mod.validate(doc) if "/questions" in e or "punto interrogativo" in e or "testo reale" in e]
-                self.assertEqual(bad, [], (name, q))
+                open_target(doc, res)
+                doc["questions"] = [{"id": "q1", "text": q, "resolves": res}]
+                bad = [e for e in mod.validate(doc) if e.startswith(("domanda 1", "/questions")) or "punto interrogativo" in e
+                       or ("questions:" in e and "servono almeno" not in e)]
+                self.assertEqual(bad, [], (name, q, res))
+
+    def test_question_asking_text_resolves_brief_or_source(self):
+        """Tema 2: senza testi incollati una domanda che chiede di incollare un testo può risolvere il dato del brief o la
+        fonte PROPOSTA; essenziale aperto risolto anche tramite la fonte della sua categoria, nell'ordine della SKILL."""
+        d, v, ex = pilot_skills()["italia-infographic-designer"]
+        mod = load_validator(d, v)
+        doc = json.loads(ex.read_text(encoding="utf-8"))
+        doc["brief"]["dati"] = fact(None, "MANCANTE", "il messaggio dell'utente del 2026-12-15 non lo indica")
+        fid = next(f["id"] for f in doc["fonti_da_consultare"] if f["categoria"] == "dati")
+        open_target(doc, fid)
+        ask = "Puoi incollare la tabella dei dati da mostrare, con la data e la fonte?"
+        for res in ("dati", fid):
+            doc["questions"] = [{"id": "q1", "text": ask, "resolves": res}]
+            self.assertFalse([e for e in mod.validate(doc) if "questions:" in e], res)
+        doc["questions"] = [{"id": "q1", "text": "Dove verrà pubblicata l'infografica e a quale dimensione?",
+                             "resolves": "contenitore"}, {"id": "q2", "text": ask, "resolves": fid}]
+        self.assertTrue([e for e in mod.validate(doc) if "priorità ai dati essenziali" in e])
+        d, v, ex = pilot_skills()["italia-web-designer"]
+        mod = load_validator(d, v)
+        doc = json.loads(ex.read_text(encoding="utf-8"))
+        for f in doc["fonti_da_consultare"]:
+            open_target(doc, f["id"])
+        for k in ("contenuti_disponibili", "riferimento_design_system"):
+            doc["brief"][k] = fact(None, "MANCANTE", "il messaggio dell'utente del 2026-12-15 non lo indica")
+        doc["outcome"], doc["outcome_reason"] = "PARZIALE", "nessun testo incollato"
+        doc["scelte"] = [s for s in doc["scelte"] if s["origine"] != "letto_in_fonte"]
+        doc["questions"] = [{"id": "q1", "text": "Puoi incollare l'elenco dei contenuti che la sezione deve contenere?",
+                             "resolves": "contenuti_disponibili"}]
+        self.assertFalse([e for e in mod.validate(doc) if "questions:" in e])
+        doc["questions"] = [{"id": "q1", "text": "Quali sezioni vuoi in evidenza nella pagina?", "resolves": "contenuti_disponibili"}]
+        self.assertTrue([e for e in mod.validate(doc) if "nessuna fonte incollata ed esaminata" in e])
 
     def test_case_07_message_in_summary(self):
         """Tema 1: il messaggio del caso 07 (temi rifiutati) citato per intero tra «…» in `request_summary` passa."""

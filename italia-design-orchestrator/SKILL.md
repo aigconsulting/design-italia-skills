@@ -59,10 +59,10 @@ Come sono oggi (modello adattato a 3 parti): ogni skill produce il suo artefatto
 2. Elencare `fonti_da_consultare` per categoria: `materiali_progetto` (brief, capitolato, testi, dati, bozze). NON_APPLICABILE solo per dichiarazione dell'utente.
 3. Scegliere le skill dal catalogo (tabella sopra) in base al `formato` e al mandato, e scrivere il `piano`: un passo per skill e prodotto, in ordine (`ordine` 1, 2, 3…), con `produce`, `dipende_da` (passi precedenti di cui usa il prodotto), `prerequisiti` (gli essenziali della skill, nell'ordine della tabella) e `pronto`. Per ogni passo una scelta `selezione_skill` con il nome della skill come valore e la motivazione; l'ordine in una scelta `ordine_passi`. Le motivazioni sono neutre (niente «deve»).
 4. Registrare in `verifiche` i controlli sul piano prodotto: nomi presenti nel catalogo, prerequisiti uguali agli essenziali delle SKILL citate.
-5. Domande: al massimo 3, solo su dati aperti, prima `mandato` e `formato`, poi i prerequisiti aperti dei passi (`resolves` nella forma `p2.dati`). Esempi che passano il validatore:
-   - Domanda: «Che cosa serve realizzare, e per quale servizio o ente?»
-   - Domanda: «Quali prodotti servono: sito, documento, slide, infografica o campagna?»
-   - Domanda: «Puoi incollare la tabella dei dati per il grafico, con la sua data?»
+5. Domande: al massimo 3, in un ordine unico: prima gli essenziali aperti (MANCANTE, DA_CONFERMARE, CONFLITTO_FONTI, NON_VERIFICABILE) nell'ordine `mandato`, `formato`; poi le altre (testi da incollare, dati non essenziali, prerequisiti aperti dei passi con `resolves` nella forma `p2.dati`, voci aperte). Una domanda che chiede di incollare un testo risolve il dato del brief a cui il testo serve (anche un essenziale DICHIARATO solo citato, che non è aperto e quindi viene dopo gli aperti) oppure l'id della fonte PROPOSTA che lo porterà; se nessun testo è incollato ed esaminato, una delle domande ne chiede uno. Esempi che passano il validatore (fra parentesi il `resolves`):
+   - Domanda: «Che cosa serve realizzare, e per quale servizio o ente?» (`resolves`: `mandato`)
+   - Domanda: «Quali prodotti servono: sito, documento, slide, infografica o campagna?» (`resolves`: `formato`)
+   - Domanda: «Puoi incollare la tabella dei dati per il grafico, con la sua data?» (`resolves`: `materiali_forniti`)
 6. Compilare con il [modello](references/design-orchestrator-template.md) (esempio con valori inventati: [example-design-orchestrator.json](references/example-design-orchestrator.json)) e validare dalla cartella della skill con `python3 scripts/validate_design_orchestrator.py scheda.json` (nel repo il validatore legge i nomi da `index.json`; installato da solo, dall'elenco del modulo comune). Casi di prova: [test-cases.md](references/test-cases.md).
 
 ## Output
