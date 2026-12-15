@@ -50,6 +50,7 @@ Confini comuni: nessuna formula di conformità o certificazione e nessuna dichia
 - [italia-responsive-design](italia-responsive-design/SKILL.md)
 - [italia-conversational-ui](italia-conversational-ui/SKILL.md)
 - [italia-document-designer](italia-document-designer/SKILL.md)
+- [italia-presentation-designer](italia-presentation-designer/SKILL.md)
 
 Le altre skill restano nella forma storica finché non vengono pilotate.
 

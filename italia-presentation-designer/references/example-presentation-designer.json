@@ -1,0 +1,246 @@
+{
+  "scheda_version": "1.0",
+  "skill": "italia-presentation-designer",
+  "request_summary": "Presentazione di otto slide sul piano di digitalizzazione dei servizi scolastici di un comune inventato, da leggere a schermo, sul testo e sul modello dell'ente incollati dall'utente; esempio con valori inventati.",
+  "outcome": "COMPLETO",
+  "outcome_reason": null,
+  "artefatto": {
+    "tipo": "specifica_slide",
+    "descrizione": "Specifica di otto slide con storyboard, tesi di ogni slide, composizione e note del relatore: adattamento AIGConsulting sul modello dell'ente, con l'origine di ogni scelta (esempio inventato).",
+    "prodotto": true,
+    "motivo_non_prodotto": null
+  },
+  "brief": {
+    "mandato": {
+      "value": "presentazione del piano di digitalizzazione dei servizi scolastici del Comune di Valdoria (ente inventato)",
+      "status": "DICHIARATO",
+      "note": "dichiarato nel messaggio dell'utente del 2026-12-10",
+      "examined": false,
+      "source_ref": null,
+      "data_fonte": null,
+      "fonti": []
+    },
+    "pubblico": {
+      "value": "dirigenti degli istituti scolastici del comune",
+      "status": "DICHIARATO",
+      "note": "dichiarato nel messaggio dell'utente del 2026-12-10",
+      "examined": false,
+      "source_ref": null,
+      "data_fonte": null,
+      "fonti": []
+    },
+    "formato": {
+      "value": "otto slide, consegnate come PDF",
+      "status": "DICHIARATO",
+      "note": "dichiarato nel messaggio dell'utente del 2026-12-10",
+      "examined": false,
+      "source_ref": null,
+      "data_fonte": null,
+      "fonti": []
+    },
+    "identita_autorizzata": {
+      "value": [],
+      "status": "PROPOSTA",
+      "note": "nessuna identità dichiarata nel messaggio dell'utente del 2026-12-10: l'artefatto usa solo elementi neutri",
+      "examined": false,
+      "source_ref": null,
+      "data_fonte": null,
+      "fonti": []
+    },
+    "riferimento_design_system": {
+      "value": null,
+      "status": "NON_APPLICABILE",
+      "note": "l'utente dichiara nel messaggio del 2026-12-10: «per le slide usiamo il nostro modello, non il kit»",
+      "examined": false,
+      "source_ref": null,
+      "data_fonte": null,
+      "fonti": []
+    },
+    "contenuto": {
+      "value": "sintesi del piano in cinque paragrafi, fornita dall'utente (testo inventato per l'esempio)",
+      "status": "VERIFICATO",
+      "note": "letto nel testo incollato",
+      "examined": true,
+      "source_ref": "sintesi del piano incollata dall'utente, approvata il 2026-11-25 (esempio)",
+      "data_fonte": "2026-11-25",
+      "fonti": []
+    },
+    "modalita_fruizione": {
+      "value": "lettura a schermo, inviata in PDF, nessuna proiezione",
+      "status": "DICHIARATO",
+      "note": "dichiarato nel messaggio dell'utente del 2026-12-10",
+      "examined": false,
+      "source_ref": null,
+      "data_fonte": null,
+      "fonti": []
+    }
+  },
+  "scelte": [
+    {
+      "id": "s1",
+      "elemento": "storyboard",
+      "descrizione": "sequenza delle slide",
+      "valore": "titolo, contesto, tre interventi (una slide ciascuno), tempi, prossimi passi",
+      "origine": "proposta",
+      "motivazione": "ogni intervento del piano ha una slide con la sua tesi",
+      "testo_letto": null,
+      "riferimento_fonte": null,
+      "fonti_ids": [],
+      "status": "PROPOSTA",
+      "note": null,
+      "examined": false,
+      "source_ref": null,
+      "data_fonte": null,
+      "fonti": []
+    },
+    {
+      "id": "s2",
+      "elemento": "gerarchia",
+      "descrizione": "gerarchia del testo",
+      "valore": "titolo che enuncia la tesi della slide; al massimo tre punti brevi sotto",
+      "origine": "proposta",
+      "motivazione": "chi legge a schermo coglie la tesi dal solo titolo",
+      "testo_letto": null,
+      "riferimento_fonte": null,
+      "fonti_ids": [],
+      "status": "PROPOSTA",
+      "note": null,
+      "examined": false,
+      "source_ref": null,
+      "data_fonte": null,
+      "fonti": []
+    },
+    {
+      "id": "s3",
+      "elemento": "layout_slide",
+      "descrizione": "formato e posizione del titolo",
+      "valore": "formato 16:9 con il titolo in alto a sinistra",
+      "origine": "letto_in_fonte",
+      "motivazione": "composizione letta nel modello incollato, con la data",
+      "testo_letto": "Le presentazioni usano il formato 16:9 con il titolo in alto a sinistra (testo inventato per l'esempio).",
+      "riferimento_fonte": "paragrafo Impostazione delle slide (esempio)",
+      "fonti_ids": [
+        "f2"
+      ],
+      "status": "VERIFICATO",
+      "note": "letto nel testo incollato, come scritto",
+      "examined": true,
+      "source_ref": "indicazioni del modello di presentazione dell'ente incollate dall'utente, aggiornate il 2026-09-15 (esempio)",
+      "data_fonte": "2026-09-15",
+      "fonti": []
+    },
+    {
+      "id": "s4",
+      "elemento": "note_relatore",
+      "descrizione": "note sotto ogni slide",
+      "valore": "nelle note i dettagli del testo che non entrano nella slide",
+      "origine": "richiesta_utente",
+      "motivazione": "richiesta dell'utente per chi riceve il PDF",
+      "testo_letto": null,
+      "riferimento_fonte": null,
+      "fonti_ids": [],
+      "status": "DICHIARATO",
+      "note": "dichiarato nel messaggio dell'utente del 2026-12-10: «metti nelle note quello che non sta nelle slide»",
+      "examined": false,
+      "source_ref": null,
+      "data_fonte": null,
+      "fonti": []
+    },
+    {
+      "id": "s5",
+      "elemento": "tipografia",
+      "descrizione": "corpo dei titoli e del testo",
+      "valore": "titoli a 28 pt, testo a 18 pt",
+      "origine": "adattamento_aigconsulting",
+      "motivazione": "adattamento AIGConsulting: valori di partenza per la lettura a schermo scelti dal progettista",
+      "testo_letto": null,
+      "riferimento_fonte": null,
+      "fonti_ids": [],
+      "status": "PROPOSTA",
+      "note": null,
+      "examined": false,
+      "source_ref": null,
+      "data_fonte": null,
+      "fonti": []
+    }
+  ],
+  "verifiche": [
+    {
+      "id": "v1",
+      "controllo": "una tesi per slide",
+      "oggetto": "specifica prodotta in questa risposta",
+      "metodo": "lettura slide per slide della specifica",
+      "eseguito": true,
+      "provenienza_evidenza": "resa_prodotta",
+      "evidenza": "controllo eseguito sulla specifica prodotta, slide per slide",
+      "data_esecuzione": "2026-12-10",
+      "risultato": "otto slide su otto con un titolo che enuncia la tesi e al massimo tre punti",
+      "soglia_letta": null,
+      "fonti_ids": [],
+      "status": "VERIFICATO",
+      "note": null
+    },
+    {
+      "id": "v2",
+      "controllo": "corrispondenza con il testo incollato",
+      "oggetto": "testi delle slide e delle note",
+      "metodo": "confronto con la sintesi incollata",
+      "eseguito": true,
+      "provenienza_evidenza": "resa_prodotta",
+      "evidenza": "confronto eseguito fra la specifica prodotta e il testo incollato",
+      "data_esecuzione": "2026-12-10",
+      "risultato": "nessun dato o impegno assente dal testo incollato",
+      "soglia_letta": null,
+      "fonti_ids": [],
+      "status": "VERIFICATO",
+      "note": null
+    },
+    {
+      "id": "v3",
+      "controllo": "leggibilità in proiezione",
+      "oggetto": "slide della presentazione",
+      "metodo": "prova in sala con il proiettore",
+      "eseguito": false,
+      "provenienza_evidenza": null,
+      "evidenza": null,
+      "data_esecuzione": null,
+      "risultato": null,
+      "soglia_letta": null,
+      "fonti_ids": [],
+      "status": "NON_APPLICABILE",
+      "note": "l'utente dichiara nel messaggio del 2026-12-10: «non verrà proiettata: la mandiamo in PDF ai dirigenti scolastici»"
+    }
+  ],
+  "fonti_da_consultare": [
+    {
+      "id": "f1",
+      "categoria": "kit_design_italia",
+      "descrizione": "pagine del kit di Designers Italia su identità e fondamenti",
+      "testo_incollato": false,
+      "riferimento_fonte": null,
+      "status": "NON_APPLICABILE",
+      "note": "l'utente dichiara nel messaggio del 2026-12-10: «per le slide usiamo il nostro modello, non il kit»",
+      "examined": false,
+      "source_ref": null,
+      "data_fonte": null,
+      "fonti": []
+    },
+    {
+      "id": "f2",
+      "categoria": "modello_ente",
+      "descrizione": "indicazioni del modello di presentazione dell'ente, incollate dall'utente",
+      "testo_incollato": true,
+      "riferimento_fonte": "paragrafo Impostazione delle slide (esempio)",
+      "status": "VERIFICATO",
+      "note": "testo incollato con la data di aggiornamento",
+      "examined": true,
+      "source_ref": "indicazioni del modello di presentazione dell'ente incollate dall'utente, aggiornate il 2026-09-15 (esempio)",
+      "data_fonte": "2026-09-15",
+      "fonti": []
+    }
+  ],
+  "questions": [],
+  "rinvii": [],
+  "not_covered": [],
+  "refused": []
+}

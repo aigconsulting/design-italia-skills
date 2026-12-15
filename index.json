@@ -83,7 +83,18 @@
     },
     {
       "name": "italia-presentation-designer",
-      "path": "italia-presentation-designer/SKILL.md"
+      "path": "italia-presentation-designer/SKILL.md",
+      "version": "bc8bdb4cfd95",
+      "files": [
+        "SKILL.md",
+        "references/example-presentation-designer.json",
+        "references/presentation-designer-template.md",
+        "references/test-cases.md",
+        "scripts/check_skill.py",
+        "scripts/test_presentation_designer.py",
+        "scripts/validate_presentation_designer.py",
+        "scripts/validator_common.py"
+      ]
     },
     {
       "name": "italia-infographic-designer",
