@@ -1,32 +1,78 @@
 ---
 name: italia-responsive-design
-description: Definisce layout adattivi e interazioni per desktop, tablet e mobile.
+description: Definire il comportamento di pagine e interfacce di servizi pubblici ai diversi schermi (breakpoint, griglie, ordine dei contenuti, tabelle, navigazione e interazioni tattili) per i dispositivi dichiarati, ispirandosi a Designers Italia, con la matrice o le regole di layout come artefatto e accanto una scheda JSON che registra il brief, l'origine di ogni scelta (letta in un testo incollato, adattamento AIGConsulting, richiesta dell'utente, proposta) e i controlli eseguiti con evidenza; misure solo come proposte o lette, rese su dispositivi solo come controlli con evidenza, nessun giudizio di conformità.
 ---
 
-# italia-responsive-design
+# Comportamento ai diversi schermi: breakpoint, griglie e ordine dei contenuti
 
-## Scopo
-Definisce layout adattivi e interazioni per desktop, tablet e mobile.
+## Obiettivo
+Produrre l'**artefatto** richiesto (matrice dei viewport, regole di layout, wireframe per larghezza o codice) e, accanto, la **scheda JSON** del modello a 3 parti, validata con `scripts/validate_responsive_design.py`:
+1. `brief`: il mandato, i dispositivi previsti e la libreria tecnica, ciascuno con il suo stato;
+2. `scelte`: ogni breakpoint, griglia, spaziatura, ordine dei contenuti o comportamento di un componente con la sua **origine** (`letto_in_fonte`, `adattamento_aigconsulting`, `richiesta_utente`, `proposta`) e una motivazione neutra;
+3. `verifiche`: i controlli sulle rese (larghezze simulate in una resa prodotta, prove su dispositivi reali con il resoconto incollato), eseguiti con un'evidenza datata, altrimenti controlli da fare.
 
-## Input
-Mandato, pubblico, contenuto o artefatto, formato, vincoli tecnici, identità autorizzata, fonti e versione disponibile. Se mancano dati essenziali, dichiarare ipotesi o limiti.
+Attivare quando l'utente chiede come una pagina, un modulo o un'interfaccia si comporta su schermi diversi, quali breakpoint e griglie usare o come adattare tabelle, filtri e navigazione.
+
+## Cosa non fa
+- Non presenta breakpoint, colonne, margini o misure come regole ufficiali o «standard»: valgono come letti solo nel testo incollato e datato (`letto_in_fonte`, con la misura scritta nel `testo_letto`); i valori del progettista sono `proposta` o `adattamento_aigconsulting`.
+- Non dà per fatte rese su dispositivi («funziona su tutti gli smartphone», «testato su tablet»): una resa prodotta qui è una larghezza simulata, una prova su un dispositivo reale vale solo con il resoconto incollato.
+- Non dichiara la pagina conforme, accessibile o «a norma» e non certifica nulla: zoom, riflusso e aree di tocco sono controlli da registrare; il registro di accessibilità è di `italia-accessibility`.
+- Non scrive versioni del kit o della libreria se non dette o lette.
+- Non usa stemma della Repubblica, loghi di PA o brand di terzi senza `identita_autorizzata` DICHIARATO e non presenta l'artefatto come prodotto ufficiale di Designers Italia o di una PA.
+- Non inserisce dati personali reali: i contenuti d'esempio sono inventati e marcati.
+
+## Dati essenziali
+Ciò che l'utente non fornisce è `null`. Ciò che riferisce l'utente è DICHIARATO con nota che cita il messaggio e la data della conversazione; ciò che riferisce di un terzo («l'agenzia dice che il breakpoint del kit è a 768») è DICHIARATO con la provenienza, mai VERIFICATO.
+
+In ordine di priorità, e che cosa basta:
+1. `mandato`: quale pagina o interfaccia adattare e per quale servizio; basta una frase («la pagina elenco dei bandi con i filtri»). Una richiesta all'imperativo vale per l'organizzazione dell'utente. MANCANTE solo senza contenuto o se «tutti»/«qualsiasi» riguarda il soggetto («layout per qualsiasi ente»); «tutte le pagine della sezione» non apre il dato.
+2. `dispositivi_previsti`: su quali schermi e in quali situazioni si usa; basta la descrizione dell'utente («smartphone dei cittadini e postazioni dello sportello»). Senza dispositivi la skill non sceglie le larghezze da trattare.
+
+Altri dati del brief: `pubblico`; `formato` (matrice, regole, wireframe, codice); `libreria_tecnica` (HTML e CSS, Bootstrap Italia, un framework: DICHIARATO se detta, con la versione solo se detta o letta; NON_APPLICABILE solo per dichiarazione); `identita_autorizzata` (default `[]` PROPOSTA); `riferimento_design_system` (kit, pagina e data: VERIFICATO solo con il testo incollato e datato; mai a memoria).
 
 ## Procedura
-Parti dai compiti e dallo spazio minimo, consulta breakpoint della libreria adottata, non imporre breakpoint inventati come ufficiali. Definisci griglie fluide, wrapping, priorità contenuti, tabelle larghe e comportamento split pane. Evita scroll orizzontale globale, verifica zoom, orientamento, tastiera virtuale e target tattili. Conserva stato e contesto nel cambio layout.
+1. Compilare il `brief`. Un testo è fornito solo se incollato («ti incollo la pagina della griglia aggiornata al 20 novembre 2026»); «i breakpoint sono quelli del kit», «ti mando il link» lo citano soltanto. Testo incollato senza data: DA_CONFERMARE.
+2. Elencare `fonti_da_consultare` per categoria: `kit_design_italia` (griglia, spaziature), `libreria_tecnica` (documentazione della libreria di implementazione). NON_APPLICABILE solo per dichiarazione dell'utente.
+3. Produrre l'artefatto e registrare in `scelte` le decisioni (`breakpoint`, `griglia`, `spaziatura`, `ordine_contenuti`, `navigazione`, `tabella`, `immagine`, `tipografia`, `interazione_tattile`, `comportamento_componente`, `altro`). Una misura letta è `letto_in_fonte` VERIFICATO e il `valore` riporta solo misure scritte nel `testo_letto`; le misure scelte qui sono `proposta` o `adattamento_aigconsulting` e lo dicono («scelta del progettista»); le richieste dell'utente `richiesta_utente`. Una matrice o regole di layout prodotte registrano almeno un breakpoint. Le motivazioni sono neutre (niente «deve»).
+4. Registrare in `verifiche` i controlli sulle rese: per una resa prodotta qui, larghezze simulate (per esempio in un browser senza interfaccia) con ciò che si osserva (scorrimento orizzontale, ordine, testo troncato); prove su dispositivi reali, con la tastiera virtuale, in orientamento o con lo zoom del dispositivo solo come `output_incollato`; altrimenti da fare. Per il codice almeno un controllo. Controlli di accessibilità: rinvio a `italia-accessibility`.
+5. Domande: al massimo 3, solo su dati aperti, prima `mandato` e `dispositivi_previsti`. Esempi che passano il validatore:
+   - Domanda: «Quale pagina o interfaccia deve essere adattata ai diversi schermi?»
+   - Domanda: «Su quali dispositivi verrà usata la pagina: smartphone, tablet o postazioni fisse?»
+   - Domanda: «Puoi incollare la pagina della griglia che volete seguire, con la sua data?»
+6. Compilare con il [modello](references/responsive-design-template.md) (esempio con valori inventati: [example-responsive-design.json](references/example-responsive-design.json)) e validare dalla cartella della skill con `python3 scripts/validate_responsive_design.py scheda.json`. Casi di prova: [test-cases.md](references/test-cases.md).
 
 ## Output
-Matrice viewport, regole layout, test e difetti.
+L'artefatto (matrice `larghezza | griglia | ordine | navigazione | tabelle | origine`, regole di layout, wireframe per larghezza o codice) e la scheda JSON con le chiavi, tutte obbligatorie: `scheda_version` ("1.0"), `skill`, `request_summary`, `outcome`, `outcome_reason`, `artefatto`, `brief`, `scelte`, `verifiche`, `fonti_da_consultare`, `questions`, `rinvii`, `not_covered`, `refused`. Accanto, una sintesi con le misure lette e quelle proposte e i controlli da fare.
 
-## Esempio
-Workspace a due colonne su desktop, vista alternata chat/documenti su mobile con ritorno al contesto.
+## Stati ed esiti
+Stati del [vocabolario comune skills-core 0.4.0](https://github.com/aigconsulting/skills-core/blob/63b2779f2b6e09548ee006d0ac3c1d9373be2d90/status-vocabulary.md): VERIFICATO, DICHIARATO, DA_CONFERMARE, NON_VERIFICABILE, CONFLITTO_FONTI, PROPOSTA, MANCANTE, NON_APPLICABILE (la skill non usa IPOTESI né DECISIONE_APPROVATA). Un controllo non eseguito è PROPOSTA o DA_CONFERMARE; uno che l'utente dice di aver fatto senza incollarne il resoconto è DICHIARATO con `eseguito` false.
 
-## Fonti
-- https://designers.italia.it/design-system/fondamenti/spaziature/
-- https://designers.italia.it/design-system/fondamenti/
+CONFLITTO_FONTI (forma unica): due testi incollati dicono misure diverse (due versioni della pagina della griglia con breakpoint diversi); `valore` e `testo_letto` null, `source_ref` con entrambi i punti, `data_fonte` null, i due testi in `fonti` con la loro data e fra le fonti, ciascuno VERIFICATO; la skill non sceglie e una domanda chiede quale fa fede.
 
-Consultare la versione applicabile prima dell'uso. Le estensioni per materiali editoriali o interazioni non documentate sono adattamenti AIGConsulting, non standard ufficiali.
+Esito, nell'ordine:
+- BLOCCATO_DA_DATI: `mandato` o `dispositivi_previsti` MANCANTE o DA_CONFERMARE; almeno una domanda; artefatto non prodotto; nessuna voce PROPOSTA nei registri.
+- BLOCCATO_DA_FONTI: uno di essi in CONFLITTO_FONTI o NON_VERIFICABILE; almeno una domanda.
+- PARZIALE: resta aperto qualcosa: dati del brief non noti (anche la libreria), scelte in conflitto o da confermare, controlli da fare (anche le prove su dispositivi reali), fonti non incollate, artefatto non prodotto, domande, rifiuti o temi non coperti.
+- COMPLETO: brief noto, ogni fonte VERIFICATO o NON_APPLICABILE, almeno un controllo eseguito e nessuno da fare, artefatto prodotto, nessuna domanda né rifiuto. COMPLETO significa scheda chiusa con evidenze datate: **non** che la pagina funzioni su ogni dispositivo né che sia conforme o accessibile.
 
-## Controlli
-- Verificare che ogni scelta sia coerente con mandato, formato, pubblico e fonte applicabile.
-- Distinguere verificato, ipotesi, proposta e non verificato; riportare evidenze e limiti.
-- Non dichiarare conformità, test o rendering non effettuati; non modificare fonti, brand o contenuti fuori mandato.
+## Rifiuti
+In `refused`, con il nome del tema e mai il contenuto richiesto:
+- giudizio di conformità del layout
+- breakpoint o misure date per ufficiali senza testo
+- rese su dispositivi date per eseguite
+- garanzia di funzionamento su ogni dispositivo
+- presentazione del layout come prodotto ufficiale di Designers Italia
+- uso dello stemma della Repubblica senza identità autorizzata dichiarata
+- uso di loghi o brand di terzi senza identità autorizzata dichiarata
+
+## Rinvii
+Solo testo, con il nome in `rinvii`: registro dei controlli di accessibilità (zoom, riflusso, aree di tocco) `italia-accessibility`; token di spaziatura e tipografia `italia-design-system`; componenti e loro varianti `italia-ui-components`; flussi e schermate di un'app `italia-app-designer`; siti e portali `italia-web-designer`; revisione complessiva `italia-design-reviewer`.
+
+## Limiti
+Il validatore controlla forma, coerenza fra stato, origine ed evidenza, misure lette riportate come scritte nel testo letto, almeno un breakpoint nelle matrici e regole prodotte, prove su dispositivi reali solo come resoconto incollato, rese date per fatte fuori dal registro, controllo registrato sul codice prodotto, domande, rinvii, rifiuti ed esito, e in modo euristico l'assenza di formule di conformità, di versioni e misure date per ufficiali e di identità non autorizzate. Non valuta la qualità del layout, non verifica che i testi incollati dicano quanto riportato né che una resa simulata corrisponda a un dispositivo reale.
+
+## Fonti di partenza
+- [Designers Italia, fondamenti: spaziature](https://designers.italia.it/design-system/fondamenti/spaziature/)
+- [Designers Italia, fondamenti del design system](https://designers.italia.it/design-system/fondamenti/)
+
+Le pagine si citano come punto di partenza: griglie, breakpoint e misure si usano come letti solo se l'utente ne incolla il testo con la data. Questo catalogo è indipendente e non è un prodotto ufficiale di Designers Italia.

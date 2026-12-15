@@ -127,7 +127,18 @@
     },
     {
       "name": "italia-responsive-design",
-      "path": "italia-responsive-design/SKILL.md"
+      "path": "italia-responsive-design/SKILL.md",
+      "version": "c2c5366fd937",
+      "files": [
+        "SKILL.md",
+        "references/example-responsive-design.json",
+        "references/responsive-design-template.md",
+        "references/test-cases.md",
+        "scripts/check_skill.py",
+        "scripts/test_responsive_design.py",
+        "scripts/validate_responsive_design.py",
+        "scripts/validator_common.py"
+      ]
     },
     {
       "name": "italia-design-reviewer",
