@@ -22,7 +22,7 @@ Attivare quando l'utente chiede di progettare una chat, un assistente vocale o u
 - Non usa stemma della Repubblica, loghi di PA o brand di terzi senza `identita_autorizzata` DICHIARATO e non presenta l'assistente come prodotto ufficiale di Designers Italia o di una PA.
 
 ## Dati essenziali
-Ciò che l'utente non fornisce è `null` con stato MANCANTE, mai PROPOSTA (la skill non propone i dati del brief). Ciò che riferisce l'utente è DICHIARATO con nota che cita il messaggio e la data della conversazione; ciò che riferisce di un terzo («il fornitore dice che l'operatore risponde in un'ora») è DICHIARATO con la provenienza, mai VERIFICATO, e non entra nei messaggi come fatto letto.
+Ciò che l'utente non fornisce è `null` con stato MANCANTE, mai PROPOSTA (la skill non propone i dati del brief). La nota di un dato non detto dice da dove manca, con la frase «il messaggio dell'utente del AAAA-MM-GG non lo indica» (la data della conversazione); mai «non indicato», «n.d.», «TBD», «da definire», che il validatore rifiuta come segnaposto. Ciò che riferisce l'utente è DICHIARATO con nota che cita il messaggio e la data della conversazione; ciò che riferisce di un terzo («il fornitore dice che l'operatore risponde in un'ora») è DICHIARATO con la provenienza, mai VERIFICATO, e non entra nei messaggi come fatto letto.
 
 In ordine di priorità, e che cosa basta:
 1. `mandato`: quale conversazione progettare e per quale servizio; basta una frase («la chat delle domande sulla mensa scolastica»). Una richiesta all'imperativo vale per l'organizzazione dell'utente. MANCANTE solo senza contenuto o se «tutti»/«qualsiasi» riguarda il soggetto («un assistente per qualsiasi ente»); «tutti i messaggi di errore» non apre il dato.

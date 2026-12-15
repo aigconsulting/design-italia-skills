@@ -215,9 +215,14 @@ def keys_exact(obj, allowed, label, errs):
     return not extra and not missing
 
 
+NOTE_HINT = ("; la nota di un dato non detto dice da dove manca: «il messaggio dell'utente del AAAA-MM-GG non lo indica», "
+             "mai «non indicato», «n.d.», «TBD» (Tema 7)")
+
+
 def opt_text(v, label, errs):
     if v is not None and is_placeholder(v):
-        errs.append(f"{label}: usare null oppure un testo reale (segnaposto o vuoto rifiutato)")
+        hint = NOTE_HINT if label.endswith(".note") or label.endswith(": note") else ""
+        errs.append(f"{label}: usare null oppure un testo reale (segnaposto o vuoto rifiutato){hint}")
 
 
 def unique_ids(items, label, errs):

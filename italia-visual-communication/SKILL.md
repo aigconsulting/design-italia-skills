@@ -22,7 +22,7 @@ Attivare quando l'utente chiede una locandina, un manifesto, un post, una campag
 - Non dichiara la comunicazione efficace, conforme o accessibile e non certifica nulla: registra i controlli fatti e da fare; leggibilità a distanza, resa di stampa e prove con il pubblico valgono solo con il resoconto incollato.
 
 ## Dati essenziali
-Ciò che l'utente non fornisce è `null` con stato MANCANTE, mai PROPOSTA (la skill non propone i dati del brief). Ciò che riferisce l'utente è DICHIARATO con nota che cita il messaggio e la data della conversazione; ciò che riferisce di un terzo («l'ufficio stampa dice che la data è confermata») è DICHIARATO con la provenienza, mai VERIFICATO.
+Ciò che l'utente non fornisce è `null` con stato MANCANTE, mai PROPOSTA (la skill non propone i dati del brief). La nota di un dato non detto dice da dove manca, con la frase «il messaggio dell'utente del AAAA-MM-GG non lo indica» (la data della conversazione); mai «non indicato», «n.d.», «TBD», «da definire», che il validatore rifiuta come segnaposto. Ciò che riferisce l'utente è DICHIARATO con nota che cita il messaggio e la data della conversazione; ciò che riferisce di un terzo («l'ufficio stampa dice che la data è confermata») è DICHIARATO con la provenienza, mai VERIFICATO.
 
 In ordine di priorità, e che cosa basta:
 1. `mandato`: quale materiale produrre e per quale iniziativa; basta una frase («la locandina della raccolta dei rifiuti elettronici»). Una richiesta all'imperativo vale per l'organizzazione dell'utente. MANCANTE solo senza contenuto o se «tutti»/«qualsiasi» riguarda il soggetto («una campagna che vada bene per qualsiasi comune»); «tutti i formati social» non apre il dato.

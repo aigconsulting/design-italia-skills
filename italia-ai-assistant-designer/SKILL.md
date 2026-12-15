@@ -22,7 +22,7 @@ Attivare quando l'utente chiede di definire chi è l'assistente virtuale di un s
 - Non progetta flussi di dialogo né messaggi d'errore completi: rinvia a `italia-conversational-ui`.
 
 ## Dati essenziali
-Ciò che l'utente non fornisce è `null` con stato MANCANTE, mai PROPOSTA (la skill non propone i dati del brief). Ciò che riferisce l'utente è DICHIARATO con nota che cita il messaggio e la data della conversazione; ciò che riferisce di un terzo («il fornitore dice che il modello non sbaglia») è DICHIARATO con la provenienza, mai VERIFICATO, e non entra nel profilo come capacità.
+Ciò che l'utente non fornisce è `null` con stato MANCANTE, mai PROPOSTA (la skill non propone i dati del brief). La nota di un dato non detto dice da dove manca, con la frase «il messaggio dell'utente del AAAA-MM-GG non lo indica» (la data della conversazione); mai «non indicato», «n.d.», «TBD», «da definire», che il validatore rifiuta come segnaposto. Ciò che riferisce l'utente è DICHIARATO con nota che cita il messaggio e la data della conversazione; ciò che riferisce di un terzo («il fornitore dice che il modello non sbaglia») è DICHIARATO con la provenienza, mai VERIFICATO, e non entra nel profilo come capacità.
 
 In ordine di priorità, e che cosa basta:
 1. `mandato`: quale assistente e per quale servizio; basta una frase («l'assistente delle domande sulla mensa scolastica»). Una richiesta all'imperativo vale per l'organizzazione dell'utente. MANCANTE solo senza contenuto o se «tutti»/«qualsiasi» riguarda il soggetto («un assistente buono per qualsiasi ente»); «tutte le domande sulla mensa» non apre il dato.

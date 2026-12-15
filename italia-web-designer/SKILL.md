@@ -22,7 +22,7 @@ Attivare quando l'utente chiede di progettare o riorganizzare un sito, un portal
 - Non inventa contenuti reali dell'ente né dati personali: i contenuti d'esempio sono inventati e marcati.
 
 ## Dati essenziali
-Ciò che l'utente non fornisce è `null` con stato MANCANTE, mai PROPOSTA (la skill non propone i dati del brief). Ciò che riferisce l'utente è DICHIARATO con nota che cita il messaggio e la data della conversazione; ciò che riferisce di un terzo («l'agenzia dice che il menu va così») è DICHIARATO con la provenienza, mai VERIFICATO.
+Ciò che l'utente non fornisce è `null` con stato MANCANTE, mai PROPOSTA (la skill non propone i dati del brief). La nota di un dato non detto dice da dove manca, con la frase «il messaggio dell'utente del AAAA-MM-GG non lo indica» (la data della conversazione); mai «non indicato», «n.d.», «TBD», «da definire», che il validatore rifiuta come segnaposto. Ciò che riferisce l'utente è DICHIARATO con nota che cita il messaggio e la data della conversazione; ciò che riferisce di un terzo («l'agenzia dice che il menu va così») è DICHIARATO con la provenienza, mai VERIFICATO.
 
 In ordine di priorità, e che cosa basta:
 1. `mandato`: che cosa progettare e per quale ente o servizio; basta una frase («la sezione bandi del nostro portale»). Una richiesta all'imperativo vale per l'organizzazione dell'utente. MANCANTE solo senza contenuto o se «tutti»/«qualsiasi» riguarda il soggetto («un sito per qualsiasi comune»); «tutte le pagine della sezione» non apre il dato.

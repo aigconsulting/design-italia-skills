@@ -91,6 +91,17 @@ class Fatti(unittest.TestCase):
         self.assertTrue(vc.is_placeholder("TBD"))
         self.assertFalse(vc.is_placeholder("dato non indicato nel testo incollato"))
 
+    def test_placeholder_note_and_phrase(self):
+        """Tema 7: nota segnaposto rifiutata con la frase da usare; la frase passa; la regola è scritta in SKILL e modello."""
+        for bad in ("non indicato", "n.d.", "TBD"):
+            self.has(self.check(fact(None, "MANCANTE", bad)), "non lo indica")
+        self.assertEqual(self.check(fact(None, "MANCANTE", "il messaggio dell'utente del 2026-12-15 non lo indica")), [])
+        for name, (d, _, _) in pilot_skills().items():
+            tpl = next((d / "references").glob("*-template.md")).read_text(encoding="utf-8")
+            for text in ((d / "SKILL.md").read_text(encoding="utf-8"), tpl):
+                self.assertIn("«il messaggio dell'utente del AAAA-MM-GG non lo indica»", text, name)
+                self.assertIn("mai «non indicato», «n.d.», «TBD»", text, name)
+
     def test_declared_needs_message_note(self):
         self.assertEqual(self.check(fact()), [])
         self.has(self.check(fact(note="da chat")), "DICHIARATO richiede una nota")
