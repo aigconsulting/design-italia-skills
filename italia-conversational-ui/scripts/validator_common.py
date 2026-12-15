@@ -815,6 +815,15 @@ def outcome_rules(doc, errs, *, brief_status, essentials, categories, scelte_st,
                   extra_blockers=(), optional_categories=None):
     """Esito, nell'ordine: BLOCCATO_DA_DATI (essenziale MANCANTE o DA_CONFERMARE), BLOCCATO_DA_FONTI (essenziale in
     CONFLITTO_FONTI o NON_VERIFICABILE), poi PARZIALE o COMPLETO."""
+    # Tema 5: BLOCCATO_DA_FONTI solo con un essenziale in conflitto nel suo insieme; se il conflitto sta in una scelta, è un
+    # conflitto su una parte: solo quella scelta in CONFLITTO_FONTI, l'essenziale resta noto per il resto, esito PARZIALE.
+    part = sorted(k for k, st in scelte_st.items() if st == "CONFLITTO_FONTI")
+    for k in essentials:
+        if brief_status.get(k) == "CONFLITTO_FONTI" and part:
+            errs.append(f"brief.{k}: il conflitto riguarda una parte (scelte {', '.join(part)} in CONFLITTO_FONTI): va in "
+                        f"CONFLITTO_FONTI solo la voce che diverge, {k} resta noto per il resto (VERIFICATO) ed esito "
+                        "PARZIALE; BLOCCATO_DA_FONTI solo se l'essenziale nel suo insieme è in conflitto (nessuna scelta ne "
+                        "deriva)")
     unknown = [k for k in essentials if brief_status.get(k) in ("MANCANTE", "DA_CONFERMARE")]
     stuck = [k for k in essentials if brief_status.get(k) in ("CONFLITTO_FONTI", "NON_VERIFICABILE")]
     required = "BLOCCATO_DA_DATI" if unknown else "BLOCCATO_DA_FONTI" if stuck else None

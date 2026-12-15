@@ -418,6 +418,24 @@ class Repo(unittest.TestCase):
             doc["outcome"], doc["outcome_reason"] = "PARZIALE", "il formato non è indicato nel messaggio"
             self.assertEqual(mod.validate(doc), [], name)
 
+    def test_conflict_on_a_part_is_partial(self):
+        """Tema 5: BLOCCATO_DA_FONTI solo con un essenziale in conflitto nel suo insieme; un conflitto su una parte mette in
+        CONFLITTO_FONTI solo la scelta interessata (esito PARZIALE)."""
+        d, v, ex = pilot_skills()["italia-infographic-designer"]
+        mod = load_validator(d, v)
+        doc = json.loads(ex.read_text(encoding="utf-8"))
+        fonti = [{"source_ref": "riepilogo A", "examined": True, "data_fonte": "2026-11-30", "riportato": "1.240 domande"},
+                 {"source_ref": "riepilogo B", "examined": True, "data_fonte": "2026-09-15", "riportato": "1.198 domande"}]
+        whole = fact(None, "CONFLITTO_FONTI", "due riepiloghi incollati divergono", True, "riepiloghi A e B", None, fonti)
+        doc["brief"]["dati"] = whole
+        msg = "il conflitto riguarda una parte"
+        self.assertFalse([e for e in mod.validate(doc) if msg in e])
+        s = next(x for x in doc["scelte"] if x["elemento"] == "dato")
+        ids = [f["id"] for f in doc["fonti_da_consultare"] if f["categoria"] == "dati"]
+        s.update(valore=None, testo_letto=None, status="CONFLITTO_FONTI", source_ref="riepiloghi A e B", examined=True,
+                 data_fonte=None, fonti=fonti, fonti_ids=ids, riferimento_fonte=None, note="due testi incollati divergono")
+        self.assertTrue([e for e in mod.validate(doc) if msg in e])
+
     def test_test_cases_status_line(self):
         for name, (d, _, _) in pilot_skills().items():
             tc = (d / "references" / "test-cases.md").read_text(encoding="utf-8")

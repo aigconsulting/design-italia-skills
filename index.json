@@ -4,7 +4,7 @@
     {
       "name": "italia-design-orchestrator",
       "path": "italia-design-orchestrator/SKILL.md",
-      "version": "85f00d2fe666",
+      "version": "25e17dff8c6e",
       "files": [
         "SKILL.md",
         "references/design-orchestrator-template.md",
@@ -19,7 +19,7 @@
     {
       "name": "italia-design-system",
       "path": "italia-design-system/SKILL.md",
-      "version": "73cc07bd496e",
+      "version": "823f62ef27dd",
       "files": [
         "SKILL.md",
         "references/design-system-template.md",
@@ -35,7 +35,7 @@
     {
       "name": "italia-web-designer",
       "path": "italia-web-designer/SKILL.md",
-      "version": "cc86852fab38",
+      "version": "b0fe746efe5d",
       "files": [
         "SKILL.md",
         "references/example-web-designer.json",
@@ -50,7 +50,7 @@
     {
       "name": "italia-app-designer",
       "path": "italia-app-designer/SKILL.md",
-      "version": "ebb5a3b29ab9",
+      "version": "7264527bde6f",
       "files": [
         "SKILL.md",
         "references/app-designer-template.md",
@@ -65,7 +65,7 @@
     {
       "name": "italia-ui-components",
       "path": "italia-ui-components/SKILL.md",
-      "version": "1251cac9705d",
+      "version": "52fcc2ab3726",
       "files": [
         "SKILL.md",
         "references/example-ui-components.json",
@@ -80,7 +80,7 @@
     {
       "name": "italia-document-designer",
       "path": "italia-document-designer/SKILL.md",
-      "version": "e28b5c6a75b4",
+      "version": "3bc83f0fd60c",
       "files": [
         "SKILL.md",
         "references/document-designer-template.md",
@@ -95,7 +95,7 @@
     {
       "name": "italia-presentation-designer",
       "path": "italia-presentation-designer/SKILL.md",
-      "version": "77609c38c804",
+      "version": "7e89bb4b6d81",
       "files": [
         "SKILL.md",
         "references/example-presentation-designer.json",
@@ -110,7 +110,7 @@
     {
       "name": "italia-infographic-designer",
       "path": "italia-infographic-designer/SKILL.md",
-      "version": "9c11e275edb0",
+      "version": "186d83f0b276",
       "files": [
         "SKILL.md",
         "references/example-infographic-designer.json",
@@ -125,7 +125,7 @@
     {
       "name": "italia-data-visualization",
       "path": "italia-data-visualization/SKILL.md",
-      "version": "cf94ead632db",
+      "version": "4abdf1b13238",
       "files": [
         "SKILL.md",
         "references/data-visualization-template.md",
@@ -141,7 +141,7 @@
     {
       "name": "italia-visual-communication",
       "path": "italia-visual-communication/SKILL.md",
-      "version": "6129004dc5a0",
+      "version": "7c82310903cb",
       "files": [
         "SKILL.md",
         "references/example-visual-communication.json",
@@ -156,7 +156,7 @@
     {
       "name": "italia-conversational-ui",
       "path": "italia-conversational-ui/SKILL.md",
-      "version": "0d8b52bd56bf",
+      "version": "7c6777f3bfc6",
       "files": [
         "SKILL.md",
         "references/conversational-ui-template.md",
@@ -171,7 +171,7 @@
     {
       "name": "italia-ai-assistant-designer",
       "path": "italia-ai-assistant-designer/SKILL.md",
-      "version": "c87a02324743",
+      "version": "ca56e71605ba",
       "files": [
         "SKILL.md",
         "references/ai-assistant-designer-template.md",
@@ -186,7 +186,7 @@
     {
       "name": "italia-content-design",
       "path": "italia-content-design/SKILL.md",
-      "version": "63c0446d2418",
+      "version": "75d8b04fddea",
       "files": [
         "SKILL.md",
         "references/content-design-template.md",
@@ -201,7 +201,7 @@
     {
       "name": "italia-accessibility",
       "path": "italia-accessibility/SKILL.md",
-      "version": "abcf1ab6406f",
+      "version": "cf0e619135e4",
       "files": [
         "SKILL.md",
         "references/accessibility-template.md",
@@ -217,7 +217,7 @@
     {
       "name": "italia-responsive-design",
       "path": "italia-responsive-design/SKILL.md",
-      "version": "0dc58302712a",
+      "version": "b84769009075",
       "files": [
         "SKILL.md",
         "references/example-responsive-design.json",
@@ -232,7 +232,7 @@
     {
       "name": "italia-design-reviewer",
       "path": "italia-design-reviewer/SKILL.md",
-      "version": "4c8746e45350",
+      "version": "04dcb99fe52d",
       "files": [
         "SKILL.md",
         "references/design-reviewer-template.md",
