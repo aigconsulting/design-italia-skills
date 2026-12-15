@@ -8,7 +8,7 @@
     {
       "name": "italia-design-system",
       "path": "italia-design-system/SKILL.md",
-      "version": "b0e2cbe39ae4",
+      "version": "7e63b2bccf16",
       "files": [
         "SKILL.md",
         "references/design-system-template.md",
@@ -24,7 +24,7 @@
     {
       "name": "italia-web-designer",
       "path": "italia-web-designer/SKILL.md",
-      "version": "1432efa78b75",
+      "version": "2d7a86c8ea59",
       "files": [
         "SKILL.md",
         "references/example-web-designer.json",
@@ -75,7 +75,7 @@
     {
       "name": "italia-content-design",
       "path": "italia-content-design/SKILL.md",
-      "version": "856ae54bb3bb",
+      "version": "6dbb4bc3be88",
       "files": [
         "SKILL.md",
         "references/content-design-template.md",
@@ -90,7 +90,7 @@
     {
       "name": "italia-accessibility",
       "path": "italia-accessibility/SKILL.md",
-      "version": "87f465d666e5",
+      "version": "6043f1d9d9ef",
       "files": [
         "SKILL.md",
         "references/accessibility-template.md",
