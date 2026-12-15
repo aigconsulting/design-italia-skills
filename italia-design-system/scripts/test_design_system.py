@@ -41,7 +41,7 @@ def proposta_fonte(f, note="citato dall'utente e non incollato"):
 
 def blocked(s):
     """Scheda bloccata: mandato MANCANTE, registri senza PROPOSTA, artefatto non prodotto, una domanda."""
-    s["brief"]["mandato"] = missing()
+    s["brief"]["mandato"] = s["brief"]["pubblico"] = missing()  # nessun contenuto detto (Tema 6)
     s["outcome"], s["outcome_reason"] = "BLOCCATO_DA_DATI", "manca il mandato: che cosa produrre e per chi"
     s["artefatto"].update(prodotto=False, motivo_non_prodotto="senza mandato il sistema visivo non si progetta")
     s["scelte"] = [x for x in s["scelte"] if x["status"] != "PROPOSTA"]

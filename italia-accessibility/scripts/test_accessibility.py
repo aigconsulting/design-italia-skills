@@ -40,6 +40,7 @@ def missing(note=None):
 
 def blocked(s):
     s["brief"]["mandato"], s["brief"]["oggetto_del_controllo"] = missing(), missing()
+    s["brief"]["pubblico"] = s["brief"]["criteri_di_riferimento"] = missing()  # nessun contenuto detto (Tema 6)
     s["outcome"], s["outcome_reason"] = "BLOCCATO_DA_DATI", "mancano il mandato e l'oggetto del controllo"
     s["artefatto"].update(prodotto=False, motivo_non_prodotto="senza oggetto il registro dei controlli non si compila")
     s["scelte"], s["verifiche"] = [], []

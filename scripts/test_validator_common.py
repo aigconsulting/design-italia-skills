@@ -436,6 +436,31 @@ class Repo(unittest.TestCase):
                  data_fonte=None, fonti=fonti, fonti_ids=ids, riferimento_fonte=None, note="due testi incollati divergono")
         self.assertTrue([e for e in mod.validate(doc) if msg in e])
 
+    def test_vague_mandate_rule(self):
+        """Tema 6: `mandato` MANCANTE solo senza contenuto; con un dato del brief detto è DICHIARATO."""
+        msg = "il messaggio porta un contenuto"
+        for name, (d, v, ex) in pilot_skills().items():
+            mod = load_validator(d, v)
+            if "mandato" not in mod.ESSENZIALI:
+                continue
+            doc = json.loads(ex.read_text(encoding="utf-8"))
+            errs = []
+            doc["brief"]["mandato"] = fact(None, "MANCANTE", "il messaggio dell'utente del 2026-12-15 non lo indica")
+            vc.check_mandate_content(doc, {}, errs)
+            if any(k not in vc.CONTENT_EXCLUDED and f.get("status") in vc.KNOWN for k, f in doc["brief"].items()):
+                self.assertTrue([e for e in errs if msg in e], name)
+            for k in doc["brief"]:
+                if k not in vc.CONTENT_EXCLUDED and k != "mandato":
+                    doc["brief"][k] = fact(None, "MANCANTE", "il messaggio dell'utente del 2026-12-15 non lo indica")
+            errs = []
+            vc.check_mandate_content(doc, {}, errs)
+            self.assertEqual(errs, [], name)
+            doc["brief"]["pubblico" if "pubblico" in doc["brief"] else next(iter(doc["brief"]))] = fact()
+            doc["brief"]["mandato"]["note"] = "il messaggio chiede un sito per «qualsiasi comune»"
+            errs = []
+            vc.check_mandate_content(doc, {}, errs)
+            self.assertEqual(errs, [], name)
+
     def test_test_cases_status_line(self):
         for name, (d, _, _) in pilot_skills().items():
             tc = (d / "references" / "test-cases.md").read_text(encoding="utf-8")

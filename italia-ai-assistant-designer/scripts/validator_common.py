@@ -911,6 +911,30 @@ def brief_said(key):
     return said
 
 
+# Tema 6: regola del mandato. `mandato` è DICHIARATO con le parole dell'utente quando il messaggio nomina l'artefatto e porta
+# un contenuto; MANCANTE solo senza un artefatto concreto, per pareri o garanzie senza oggetto o con «tutti»/«qualsiasi»
+# riferito al soggetto. Controllo (come il Tema 2 dei fondi): `mandato` MANCANTE mentre la scheda registra un contenuto del
+# messaggio (un altro dato del brief detto, esclusi formato, identità e riferimento al kit; un testo incollato ed esaminato;
+# una voce dichiarata o letta) è incoerente, salvo «tutti»/«qualsiasi» riferito al soggetto nella nota.
+CONTENT_EXCLUDED = {"mandato", "formato", "identita_autorizzata", "riferimento_design_system"}
+
+
+def check_mandate_content(doc, by_id, errs):
+    brief = doc.get("brief") if isinstance(doc.get("brief"), dict) else {}
+    m = brief.get("mandato")
+    if not isinstance(m, dict) or m.get("status") != "MANCANTE":
+        return
+    if isinstance(m.get("note"), str) and ANY_SUBJECT_RE.search(m["note"]):
+        return
+    said = sorted(k for k, f in brief.items() if k not in CONTENT_EXCLUDED and isinstance(f, dict)
+                  and f.get("status") in KNOWN)
+    if said:
+        errs.append(f"brief.mandato: il messaggio porta un contenuto (dati del brief detti: {', '.join(said)}): "
+                    "`mandato` è DICHIARATO con le parole "
+                    "dell'utente, non MANCANTE; MANCANTE solo senza un artefatto concreto, per pareri o garanzie senza "
+                    "oggetto o con «tutti»/«qualsiasi» riferito al soggetto")
+
+
 def identity_authorized(brief):
     f = brief.get("identita_autorizzata") if isinstance(brief, dict) else None
     return isinstance(f, dict) and f.get("status") in KNOWN and isinstance(f.get("value"), list) and bool(f["value"])
@@ -970,6 +994,8 @@ def validate_scheda(doc, *, name, essentials, brief_keys, list_keys=("identita_a
     if essential_sources is None:
         essential_sources = {k: k for k in essentials if k in categories}
     resolved = check_questions(doc, targets, essentials, errs, by_id, essential_sources)
+    if "mandato" in essentials:
+        check_mandate_content(doc, by_id, errs)
     check_aux(doc, name, errs)
     ctx = {"brief_status": brief_status, "scelte": scelte_st, "verifiche": verifiche_st, "fonti": by_id}
     extra_blockers = (extra(doc, ctx, errs) or ()) if extra else ()
