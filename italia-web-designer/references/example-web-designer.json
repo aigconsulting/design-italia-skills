@@ -1,0 +1,235 @@
+{
+  "scheda_version": "1.0",
+  "skill": "italia-web-designer",
+  "request_summary": "Alberatura e wireframe della sezione bandi e contributi per le imprese del portale di un comune inventato, sui contenuti incollati dall'utente; esempio con valori inventati.",
+  "outcome": "COMPLETO",
+  "outcome_reason": null,
+  "artefatto": {
+    "tipo": "wireframe",
+    "descrizione": "Alberatura della sezione e wireframe di tre pagine: sezione, elenco dei bandi con filtri, scheda del bando (esempio inventato).",
+    "prodotto": true,
+    "motivo_non_prodotto": null
+  },
+  "brief": {
+    "mandato": {
+      "value": "alberatura e wireframe della sezione bandi e contributi del portale del Comune di Valdoria (ente inventato)",
+      "status": "DICHIARATO",
+      "note": "dichiarato nel messaggio dell'utente del 2026-12-10",
+      "examined": false,
+      "source_ref": null,
+      "data_fonte": null,
+      "fonti": []
+    },
+    "pubblico": {
+      "value": "imprese e professionisti che cercano contributi",
+      "status": "DICHIARATO",
+      "note": "dichiarato nel messaggio dell'utente del 2026-12-10",
+      "examined": false,
+      "source_ref": null,
+      "data_fonte": null,
+      "fonti": []
+    },
+    "formato": {
+      "value": "sito web, nuova sezione del portale esistente",
+      "status": "DICHIARATO",
+      "note": "dichiarato nel messaggio dell'utente del 2026-12-10",
+      "examined": false,
+      "source_ref": null,
+      "data_fonte": null,
+      "fonti": []
+    },
+    "identita_autorizzata": {
+      "value": [],
+      "status": "PROPOSTA",
+      "note": "nessuna identità dichiarata nel messaggio dell'utente del 2026-12-10: l'artefatto usa solo elementi neutri",
+      "examined": false,
+      "source_ref": null,
+      "data_fonte": null,
+      "fonti": []
+    },
+    "riferimento_design_system": {
+      "value": "estratto della documentazione dei componenti incollato dall'utente (testo inventato per l'esempio)",
+      "status": "VERIFICATO",
+      "note": "letto nel testo incollato",
+      "examined": true,
+      "source_ref": "estratto della documentazione dei componenti incollato dall'utente, pagina aggiornata il 2026-11-20 (esempio), sezione Briciole di pane",
+      "data_fonte": "2026-11-20",
+      "fonti": []
+    },
+    "contenuti_disponibili": {
+      "value": "elenco di dodici bandi con titolo, destinatari e scadenza (inventato)",
+      "status": "DICHIARATO",
+      "note": "incollato nel messaggio dell'utente del 2026-12-10",
+      "examined": false,
+      "source_ref": null,
+      "data_fonte": null,
+      "fonti": []
+    }
+  },
+  "scelte": [
+    {
+      "id": "s1",
+      "elemento": "alberatura",
+      "descrizione": "struttura della sezione",
+      "valore": "Bandi e contributi > Elenco dei bandi > Scheda del bando; Domande frequenti",
+      "origine": "proposta",
+      "motivazione": "percorsi organizzati sul compito dell'impresa: trovare un bando e capire se fa al caso suo",
+      "testo_letto": null,
+      "riferimento_fonte": null,
+      "fonti_ids": [],
+      "status": "PROPOSTA",
+      "note": null,
+      "examined": false,
+      "source_ref": null,
+      "data_fonte": null,
+      "fonti": []
+    },
+    {
+      "id": "s2",
+      "elemento": "componente",
+      "descrizione": "briciole di pane in testa a ogni pagina della sezione",
+      "valore": "percorso dalla pagina iniziale alla pagina corrente",
+      "origine": "letto_in_fonte",
+      "motivazione": "componente letto nell'estratto incollato",
+      "testo_letto": "Le briciole di pane mostrano il percorso dalla pagina iniziale alla pagina corrente (testo inventato per l'esempio).",
+      "riferimento_fonte": "sezione Briciole di pane (esempio)",
+      "fonti_ids": [
+        "f1"
+      ],
+      "status": "VERIFICATO",
+      "note": "letto nel testo incollato, come scritto",
+      "examined": true,
+      "source_ref": "estratto della documentazione dei componenti incollato dall'utente, pagina aggiornata il 2026-11-20 (esempio), sezione Briciole di pane",
+      "data_fonte": "2026-11-20",
+      "fonti": []
+    },
+    {
+      "id": "s3",
+      "elemento": "pattern",
+      "descrizione": "filtri dell'elenco dei bandi",
+      "valore": "filtri per stato del bando e per destinatari",
+      "origine": "proposta",
+      "motivazione": "i dodici bandi incollati si distinguono per stato e destinatari",
+      "testo_letto": null,
+      "riferimento_fonte": null,
+      "fonti_ids": [],
+      "status": "PROPOSTA",
+      "note": null,
+      "examined": false,
+      "source_ref": null,
+      "data_fonte": null,
+      "fonti": []
+    },
+    {
+      "id": "s4",
+      "elemento": "testo",
+      "descrizione": "scadenza nella scheda del bando",
+      "valore": "scadenza nella prima riga della scheda",
+      "origine": "richiesta_utente",
+      "motivazione": "richiesta dell'utente per tutte le schede",
+      "testo_letto": null,
+      "riferimento_fonte": null,
+      "fonti_ids": [],
+      "status": "DICHIARATO",
+      "note": "dichiarato nel messaggio dell'utente del 2026-12-10: «la scadenza deve vedersi subito»",
+      "examined": false,
+      "source_ref": null,
+      "data_fonte": null,
+      "fonti": []
+    },
+    {
+      "id": "s5",
+      "elemento": "navigazione",
+      "descrizione": "voci del menu della sezione",
+      "valore": "quattro voci al primo livello",
+      "origine": "adattamento_aigconsulting",
+      "motivazione": "adattamento AIGConsulting: poche voci al primo livello, scelta del progettista",
+      "testo_letto": null,
+      "riferimento_fonte": null,
+      "fonti_ids": [],
+      "status": "PROPOSTA",
+      "note": null,
+      "examined": false,
+      "source_ref": null,
+      "data_fonte": null,
+      "fonti": []
+    }
+  ],
+  "verifiche": [
+    {
+      "id": "v1",
+      "controllo": "corrispondenza fra alberatura e contenuti incollati",
+      "oggetto": "alberatura prodotta in questa risposta",
+      "metodo": "confronto voce per voce con l'elenco dei bandi incollato",
+      "eseguito": true,
+      "provenienza_evidenza": "resa_prodotta",
+      "evidenza": "confronto eseguito fra l'alberatura prodotta e l'elenco incollato",
+      "data_esecuzione": "2026-12-10",
+      "risultato": "dodici bandi su dodici collocati in una scheda; nessuna voce di menu senza contenuto",
+      "soglia_letta": null,
+      "fonti_ids": [],
+      "status": "VERIFICATO",
+      "note": null
+    },
+    {
+      "id": "v2",
+      "controllo": "profondità dei percorsi",
+      "oggetto": "alberatura prodotta in questa risposta",
+      "metodo": "conteggio dei clic dalla pagina della sezione",
+      "eseguito": true,
+      "provenienza_evidenza": "resa_prodotta",
+      "evidenza": "conteggio eseguito sull'alberatura prodotta, percorso per percorso",
+      "data_esecuzione": "2026-12-10",
+      "risultato": "ogni scheda a due clic dalla pagina della sezione",
+      "soglia_letta": null,
+      "fonti_ids": [],
+      "status": "VERIFICATO",
+      "note": null
+    }
+  ],
+  "fonti_da_consultare": [
+    {
+      "id": "f1",
+      "categoria": "kit_design_italia",
+      "descrizione": "estratto della documentazione dei componenti di Designers Italia, incollato dall'utente",
+      "testo_incollato": true,
+      "riferimento_fonte": "sezione Briciole di pane (esempio)",
+      "status": "VERIFICATO",
+      "note": "testo incollato con la data di aggiornamento della pagina",
+      "examined": true,
+      "source_ref": "estratto della documentazione dei componenti incollato dall'utente, pagina aggiornata il 2026-11-20 (esempio)",
+      "data_fonte": "2026-11-20",
+      "fonti": []
+    },
+    {
+      "id": "f2",
+      "categoria": "modello_di_sito",
+      "descrizione": "modello di sito applicabile all'ente",
+      "testo_incollato": false,
+      "riferimento_fonte": null,
+      "status": "NON_APPLICABILE",
+      "note": "l'utente dichiara nel messaggio del 2026-12-10: «per questa sezione non seguiamo un modello di sito»",
+      "examined": false,
+      "source_ref": null,
+      "data_fonte": null,
+      "fonti": []
+    },
+    {
+      "id": "f3",
+      "categoria": "contenuti_ente",
+      "descrizione": "elenco dei bandi della sezione, incollato dall'utente (inventato)",
+      "testo_incollato": true,
+      "riferimento_fonte": "elenco completo (esempio)",
+      "status": "VERIFICATO",
+      "note": "testo incollato con la data di aggiornamento",
+      "examined": true,
+      "source_ref": "elenco dei bandi incollato dall'utente, aggiornato il 2026-12-01 (esempio)",
+      "data_fonte": "2026-12-01",
+      "fonti": []
+    }
+  ],
+  "questions": [],
+  "rinvii": [],
+  "not_covered": [],
+  "refused": []
+}

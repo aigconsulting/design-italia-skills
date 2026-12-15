@@ -1,14 +1,86 @@
 name: Catalog checks
-on: [pull_request, push]
+on:
+  pull_request:
+  push:
+    branches: [main]
 permissions:
   contents: read
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
 jobs:
   test:
+    name: Controlli statici e unit test
     runs-on: ubuntu-latest
-    timeout-minutes: 5
+    timeout-minutes: 10
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - run: python3 scripts/check_catalog.py
+
+      - name: Catalogo e struttura minima (check_catalog.py)
+        run: python3 scripts/check_catalog.py
+
+      - name: Controlli statici delle skill pilotate (check_skill.py)
+        run: |
+          set -euo pipefail
+          shopt -s nullglob
+          for script in italia-*/scripts/check_skill.py; do
+            echo "::group::$script"
+            python3 "$script"
+            echo "::endgroup::"
+          done
+        shell: bash
+
+      - name: Unit test dei validatori (test_*.py)
+        run: |
+          set -euo pipefail
+          shopt -s nullglob
+          for script in italia-*/scripts/test_*.py; do
+            echo "::group::$script"
+            python3 "$script"
+            echo "::endgroup::"
+          done
+        shell: bash
+
+      - name: Moduli comuni (sorgenti, copie e test)
+        run: |
+          set -euo pipefail
+          python3 scripts/sync_common.py --check
+          python3 scripts/test_validator_common.py
+        shell: bash
+
+      - name: Ogni validatore pilotato sul proprio esempio (anche da copia isolata)
+        run: |
+          set -euo pipefail
+          shopt -s nullglob
+          for common in italia-*/scripts/validator_common.py; do
+            skill="${common%%/*}"
+            validators=("$skill"/scripts/validate_*.py)
+            examples=("$skill"/references/example-*.json)
+            if [ "${#validators[@]}" -ne 1 ] || [ "${#examples[@]}" -ne 1 ]; then
+              echo "::error::$skill deve avere un solo validate_*.py e un solo example-*.json"; exit 1
+            fi
+            echo "::group::$skill"
+            python3 "${validators[0]}" "${examples[0]}"
+            iso="$RUNNER_TEMP/iso"
+            rm -rf "$iso" && mkdir -p "$iso" && cp -r "$skill" "$iso/"
+            python3 -I "$iso/${validators[0]}" "$iso/${examples[0]}"
+            echo "::endgroup::"
+          done
+        shell: bash
+
+      - name: Vocabolario di stati (skills-core, commit fissato)
+        uses: actions/checkout@v4
+        with:
+          repository: aigconsulting/skills-core
+          ref: 63b2779f2b6e09548ee006d0ac3c1d9373be2d90
+          path: .skills-core
+      - name: Verifica vocabolario in modalità strict
+        run: |
+          mv .skills-core "$RUNNER_TEMP/skills-core"
+          python3 "$RUNNER_TEMP/skills-core/scripts/check_status_vocabulary.py" . --strict
+
+      - name: Congruenza del catalogo di distribuzione (index.json)
+        run: python3 scripts/check_index.py

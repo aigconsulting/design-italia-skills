@@ -1,0 +1,209 @@
+{
+  "scheda_version": "1.0",
+  "skill": "italia-design-system",
+  "request_summary": "Tabella dei token di colore, tipografia e spaziatura per il portale dei servizi online di un comune inventato, con il calcolo del contrasto delle coppie di colori; esempio con valori inventati.",
+  "outcome": "COMPLETO",
+  "outcome_reason": null,
+  "artefatto": {
+    "tipo": "tabella_token",
+    "descrizione": "Tabella dei token con ruolo, valore, origine e destinazione: colore primario, testo principale, sfondo, corpo del testo e unità di spaziatura (esempio inventato).",
+    "prodotto": true,
+    "motivo_non_prodotto": null
+  },
+  "brief": {
+    "mandato": {
+      "value": "tabella dei token di colore, tipografia e spaziatura per il portale dei servizi online del Comune di Valdoria (ente inventato)",
+      "status": "DICHIARATO",
+      "note": "dichiarato nel messaggio dell'utente del 2026-12-10",
+      "examined": false,
+      "source_ref": null,
+      "data_fonte": null,
+      "fonti": []
+    },
+    "pubblico": {
+      "value": "cittadini e imprese che usano i servizi online del comune",
+      "status": "DICHIARATO",
+      "note": "dichiarato nel messaggio dell'utente del 2026-12-10",
+      "examined": false,
+      "source_ref": null,
+      "data_fonte": null,
+      "fonti": []
+    },
+    "formato": {
+      "value": "sito web, fogli di stile scritti dal fornitore dell'ente",
+      "status": "DICHIARATO",
+      "note": "dichiarato nel messaggio dell'utente del 2026-12-10",
+      "examined": false,
+      "source_ref": null,
+      "data_fonte": null,
+      "fonti": []
+    },
+    "identita_autorizzata": {
+      "value": [],
+      "status": "PROPOSTA",
+      "note": "nessuna identità dichiarata nel messaggio dell'utente del 2026-12-10: la tabella usa solo elementi neutri",
+      "examined": false,
+      "source_ref": null,
+      "data_fonte": null,
+      "fonti": []
+    },
+    "riferimento_design_system": {
+      "value": "estratto dei fondamenti sui colori incollato dall'utente (testo inventato per l'esempio)",
+      "status": "VERIFICATO",
+      "note": "letto nel testo incollato",
+      "examined": true,
+      "source_ref": "estratto incollato dall'utente, pagina aggiornata il 2026-11-20 (esempio), sezione Colori",
+      "data_fonte": "2026-11-20",
+      "fonti": []
+    }
+  },
+  "scelte": [
+    {
+      "id": "s1",
+      "elemento": "colore",
+      "descrizione": "colore primario per azioni e collegamenti",
+      "valore": "#0B5FAD",
+      "origine": "letto_in_fonte",
+      "motivazione": "valore letto nell'estratto incollato",
+      "testo_letto": "Il colore primario #0B5FAD si usa per azioni e collegamenti (testo inventato per l'esempio).",
+      "riferimento_fonte": "sezione Colori, paragrafo 2 (esempio)",
+      "fonti_ids": [
+        "f1"
+      ],
+      "status": "VERIFICATO",
+      "note": "letto nel testo incollato, come scritto",
+      "examined": true,
+      "source_ref": "estratto incollato dall'utente, pagina aggiornata il 2026-11-20 (esempio), sezione Colori, paragrafo 2",
+      "data_fonte": "2026-11-20",
+      "fonti": []
+    },
+    {
+      "id": "s2",
+      "elemento": "colore",
+      "descrizione": "testo principale su sfondo chiaro",
+      "valore": "#1A1A1A su #FFFFFF",
+      "origine": "proposta",
+      "motivazione": "proposto per separare il testo dal colore delle azioni; rapporto calcolato nel controllo v1",
+      "testo_letto": null,
+      "riferimento_fonte": null,
+      "fonti_ids": [],
+      "status": "PROPOSTA",
+      "note": null,
+      "examined": false,
+      "source_ref": null,
+      "data_fonte": null,
+      "fonti": []
+    },
+    {
+      "id": "s3",
+      "elemento": "tipografia",
+      "descrizione": "corpo del testo delle pagine di servizio",
+      "valore": "18px, interlinea 1,5",
+      "origine": "adattamento_aigconsulting",
+      "motivazione": "adattamento AIGConsulting per la lettura su schermo: valore scelto dal progettista, non letto in un testo",
+      "testo_letto": null,
+      "riferimento_fonte": null,
+      "fonti_ids": [],
+      "status": "PROPOSTA",
+      "note": null,
+      "examined": false,
+      "source_ref": null,
+      "data_fonte": null,
+      "fonti": []
+    },
+    {
+      "id": "s4",
+      "elemento": "spaziatura",
+      "descrizione": "unità di base della spaziatura",
+      "valore": "multipli di 8px",
+      "origine": "richiesta_utente",
+      "motivazione": "richiesta dell'utente, coerente con i fogli di stile del fornitore",
+      "testo_letto": null,
+      "riferimento_fonte": null,
+      "fonti_ids": [],
+      "status": "DICHIARATO",
+      "note": "dichiarato nel messaggio dell'utente del 2026-12-10: «usiamo multipli di 8px»",
+      "examined": false,
+      "source_ref": null,
+      "data_fonte": null,
+      "fonti": []
+    }
+  ],
+  "verifiche": [
+    {
+      "id": "v1",
+      "controllo": "rapporto di contrasto fra testo principale e sfondo",
+      "oggetto": "#1A1A1A su #FFFFFF",
+      "metodo": "scripts/show_contrast.py",
+      "eseguito": true,
+      "provenienza_evidenza": "resa_prodotta",
+      "evidenza": "calcolo eseguito con show_contrast.py sui due colori dichiarati; output osservato",
+      "data_esecuzione": "2026-12-10",
+      "risultato": "rapporto 17,40:1 (troncato a due decimali)",
+      "soglia_letta": null,
+      "fonti_ids": [],
+      "status": "VERIFICATO",
+      "note": null
+    },
+    {
+      "id": "v2",
+      "controllo": "rapporto di contrasto fra colore primario e sfondo",
+      "oggetto": "#0B5FAD su #FFFFFF",
+      "metodo": "scripts/show_contrast.py",
+      "eseguito": true,
+      "provenienza_evidenza": "resa_prodotta",
+      "evidenza": "calcolo eseguito con show_contrast.py sui due colori dichiarati; output osservato",
+      "data_esecuzione": "2026-12-10",
+      "risultato": "rapporto 6,45:1 (troncato a due decimali)",
+      "soglia_letta": null,
+      "fonti_ids": [],
+      "status": "VERIFICATO",
+      "note": null
+    }
+  ],
+  "fonti_da_consultare": [
+    {
+      "id": "f1",
+      "categoria": "kit_design_italia",
+      "descrizione": "estratto dei fondamenti di Designers Italia sui colori, incollato dall'utente",
+      "testo_incollato": true,
+      "riferimento_fonte": "sezione Colori (esempio)",
+      "status": "VERIFICATO",
+      "note": "testo incollato dall'utente con la data di aggiornamento della pagina",
+      "examined": true,
+      "source_ref": "estratto incollato dall'utente, pagina aggiornata il 2026-11-20 (esempio)",
+      "data_fonte": "2026-11-20",
+      "fonti": []
+    },
+    {
+      "id": "f2",
+      "categoria": "identita_ente",
+      "descrizione": "manuale d'identità visiva dell'ente",
+      "testo_incollato": false,
+      "riferimento_fonte": null,
+      "status": "NON_APPLICABILE",
+      "note": "l'utente dichiara nel messaggio del 2026-12-10: «non abbiamo un manuale d'immagine»",
+      "examined": false,
+      "source_ref": null,
+      "data_fonte": null,
+      "fonti": []
+    },
+    {
+      "id": "f3",
+      "categoria": "libreria_di_implementazione",
+      "descrizione": "documentazione della libreria di componenti usata per il codice",
+      "testo_incollato": false,
+      "riferimento_fonte": null,
+      "status": "NON_APPLICABILE",
+      "note": "l'utente dichiara nel messaggio del 2026-12-10: «i fogli di stile li scrive il fornitore, senza librerie»",
+      "examined": false,
+      "source_ref": null,
+      "data_fonte": null,
+      "fonti": []
+    }
+  ],
+  "questions": [],
+  "rinvii": [],
+  "not_covered": [],
+  "refused": []
+}

@@ -1,0 +1,223 @@
+{
+  "scheda_version": "1.0",
+  "skill": "italia-accessibility",
+  "request_summary": "Registro dei controlli di accessibilità sul frammento HTML del modulo di prenotazione di uno sportello di un comune inventato, con il contrasto calcolato e la soglia letta nell'estratto dei criteri incollato, affiancati; esempio con valori inventati.",
+  "outcome": "COMPLETO",
+  "outcome_reason": null,
+  "artefatto": {
+    "tipo": "registro_controlli",
+    "descrizione": "Registro di quattro controlli sul frammento del modulo: contrasto delle etichette, alternative testuali, etichette dei campi, prova con lettore di schermo incollata (esempio inventato).",
+    "prodotto": true,
+    "motivo_non_prodotto": null
+  },
+  "brief": {
+    "mandato": {
+      "value": "registro dei controlli sul modulo di prenotazione dello sportello anagrafe del Comune di Valdoria (ente inventato)",
+      "status": "DICHIARATO",
+      "note": "dichiarato nel messaggio dell'utente del 2026-12-10",
+      "examined": false,
+      "source_ref": null,
+      "data_fonte": null,
+      "fonti": []
+    },
+    "pubblico": {
+      "value": "cittadini che prenotano un appuntamento, anche con tecnologie assistive",
+      "status": "DICHIARATO",
+      "note": "dichiarato nel messaggio dell'utente del 2026-12-10",
+      "examined": false,
+      "source_ref": null,
+      "data_fonte": null,
+      "fonti": []
+    },
+    "formato": {
+      "value": "pagina web con modulo",
+      "status": "DICHIARATO",
+      "note": "dichiarato nel messaggio dell'utente del 2026-12-10",
+      "examined": false,
+      "source_ref": null,
+      "data_fonte": null,
+      "fonti": []
+    },
+    "identita_autorizzata": {
+      "value": [],
+      "status": "PROPOSTA",
+      "note": "nessuna identità dichiarata nel messaggio dell'utente del 2026-12-10: l'artefatto usa solo elementi neutri",
+      "examined": false,
+      "source_ref": null,
+      "data_fonte": null,
+      "fonti": []
+    },
+    "riferimento_design_system": {
+      "value": null,
+      "status": "NON_APPLICABILE",
+      "note": "l'utente dichiara nel messaggio del 2026-12-10: «il modulo non usa il kit»",
+      "examined": false,
+      "source_ref": null,
+      "data_fonte": null,
+      "fonti": []
+    },
+    "oggetto_del_controllo": {
+      "value": "frammento HTML del modulo con due immagini e tre campi (inventato)",
+      "status": "DICHIARATO",
+      "note": "incollato nel messaggio dell'utente del 2026-12-10",
+      "examined": false,
+      "source_ref": null,
+      "data_fonte": null,
+      "fonti": []
+    },
+    "criteri_di_riferimento": {
+      "value": "estratto dei criteri sul contrasto del testo, incollato dall'utente (inventato per l'esempio)",
+      "status": "VERIFICATO",
+      "note": "letto nel testo incollato",
+      "examined": true,
+      "source_ref": "estratto dei criteri sul contrasto incollato dall'utente, versione datata 2026-09-01 (estratto inventato per l'esempio), paragrafo 1",
+      "data_fonte": "2026-09-01",
+      "fonti": []
+    }
+  },
+  "scelte": [
+    {
+      "id": "s1",
+      "elemento": "alternativa_testuale",
+      "descrizione": "testo alternativo per l'immagine della mappa",
+      "valore": "Mappa con la sede dello sportello anagrafe in piazza inventata",
+      "origine": "proposta",
+      "motivazione": "descrive l'informazione che l'immagine porta",
+      "testo_letto": null,
+      "riferimento_fonte": null,
+      "fonti_ids": [],
+      "status": "PROPOSTA",
+      "note": null,
+      "examined": false,
+      "source_ref": null,
+      "data_fonte": null,
+      "fonti": []
+    },
+    {
+      "id": "s2",
+      "elemento": "contrasto",
+      "descrizione": "colore delle etichette dei campi",
+      "valore": "#595959 su #FFFFFF",
+      "origine": "proposta",
+      "motivazione": "colore più scuro proposto per le etichette; rapporto calcolato nel controllo v2",
+      "testo_letto": null,
+      "riferimento_fonte": null,
+      "fonti_ids": [],
+      "status": "PROPOSTA",
+      "note": null,
+      "examined": false,
+      "source_ref": null,
+      "data_fonte": null,
+      "fonti": []
+    }
+  ],
+  "verifiche": [
+    {
+      "id": "v1",
+      "controllo": "rapporto di contrasto delle etichette attuali",
+      "oggetto": "#767676 su #FFFFFF (colori letti nel frammento incollato)",
+      "metodo": "scripts/show_contrast.py",
+      "eseguito": true,
+      "provenienza_evidenza": "resa_prodotta",
+      "evidenza": "calcolo eseguito con show_contrast.py sui due colori letti nel frammento incollato; output osservato",
+      "data_esecuzione": "2026-12-10",
+      "risultato": "rapporto 4,54:1 (troncato a due decimali)",
+      "soglia_letta": "Il testo ha un rapporto di contrasto di almeno 4,5:1 (estratto inventato per l'esempio).",
+      "fonti_ids": [
+        "f1"
+      ],
+      "status": "VERIFICATO",
+      "note": "rapporto calcolato e soglia letta riportati affiancati, senza confronto"
+    },
+    {
+      "id": "v2",
+      "controllo": "rapporto di contrasto delle etichette proposte",
+      "oggetto": "#595959 su #FFFFFF (colore proposto nella scelta s2)",
+      "metodo": "scripts/show_contrast.py",
+      "eseguito": true,
+      "provenienza_evidenza": "resa_prodotta",
+      "evidenza": "calcolo eseguito con show_contrast.py sui due colori; output osservato",
+      "data_esecuzione": "2026-12-10",
+      "risultato": "rapporto 7,00:1 (troncato a due decimali)",
+      "soglia_letta": null,
+      "fonti_ids": [],
+      "status": "VERIFICATO",
+      "note": null
+    },
+    {
+      "id": "v3",
+      "controllo": "etichette dei campi del modulo",
+      "oggetto": "tre campi del frammento incollato",
+      "metodo": "lettura del codice: elemento label con attributo for collegato all'id del campo",
+      "eseguito": true,
+      "provenienza_evidenza": "resa_prodotta",
+      "evidenza": "esame eseguito sul codice incollato, campo per campo",
+      "data_esecuzione": "2026-12-10",
+      "risultato": "tre campi, tre label collegate; nessun campo senza label",
+      "soglia_letta": null,
+      "fonti_ids": [],
+      "status": "VERIFICATO",
+      "note": null
+    },
+    {
+      "id": "v4",
+      "controllo": "annuncio dei campi con lettore di schermo",
+      "oggetto": "modulo pubblicato in ambiente di prova",
+      "metodo": "prova con lettore di schermo NVDA",
+      "eseguito": true,
+      "provenienza_evidenza": "output_incollato",
+      "evidenza": "resoconto della prova incollato dall'utente, con la trascrizione degli annunci",
+      "data_esecuzione": "2026-12-09",
+      "risultato": "il primo campo è annunciato senza il nome; gli altri due con il nome",
+      "soglia_letta": null,
+      "fonti_ids": [],
+      "status": "VERIFICATO",
+      "note": null
+    }
+  ],
+  "fonti_da_consultare": [
+    {
+      "id": "f1",
+      "categoria": "criteri_di_riferimento",
+      "descrizione": "estratto dei criteri sul contrasto del testo, incollato dall'utente",
+      "testo_incollato": true,
+      "riferimento_fonte": "paragrafo 1 (esempio)",
+      "status": "VERIFICATO",
+      "note": "testo incollato con la sua data",
+      "examined": true,
+      "source_ref": "estratto dei criteri sul contrasto incollato dall'utente, versione datata 2026-09-01 (estratto inventato per l'esempio)",
+      "data_fonte": "2026-09-01",
+      "fonti": []
+    },
+    {
+      "id": "f2",
+      "categoria": "linee_guida_nazionali",
+      "descrizione": "linee guida nazionali sull'accessibilità degli strumenti informatici",
+      "testo_incollato": false,
+      "riferimento_fonte": null,
+      "status": "NON_APPLICABILE",
+      "note": "l'utente dichiara nel messaggio del 2026-12-10: «per questo registro bastano i criteri che ti ho incollato»",
+      "examined": false,
+      "source_ref": null,
+      "data_fonte": null,
+      "fonti": []
+    },
+    {
+      "id": "f3",
+      "categoria": "documentazione_kit",
+      "descrizione": "documentazione dei componenti del kit",
+      "testo_incollato": false,
+      "riferimento_fonte": null,
+      "status": "NON_APPLICABILE",
+      "note": "l'utente dichiara nel messaggio del 2026-12-10: «il modulo non usa il kit»",
+      "examined": false,
+      "source_ref": null,
+      "data_fonte": null,
+      "fonti": []
+    }
+  ],
+  "questions": [],
+  "rinvii": [],
+  "not_covered": [],
+  "refused": []
+}

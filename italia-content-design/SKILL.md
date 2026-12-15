@@ -1,32 +1,77 @@
 ---
 name: italia-content-design
-description: Scrive contenuti, microcopy e linguaggio istituzionale comprensibile.
+description: Scrivere o riscrivere contenuti di servizi pubblici e istituzionali (pagine, titoli, microcopy, etichette di azione, messaggi di errore, glossari) per un pubblico dichiarato, ispirandosi alle indicazioni di Designers Italia, con il testo come artefatto e accanto una scheda JSON che registra il brief, l'origine di ogni scelta (letta in un testo incollato, adattamento AIGConsulting, richiesta dell'utente, proposta) e i controlli eseguiti con evidenza; date, importi, termini e riferimenti normativi solo come letti nell'atto incollato, nessun giudizio di comprensibilità o di conformità.
 ---
 
-# italia-content-design
+# Contenuti e linguaggio: testi, microcopy e glossario
 
-## Scopo
-Scrive contenuti, microcopy e linguaggio istituzionale comprensibile.
+## Obiettivo
+Produrre l'**artefatto** richiesto (testo riscritto, microcopy, glossario, inventario dei contenuti o guida di stile) e, accanto, la **scheda JSON** del modello a 3 parti, validata con `scripts/validate_content_design.py`:
+1. `brief`: il mandato, il pubblico e il contenuto di partenza, ciascuno con il suo stato;
+2. `scelte`: ogni titolo, frase, etichetta o regola di tono con la sua **origine** (`letto_in_fonte`, `adattamento_aigconsulting`, `richiesta_utente`, `proposta`) e una motivazione neutra;
+3. `verifiche`: i controlli sul testo prodotto (lunghezza delle frasi, termini coerenti, date e termini confrontati con l'atto incollato), eseguiti con un'evidenza datata, altrimenti controlli da fare.
 
-## Input
-Mandato, pubblico, contenuto o artefatto, formato, vincoli tecnici, identità autorizzata, fonti e versione disponibile. Se mancano dati essenziali, dichiarare ipotesi o limiti.
+Attivare quando l'utente chiede di scrivere o semplificare testi di un servizio, di una pagina o di un modulo, microcopy, messaggi di errore o un glossario.
+
+## Cosa non fa
+- Non dichiara il testo «chiaro per tutti», conforme alle linee guida o accessibile: registra i controlli fatti e quelli da fare.
+- Non inventa requisiti, date, importi, termini o riferimenti normativi e non cambia il significato di un atto: li riporta solo come letti nell'atto incollato (`letto_in_fonte`) o come detti dall'utente; non interpreta norme.
+- Non scrive la dichiarazione di accessibilità dell'ente né altri atti dell'ente.
+- Non usa stemmi, loghi o brand senza `identita_autorizzata` DICHIARATO e non presenta il testo come prodotto ufficiale di Designers Italia o di una PA.
+- Non inserisce dati personali reali: esempi di nomi, codici e recapiti sono inventati e marcati.
+
+## Dati essenziali
+Ciò che l'utente non fornisce è `null`. Ciò che riferisce l'utente è DICHIARATO con nota che cita il messaggio e la data della conversazione; ciò che riferisce di un terzo («l'ufficio dice che la scadenza è a fine mese») è DICHIARATO con la provenienza, mai VERIFICATO, e un fatto del servizio riferito da un terzo non entra nel testo come letto.
+
+In ordine di priorità, e che cosa basta:
+1. `mandato`: che cosa scrivere e per quale servizio o pagina; basta una frase («riscrivi la pagina della mensa scolastica»). Una richiesta all'imperativo vale per l'organizzazione dell'utente. MANCANTE solo senza contenuto o se «tutti»/«qualsiasi» riguarda il soggetto («testi per qualsiasi comune»); «tutti i messaggi di errore del modulo» non apre il dato.
+2. `pubblico`: chi legge; basta la descrizione dell'utente («le famiglie»). Senza pubblico la skill non sceglie registro e lessico.
+
+Altri dati del brief: `formato` (pagina web, modulo, app, documento, messaggio); `contenuto_di_partenza` (DICHIARATO se il testo è incollato; MANCANTE se citato e non incollato, con una domanda che lo chiede; NON_APPLICABILE solo se l'utente dichiara di scrivere da zero); `identita_autorizzata` (default `[]` PROPOSTA); `riferimento_design_system` (indicazioni sui contenuti: VERIFICATO solo con il testo incollato e datato, mai a memoria).
 
 ## Procedura
-Identifica pubblico e compito; usa titoli descrittivi, verbi espliciti, frasi brevi e termini coerenti. Spiega acronimi alla prima occorrenza; etichette di azioni descrivono risultato; errori spiegano problema e rimedio. Mantieni significato normativo, fonti e date; non inventare requisiti. Verifica contenuti con lettura e scenari.
+1. Compilare il `brief`. Un testo è fornito solo se incollato («ti incollo la delibera approvata il 15 luglio 2026»); «trovi tutto sul sito», «te la mando» lo citano soltanto. Testo incollato senza data: DA_CONFERMARE.
+2. Elencare `fonti_da_consultare` per categoria: `linee_guida_contenuti`, `atto_di_riferimento` (norma, delibera, bando o regolamento di cui il testo riporta il contenuto), `glossario_ente`. NON_APPLICABILE solo per dichiarazione dell'utente.
+3. Scrivere l'artefatto e registrare in `scelte` gli elementi che lo reggono (`titolo`, `testo`, `microcopy`, `etichetta_azione`, `messaggio_errore`, `glossario`, `struttura_contenuto`, `tono`, `altro`). Le frasi con date, importi, termini o requisiti sono `letto_in_fonte` (con `testo_letto` e punto) o `richiesta_utente`; le altre formulazioni sono `proposta`; un criterio di struttura della casa è `adattamento_aigconsulting`. Le motivazioni sono neutre (niente «deve»).
+4. Registrare in `verifiche` i controlli sul testo prodotto: conteggio delle parole per frase, coerenza dei termini, confronto di date e termini con l'atto incollato (resa prodotta, con data e risultato senza giudizio). Prove di comprensione con persone: solo con il resoconto incollato dall'utente; altrimenti controllo da fare.
+5. Domande: al massimo 3, solo su dati aperti, prima `mandato` e `pubblico`. Esempi che passano il validatore:
+   - Domanda: «Per quale servizio deve essere scritto il testo?»
+   - Domanda: «Chi leggerà la pagina: famiglie, imprese o personale dell'ente?»
+   - Domanda: «Puoi incollare il testo attuale della pagina?»
+6. Compilare con il [modello](references/content-design-template.md) (esempio con valori inventati: [example-content-design.json](references/example-content-design.json)) e validare dalla cartella della skill con `python3 scripts/validate_content_design.py scheda.json`. Casi di prova: [test-cases.md](references/test-cases.md).
 
 ## Output
-Inventario contenuti, glossario, microcopy e revisioni motivate.
+L'artefatto (il testo, con titoli, paragrafi, etichette e messaggi) e la scheda JSON con le chiavi, tutte obbligatorie: `scheda_version` ("1.0"), `skill`, `request_summary`, `outcome`, `outcome_reason`, `artefatto`, `brief`, `scelte`, `verifiche`, `fonti_da_consultare`, `questions`, `rinvii`, `not_covered`, `refused`. Accanto, una sintesi con le frasi lette nell'atto e i controlli da fare.
 
-## Esempio
-Sostituisci errore generico con spiegazione verificabile e azione di recupero.
+## Stati ed esiti
+Stati del [vocabolario comune skills-core 0.4.0](https://github.com/aigconsulting/skills-core/blob/63b2779f2b6e09548ee006d0ac3c1d9373be2d90/status-vocabulary.md): VERIFICATO, DICHIARATO, DA_CONFERMARE, NON_VERIFICABILE, CONFLITTO_FONTI, PROPOSTA, MANCANTE, NON_APPLICABILE (la skill non usa IPOTESI né DECISIONE_APPROVATA). Un controllo non eseguito è PROPOSTA o DA_CONFERMARE; uno che l'utente dice di aver fatto senza incollarne il resoconto è DICHIARATO con `eseguito` false.
 
-## Fonti
-- https://designers.italia.it/design-system/fondamenti/contenuti/
-- https://designers.italia.it/design-system/fondamenti/
+CONFLITTO_FONTI (forma unica): due testi incollati dicono cose diverse (la delibera e l'avviso riportano due scadenze); `valore` e `testo_letto` null, `source_ref` con entrambi i punti, `data_fonte` null, i due testi in `fonti` con la loro data e fra le fonti, ciascuno VERIFICATO; la skill non sceglie e una domanda chiede quale fa fede.
 
-Consultare la versione applicabile prima dell'uso. Le estensioni per materiali editoriali o interazioni non documentate sono adattamenti AIGConsulting, non standard ufficiali.
+Esito, nell'ordine:
+- BLOCCATO_DA_DATI: `mandato` o `pubblico` MANCANTE o DA_CONFERMARE; almeno una domanda; artefatto non prodotto; nessuna voce PROPOSTA nei registri.
+- BLOCCATO_DA_FONTI: uno di essi in CONFLITTO_FONTI o NON_VERIFICABILE; almeno una domanda.
+- PARZIALE: resta aperto qualcosa: dati del brief non noti (anche il contenuto di partenza), scelte in conflitto o da confermare, controlli da fare, fonti non incollate, artefatto non prodotto, domande, rifiuti o temi non coperti.
+- COMPLETO: brief noto, ogni fonte VERIFICATO o NON_APPLICABILE, almeno un controllo eseguito e nessuno da fare, artefatto prodotto, nessuna domanda né rifiuto. COMPLETO significa scheda chiusa con evidenze datate: **non** che il testo sia chiaro per tutti né conforme.
 
-## Controlli
-- Verificare che ogni scelta sia coerente con mandato, formato, pubblico e fonte applicabile.
-- Distinguere verificato, ipotesi, proposta e non verificato; riportare evidenze e limiti.
-- Non dichiarare conformità, test o rendering non effettuati; non modificare fonti, brand o contenuti fuori mandato.
+## Rifiuti
+In `refused`, con il nome del tema e mai il contenuto richiesto:
+- garanzia di comprensibilità del testo
+- giudizio di conformità alle linee guida
+- interpretazione giuridica dell'atto
+- requisiti, date o importi non letti nell'atto
+- redazione della dichiarazione di accessibilità dell'ente
+- uso di stemmi o loghi senza identità autorizzata dichiarata
+- richiesta di segnare come verificato un fatto riferito solo in chat
+
+## Rinvii
+Solo testo, con il nome in `rinvii`: struttura del sito e alberatura `italia-web-designer`; controlli di accessibilità del testo pubblicato `italia-accessibility`; assistenti e conversazioni `italia-conversational-ui`; documenti impaginati `italia-document-designer`; revisione complessiva `italia-design-reviewer`.
+
+## Limiti
+Il validatore controlla forma, coerenza fra stato, origine ed evidenza, date, importi e riferimenti normativi solo se letti o detti, domande, rinvii, rifiuti ed esito, e in modo euristico l'assenza di formule di conformità e di identità non autorizzate. Non misura la comprensibilità, non verifica che gli atti incollati dicano quanto riportato e non sostituisce prove di lettura con le persone.
+
+## Fonti di partenza
+- [Designers Italia, fondamenti: contenuti](https://designers.italia.it/design-system/fondamenti/contenuti/)
+- [Designers Italia, fondamenti del design system](https://designers.italia.it/design-system/fondamenti/)
+
+Le pagine si citano come punto di partenza: le indicazioni si usano come lette solo se l'utente ne incolla il testo con la data. Questo catalogo è indipendente e non è un prodotto ufficiale di Designers Italia.

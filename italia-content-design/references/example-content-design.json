@@ -1,0 +1,252 @@
+{
+  "scheda_version": "1.0",
+  "skill": "italia-content-design",
+  "request_summary": "Riscrittura della pagina sull'iscrizione alla mensa scolastica di un comune inventato, per le famiglie, con titolo, testo, etichetta dell'azione e messaggio di errore; esempio con valori inventati.",
+  "outcome": "COMPLETO",
+  "outcome_reason": null,
+  "artefatto": {
+    "tipo": "testo_riscritto",
+    "descrizione": "Pagina riscritta: titolo, testo in tre paragrafi brevi, etichetta del pulsante e un messaggio di errore del modulo (esempio inventato).",
+    "prodotto": true,
+    "motivo_non_prodotto": null
+  },
+  "brief": {
+    "mandato": {
+      "value": "riscrivere la pagina del sito del Comune di Valdoria (ente inventato) sull'iscrizione alla mensa scolastica",
+      "status": "DICHIARATO",
+      "note": "dichiarato nel messaggio dell'utente del 2026-12-10",
+      "examined": false,
+      "source_ref": null,
+      "data_fonte": null,
+      "fonti": []
+    },
+    "pubblico": {
+      "value": "famiglie con figli nella scuola primaria, anche con poca familiarità con i servizi online",
+      "status": "DICHIARATO",
+      "note": "dichiarato nel messaggio dell'utente del 2026-12-10",
+      "examined": false,
+      "source_ref": null,
+      "data_fonte": null,
+      "fonti": []
+    },
+    "formato": {
+      "value": "pagina web con un modulo online",
+      "status": "DICHIARATO",
+      "note": "dichiarato nel messaggio dell'utente del 2026-12-10",
+      "examined": false,
+      "source_ref": null,
+      "data_fonte": null,
+      "fonti": []
+    },
+    "identita_autorizzata": {
+      "value": [],
+      "status": "PROPOSTA",
+      "note": "nessuna identità dichiarata nel messaggio dell'utente del 2026-12-10: l'artefatto usa solo elementi neutri",
+      "examined": false,
+      "source_ref": null,
+      "data_fonte": null,
+      "fonti": []
+    },
+    "riferimento_design_system": {
+      "value": "estratto delle indicazioni sui contenuti incollato dall'utente (testo inventato per l'esempio)",
+      "status": "VERIFICATO",
+      "note": "letto nel testo incollato",
+      "examined": true,
+      "source_ref": "estratto delle indicazioni sui contenuti incollato dall'utente, pagina aggiornata il 2026-10-02 (esempio), sezione Titoli",
+      "data_fonte": "2026-10-02",
+      "fonti": []
+    },
+    "contenuto_di_partenza": {
+      "value": "testo attuale della pagina, incollato dall'utente nel messaggio (inventato)",
+      "status": "DICHIARATO",
+      "note": "incollato nel messaggio dell'utente del 2026-12-10",
+      "examined": false,
+      "source_ref": null,
+      "data_fonte": null,
+      "fonti": []
+    }
+  },
+  "scelte": [
+    {
+      "id": "s1",
+      "elemento": "titolo",
+      "descrizione": "titolo della pagina",
+      "valore": "Iscriversi alla mensa scolastica",
+      "origine": "proposta",
+      "motivazione": "titolo che nomina il compito della famiglia invece del nome dell'ufficio",
+      "testo_letto": null,
+      "riferimento_fonte": null,
+      "fonti_ids": [],
+      "status": "PROPOSTA",
+      "note": null,
+      "examined": false,
+      "source_ref": null,
+      "data_fonte": null,
+      "fonti": []
+    },
+    {
+      "id": "s2",
+      "elemento": "testo",
+      "descrizione": "periodo per presentare la domanda",
+      "valore": "Puoi presentare la domanda dal 1° al 30 settembre.",
+      "origine": "letto_in_fonte",
+      "motivazione": "periodo riportato con le parole della delibera, in seconda persona",
+      "testo_letto": "Le domande di iscrizione sono presentate dal 1° al 30 settembre (testo inventato per l'esempio).",
+      "riferimento_fonte": "punto 3 della delibera (esempio)",
+      "fonti_ids": [
+        "f2"
+      ],
+      "status": "VERIFICATO",
+      "note": "letto nel testo incollato, come scritto",
+      "examined": true,
+      "source_ref": "delibera inventata incollata dall'utente, approvata il 2026-07-15 (esempio), punto 3",
+      "data_fonte": "2026-07-15",
+      "fonti": []
+    },
+    {
+      "id": "s3",
+      "elemento": "etichetta_azione",
+      "descrizione": "pulsante che apre il modulo",
+      "valore": "Inizia l'iscrizione",
+      "origine": "proposta",
+      "motivazione": "l'etichetta dice che cosa succede dopo il clic",
+      "testo_letto": null,
+      "riferimento_fonte": null,
+      "fonti_ids": [],
+      "status": "PROPOSTA",
+      "note": null,
+      "examined": false,
+      "source_ref": null,
+      "data_fonte": null,
+      "fonti": []
+    },
+    {
+      "id": "s4",
+      "elemento": "messaggio_errore",
+      "descrizione": "campo vuoto della data di nascita",
+      "valore": "Manca la data di nascita: inseriscila per continuare.",
+      "origine": "proposta",
+      "motivazione": "il messaggio dice il problema e come rimediare",
+      "testo_letto": null,
+      "riferimento_fonte": null,
+      "fonti_ids": [],
+      "status": "PROPOSTA",
+      "note": null,
+      "examined": false,
+      "source_ref": null,
+      "data_fonte": null,
+      "fonti": []
+    },
+    {
+      "id": "s5",
+      "elemento": "tono",
+      "descrizione": "forma di cortesia",
+      "valore": "dare del tu alle famiglie",
+      "origine": "richiesta_utente",
+      "motivazione": "richiesta dell'utente per tutto il sito",
+      "testo_letto": null,
+      "riferimento_fonte": null,
+      "fonti_ids": [],
+      "status": "DICHIARATO",
+      "note": "dichiarato nel messaggio dell'utente del 2026-12-10: «diamo del tu»",
+      "examined": false,
+      "source_ref": null,
+      "data_fonte": null,
+      "fonti": []
+    },
+    {
+      "id": "s6",
+      "elemento": "struttura_contenuto",
+      "descrizione": "ordine dei paragrafi",
+      "valore": "chi può iscriversi, quando, come; i costi in una pagina collegata",
+      "origine": "adattamento_aigconsulting",
+      "motivazione": "adattamento AIGConsulting: ordine per domande della famiglia, scelto dal progettista",
+      "testo_letto": null,
+      "riferimento_fonte": null,
+      "fonti_ids": [],
+      "status": "PROPOSTA",
+      "note": null,
+      "examined": false,
+      "source_ref": null,
+      "data_fonte": null,
+      "fonti": []
+    }
+  ],
+  "verifiche": [
+    {
+      "id": "v1",
+      "controllo": "lunghezza delle frasi del testo riscritto",
+      "oggetto": "pagina riscritta prodotta in questa risposta",
+      "metodo": "conteggio delle parole per frase",
+      "eseguito": true,
+      "provenienza_evidenza": "resa_prodotta",
+      "evidenza": "conteggio eseguito sul testo riscritto prodotto, frase per frase",
+      "data_esecuzione": "2026-12-10",
+      "risultato": "frase più lunga 14 parole; media 9 parole",
+      "soglia_letta": null,
+      "fonti_ids": [],
+      "status": "VERIFICATO",
+      "note": null
+    },
+    {
+      "id": "v2",
+      "controllo": "date e termini del testo riscritto rispetto alla delibera incollata",
+      "oggetto": "frase del periodo di iscrizione",
+      "metodo": "confronto parola per parola",
+      "eseguito": true,
+      "provenienza_evidenza": "resa_prodotta",
+      "evidenza": "confronto eseguito fra il testo prodotto e la delibera incollata",
+      "data_esecuzione": "2026-12-10",
+      "risultato": "una data riportata; stesso periodo del testo incollato",
+      "soglia_letta": null,
+      "fonti_ids": [],
+      "status": "VERIFICATO",
+      "note": null
+    }
+  ],
+  "fonti_da_consultare": [
+    {
+      "id": "f1",
+      "categoria": "linee_guida_contenuti",
+      "descrizione": "estratto delle indicazioni di Designers Italia sui contenuti, incollato dall'utente",
+      "testo_incollato": true,
+      "riferimento_fonte": "sezione Titoli (esempio)",
+      "status": "VERIFICATO",
+      "note": "testo incollato con la data di aggiornamento della pagina",
+      "examined": true,
+      "source_ref": "estratto delle indicazioni sui contenuti incollato dall'utente, pagina aggiornata il 2026-10-02 (esempio)",
+      "data_fonte": "2026-10-02",
+      "fonti": []
+    },
+    {
+      "id": "f2",
+      "categoria": "atto_di_riferimento",
+      "descrizione": "delibera sul servizio di mensa scolastica, incollata dall'utente (inventata)",
+      "testo_incollato": true,
+      "riferimento_fonte": "punto 3 (esempio)",
+      "status": "VERIFICATO",
+      "note": "testo incollato con la data di approvazione",
+      "examined": true,
+      "source_ref": "delibera inventata incollata dall'utente, approvata il 2026-07-15 (esempio)",
+      "data_fonte": "2026-07-15",
+      "fonti": []
+    },
+    {
+      "id": "f3",
+      "categoria": "glossario_ente",
+      "descrizione": "glossario dei termini dell'ente",
+      "testo_incollato": false,
+      "riferimento_fonte": null,
+      "status": "NON_APPLICABILE",
+      "note": "l'utente dichiara nel messaggio del 2026-12-10: «non abbiamo un glossario»",
+      "examined": false,
+      "source_ref": null,
+      "data_fonte": null,
+      "fonti": []
+    }
+  ],
+  "questions": [],
+  "rinvii": [],
+  "not_covered": [],
+  "refused": []
+}
