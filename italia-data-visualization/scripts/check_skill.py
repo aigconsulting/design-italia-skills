@@ -14,7 +14,7 @@ skill = Path(__file__).resolve().parents[1]
 expected = "italia-data-visualization"
 validator = "validate_data_visualization"
 example = "references/example-data-visualization.json"
-required = ["SKILL.md", "references/data-visualization-template.md", example, "references/test-cases.md",
+required = ["SKILL.md", "references/eval-results.md", "references/data-visualization-template.md", example, "references/test-cases.md",
             "scripts/check_skill.py", f"scripts/{validator}.py", "scripts/validator_common.py", "scripts/test_data_visualization.py",
             "scripts/show_contrast.py"]
 sections = ["## Obiettivo", "## Cosa non fa", "## Dati essenziali", "## Procedura", "## Output", "## Stati ed esiti",

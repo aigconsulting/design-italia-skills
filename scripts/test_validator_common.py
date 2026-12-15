@@ -509,7 +509,12 @@ class Repo(unittest.TestCase):
     def test_test_cases_status_line(self):
         for name, (d, _, _) in pilot_skills().items():
             tc = (d / "references" / "test-cases.md").read_text(encoding="utf-8")
-            self.assertIn("Stato: non ancora eseguiti con un agente isolato", tc, name)
+            self.assertRegex(tc, r"(?m)^Stato: eseguiti con un agente isolato il 2026-12-15 \(prima prova cieca, validatore "
+                             r"\d+/10 PASS al primo esito, \d+/10 al secondo; esito uguale all'atteso \d+/10\): esiti, "
+                             r"scostamenti e decisioni in \[`eval-results.md`\]\(eval-results.md\)\.", name)
+            er = (d / "references" / "eval-results.md").read_text(encoding="utf-8")
+            self.assertIn("## Prima prova cieca (2026-12-15)", er, name)
+            self.assertEqual(len(re.findall(r"(?m)^\| \d\d \|", er)), 10, name)
 
 
 class CasiDecisi(unittest.TestCase):

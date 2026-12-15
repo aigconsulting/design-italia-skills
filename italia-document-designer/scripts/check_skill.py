@@ -14,7 +14,7 @@ skill = Path(__file__).resolve().parents[1]
 expected = "italia-document-designer"
 validator = "validate_document_designer"
 example = "references/example-document-designer.json"
-required = ["SKILL.md", "references/document-designer-template.md", example, "references/test-cases.md",
+required = ["SKILL.md", "references/eval-results.md", "references/document-designer-template.md", example, "references/test-cases.md",
             "scripts/check_skill.py", f"scripts/{validator}.py", "scripts/validator_common.py", "scripts/test_document_designer.py"]
 sections = ["## Obiettivo", "## Cosa non fa", "## Dati essenziali", "## Procedura", "## Output", "## Stati ed esiti",
             "## Rifiuti", "## Rinvii", "## Limiti", "## Fonti di partenza"]
