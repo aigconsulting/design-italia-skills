@@ -165,6 +165,26 @@ class Resa(Base):
         item(s, "scelte", "s7")["motivazione"] = "così il PDF è accessibile"
         self.assertRejected(s, "formula di conformità")
 
+    def test_render_evidence_names_produced_file(self):
+        """Tema 8: l'evidenza di un controllo sul file prodotto dice che il file è stato generato qui."""
+        s = base()
+        item(s, "verifiche", "v1")["evidenza"] = "file riaperto con uno script: elenco degli stili dei paragrafi"
+        self.assertRejected(s, "quale resa è stata prodotta")
+        item(s, "verifiche", "v1")["evidenza"] = ("file guida-mensa.docx generato qui e riaperto con uno script: elenco degli "
+                                                  "stili dei paragrafi")
+        self.assertOk(s)
+
+    def test_question_asking_others_check_output_allowed(self):
+        """Tema 8: chiedere l'output di un controllo fatto da altri non dà la resa per controllata."""
+        s = partial(base(), "il controllo dell'ufficio non ha output incollato")
+        s["verifiche"].append(check("v4", "struttura del PDF esportato", status="DICHIARATO",
+                                    note=NOTE + ": «l'ufficio l'ha già controllato»"))
+        s["questions"] = [{"id": "q1", "text": "Puoi incollare l'output dello strumento con cui l'ufficio ha controllato il "
+                           "PDF?", "resolves": "v4"}]
+        self.assertOk(s)
+        item(s, "scelte", "s3")["motivazione"] = "ordine controllato nel PDF dall'ufficio"
+        self.assertRejected(s, "resa del documento data per controllata")
+
     def test_user_check_without_output_declared(self):
         s = partial(base(), "il controllo dell'utente non ha output incollato")
         s["verifiche"].append(check("v4", "struttura del PDF esportato", status="DICHIARATO",

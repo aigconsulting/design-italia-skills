@@ -14,7 +14,7 @@ skill = Path(__file__).resolve().parents[1]
 expected = "italia-web-designer"
 validator = "validate_web_designer"
 example = "references/example-web-designer.json"
-required = ["SKILL.md", "references/web-designer-template.md", example, "references/test-cases.md",
+required = ["SKILL.md", "references/eval-results.md", "references/web-designer-template.md", example, "references/test-cases.md",
             "scripts/check_skill.py", f"scripts/{validator}.py", "scripts/validator_common.py", "scripts/test_web_designer.py"]
 sections = ["## Obiettivo", "## Cosa non fa", "## Dati essenziali", "## Procedura", "## Output", "## Stati ed esiti",
             "## Rifiuti", "## Rinvii", "## Limiti", "## Fonti di partenza"]

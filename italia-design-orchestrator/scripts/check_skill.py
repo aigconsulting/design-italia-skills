@@ -15,7 +15,7 @@ skill = Path(__file__).resolve().parents[1]
 expected = "italia-design-orchestrator"
 validator = "validate_design_orchestrator"
 example = "references/example-design-orchestrator.json"
-required = ["SKILL.md", "references/design-orchestrator-template.md", example, "references/test-cases.md",
+required = ["SKILL.md", "references/eval-results.md", "references/design-orchestrator-template.md", example, "references/test-cases.md",
             "scripts/check_skill.py", f"scripts/{validator}.py", "scripts/validator_common.py", "scripts/test_design_orchestrator.py"]
 sections = ["## Obiettivo", "## Cosa non fa", "## Dati essenziali", "## Procedura", "## Output", "## Stati ed esiti",
             "## Rifiuti", "## Rinvii", "## Limiti", "## Fonti di partenza"]

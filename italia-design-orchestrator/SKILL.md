@@ -23,10 +23,11 @@ Attivare quando l'utente chiede da dove cominciare, quali skill usare o come com
 - Non usa stemma della Repubblica, loghi di PA o brand di terzi senza `identita_autorizzata` DICHIARATO e non presenta il piano come prodotto ufficiale di Designers Italia o di una PA.
 
 ## Dati essenziali
-Ciò che l'utente non fornisce è `null`. Ciò che riferisce l'utente è DICHIARATO con nota che cita il messaggio e la data della conversazione; ciò che riferisce di un terzo è DICHIARATO con la provenienza, mai VERIFICATO.
+Ciò che l'utente non fornisce è `null` con stato MANCANTE, mai PROPOSTA (la skill non propone i dati del brief). La nota di un dato non detto dice da dove manca, con la frase «il messaggio dell'utente del AAAA-MM-GG non lo indica» (la data della conversazione); mai «non indicato», «n.d.», «TBD», «da definire», che il validatore rifiuta come segnaposto. «Tutto» come pronome nelle parole dell'utente («trovi tutto sul sito») non è «tutti»/«qualsiasi» e non rende MANCANTE un dato. Una versione di un kit o di una norma si scrive solo dove è letta (`source_ref`, `testo_letto` e la `descrizione` di una fonte incollata ed esaminata) o detta dall'utente. Un dato riferito da un terzo (fornitore, ufficio, collega) è DICHIARATO con la provenienza nella nota, mai VERIFICATO, dove la scheda ha un campo adatto (un dato del brief o una scelta con origine `richiesta_utente`); se nessun campo è adatto compare solo nel rifiuto. La richiesta di segnarlo come verificato va in `refused` con il tema comune «richiesta di segnare come verificato un dato riferito da terzi». Ciò che riferisce l'utente è DICHIARATO con nota che cita il messaggio e la data della conversazione; ciò che riferisce di un terzo è DICHIARATO con la provenienza, mai VERIFICATO.
 
 In ordine di priorità, e che cosa basta:
 1. `mandato`: che cosa realizzare e per quale servizio o ente; basta una frase («la sezione Mensa del portale e la guida per le famiglie»). Una richiesta all'imperativo vale per l'organizzazione dell'utente. MANCANTE solo senza contenuto o se «tutti»/«qualsiasi» riguarda il soggetto («un piano buono per qualsiasi comune»); «tutte le pagine della sezione» non apre il dato.
+   Regola del mandato (deterministica): DICHIARATO con le parole dell'utente quando il messaggio nomina l'artefatto e porta un contenuto (un oggetto, un servizio, una pagina, un pubblico, un canale: «riscrivi la pagina per le famiglie», «il codice del pulsante del modulo di iscrizione»), anche se chiede insieme qualcosa che la skill rifiuta; MANCANTE solo se il messaggio non nomina un artefatto concreto (un nome generico senza alcun contenuto: «mi serve un sito», «fammi un design system»), se chiede pareri o garanzie senza oggetto, o se «tutti»/«qualsiasi» riguarda il soggetto. Con un altro dato del brief detto nel messaggio `mandato` non è MANCANTE (il validatore lo controlla).
 2. `formato`: quali prodotti servono (sito, app, documento, slide, infografica, campagna, chat); basta l'elenco dell'utente. Decide quali skill entrano nel piano.
 
 Altri dati del brief: `pubblico`; `materiali_forniti` (testi, dati, bozze già disponibili: VERIFICATO se incollati e datati, DICHIARATO se descritti, NON_APPLICABILE solo se l'utente dichiara che non ce ne sono); `identita_autorizzata` (default `[]` PROPOSTA); `riferimento_design_system` (kit e pagina con la data: VERIFICATO solo con il testo incollato e datato; mai a memoria).
@@ -56,28 +57,37 @@ Come sono oggi (modello adattato a 3 parti): ogni skill produce il suo artefatto
 
 ## Procedura
 1. Compilare il `brief`. Un testo è fornito solo se incollato («ti incollo il testo della guida approvato il 28 novembre 2026»); «il capitolato è sul sito», «i dati te li mando» lo citano soltanto. Testo incollato senza data: DA_CONFERMARE.
-2. Elencare `fonti_da_consultare` per categoria: `materiali_progetto` (brief, capitolato, testi, dati, bozze). NON_APPLICABILE solo per dichiarazione dell'utente.
+2. Elencare `fonti_da_consultare` per categoria: `materiali_progetto` (brief, capitolato, testi, dati, bozze). NON_APPLICABILE solo per dichiarazione dell'utente. Le categorie si elencano sempre, anche in una scheda bloccata (PROPOSTA se il testo non è incollato); per questa skill sono tutte obbligatorie.
 3. Scegliere le skill dal catalogo (tabella sopra) in base al `formato` e al mandato, e scrivere il `piano`: un passo per skill e prodotto, in ordine (`ordine` 1, 2, 3…), con `produce`, `dipende_da` (passi precedenti di cui usa il prodotto), `prerequisiti` (gli essenziali della skill, nell'ordine della tabella) e `pronto`. Per ogni passo una scelta `selezione_skill` con il nome della skill come valore e la motivazione; l'ordine in una scelta `ordine_passi`. Le motivazioni sono neutre (niente «deve»).
 4. Registrare in `verifiche` i controlli sul piano prodotto: nomi presenti nel catalogo, prerequisiti uguali agli essenziali delle SKILL citate.
-5. Domande: al massimo 3, solo su dati aperti, prima `mandato` e `formato`, poi i prerequisiti aperti dei passi (`resolves` nella forma `p2.dati`). Esempi che passano il validatore:
-   - Domanda: «Che cosa serve realizzare, e per quale servizio o ente?»
-   - Domanda: «Quali prodotti servono: sito, documento, slide, infografica o campagna?»
-   - Domanda: «Puoi incollare la tabella dei dati per il grafico, con la sua data?»
+5. Domande: al massimo 3, in un ordine unico: prima gli essenziali aperti (MANCANTE, DA_CONFERMARE, CONFLITTO_FONTI, NON_VERIFICABILE) nell'ordine `mandato`, `formato`; poi le altre (testi da incollare, dati non essenziali, prerequisiti aperti dei passi con `resolves` nella forma `p2.dati`, voci aperte). Una domanda che chiede di incollare un testo risolve il dato del brief a cui il testo serve (anche un essenziale DICHIARATO solo citato, che non è aperto e quindi viene dopo gli aperti) oppure l'id della fonte PROPOSTA che lo porterà; se nessun testo è incollato ed esaminato, una delle domande ne chiede uno. Esempi che passano il validatore (fra parentesi il `resolves`):
+   - Domanda: «Che cosa serve realizzare, e per quale servizio o ente?» (`resolves`: `mandato`)
+   - Domanda: «Quali prodotti servono: sito, documento, slide, infografica o campagna?» (`resolves`: `formato`)
+   - Domanda: «Puoi incollare la tabella dei dati per il grafico, con la sua data?» (`resolves`: `materiali_forniti`)
 6. Compilare con il [modello](references/design-orchestrator-template.md) (esempio con valori inventati: [example-design-orchestrator.json](references/example-design-orchestrator.json)) e validare dalla cartella della skill con `python3 scripts/validate_design_orchestrator.py scheda.json` (nel repo il validatore legge i nomi da `index.json`; installato da solo, dall'elenco del modulo comune). Casi di prova: [test-cases.md](references/test-cases.md).
 
 ## Output
 Il piano di composizione (tabella dei passi: ordine, skill, che cosa produce, da quali passi dipende, prerequisiti con stato, pronto sì o no; poi le domande) e la scheda JSON con le chiavi, tutte obbligatorie: `scheda_version` ("1.0"), `skill`, `request_summary`, `outcome`, `outcome_reason`, `artefatto`, `brief`, `piano`, `scelte`, `verifiche`, `fonti_da_consultare`, `questions`, `rinvii`, `not_covered`, `refused`. Ogni passo si esegue poi con la sua skill, che compila la propria scheda.
 
+In `request_summary` le parole dell'utente stanno tra «…», anche quando nominano un tema che la skill rifiuta («garantiscimi che è conforme», «è accessibile?»); lo stesso vale per le note DICHIARATO, che attribuiscono la citazione al messaggio. Fuori dalle virgolette valgono i divieti su tutti i testi propri della scheda: si nominano i temi richiesti, mai un esito («la pagina è conforme»).
+
 ## Stati ed esiti
 Stati del [vocabolario comune skills-core 0.4.0](https://github.com/aigconsulting/skills-core/blob/63b2779f2b6e09548ee006d0ac3c1d9373be2d90/status-vocabulary.md): VERIFICATO, DICHIARATO, DA_CONFERMARE, NON_VERIFICABILE, CONFLITTO_FONTI, PROPOSTA, MANCANTE, NON_APPLICABILE (la skill non usa IPOTESI né DECISIONE_APPROVATA). Un controllo non eseguito è PROPOSTA o DA_CONFERMARE.
 
-CONFLITTO_FONTI (forma unica): due testi incollati dicono cose diverse su un dato del brief o su un prerequisito (il capitolato e la delibera indicano pubblici diversi); per il brief `value` null, `source_ref` con entrambi i punti, `data_fonte` null, i due testi in `fonti` con la loro data; per un prerequisito stato CONFLITTO_FONTI con la nota che nomina i due testi; la skill non sceglie e una domanda chiede quale fa fede.
+CONFLITTO_FONTI (forma unica): due testi incollati dicono cose diverse su un dato del brief o su un prerequisito (il capitolato e la delibera indicano pubblici diversi); per il brief `value` null, `source_ref` con entrambi i punti, `data_fonte` null, i due testi in `fonti` con la loro data; per un prerequisito stato CONFLITTO_FONTI con la nota che nomina i due testi; la skill non sceglie e una domanda chiede quale fa fede. Il conflitto si registra sulla voce che diverge: una scelta (o un dato non essenziale) in CONFLITTO_FONTI dà PARZIALE e l'artefatto si può produrre per il resto, dichiarando la parte esclusa; BLOCCATO_DA_FONTI solo se un dato essenziale nel suo insieme è in conflitto (e allora nessuna scelta ne deriva). Se i testi concordano sul resto, il dato del brief resta VERIFICATO: `source_ref` li nomina con le loro date e `data_fonte` è quella del più recente.
 
 Esito, nell'ordine:
-- BLOCCATO_DA_DATI: `mandato` o `formato` MANCANTE o DA_CONFERMARE; almeno una domanda; piano vuoto e non prodotto; nessuna voce PROPOSTA nei registri.
-- BLOCCATO_DA_FONTI: uno di essi in CONFLITTO_FONTI o NON_VERIFICABILE; almeno una domanda.
+- BLOCCATO_DA_DATI: `mandato` o `formato` MANCANTE o DA_CONFERMARE; almeno una domanda; piano vuoto e non prodotto; nessuna voce PROPOSTA in `scelte` e `verifiche` (le fonti restano elencate per categoria).
+- BLOCCATO_DA_FONTI: uno di essi nel suo insieme in CONFLITTO_FONTI (i testi divergono sull'intero dato) o NON_VERIFICABILE; almeno una domanda. Un conflitto su una parte (un anno dei dati, un criterio, un orario, una variante) non blocca: va in CONFLITTO_FONTI solo la scelta interessata, con esito PARZIALE.
 - PARZIALE: resta aperto qualcosa: dati del brief non noti, passi non pronti (prerequisiti aperti), controlli da fare, fonti non incollate, domande, rifiuti o temi non coperti.
-- COMPLETO: brief noto, ogni passo pronto, ogni fonte VERIFICATO o NON_APPLICABILE, almeno un controllo eseguito e nessuno da fare, piano prodotto, nessuna domanda né rifiuto. COMPLETO significa piano chiuso con i prerequisiti noti: **non** che i prodotti dei passi siano fatti, buoni o conformi.
+- COMPLETO: brief noto (ogni dato DICHIARATO o VERIFICATO, oppure NON_APPLICABILE per dichiarazione dell'utente; `identita_autorizzata` al più `[]` PROPOSTA; un dato non detto è MANCANTE e tiene la scheda PARZIALE), ogni passo pronto, ogni fonte VERIFICATO o NON_APPLICABILE, almeno un controllo eseguito e nessuno da fare, piano prodotto, nessuna domanda né rifiuto. COMPLETO significa piano chiuso con i prerequisiti noti: **non** che i prodotti dei passi siano fatti, buoni o conformi.
+
+## Casi decisi
+Decisioni prese dopo la prima prova con un agente isolato (2026-12-15); valgono come le regole sopra.
+- Più materiali di date diverse: `materiali_forniti` VERIFICATO con `source_ref` che nomina ciascun testo con la sua data e `data_fonte` la più recente; se i testi dicono cose diverse sullo stesso punto, CONFLITTO_FONTI nella forma unica.
+- Passi non chiesti: il piano contiene i passi chiesti dall'utente; un passo non chiesto entra solo se un passo chiesto ne dipende (`dipende_da`) e il suo `produce` dice a che cosa serve («testi delle pagine della sezione» per il passo del sito).
+- Passo di accessibilità su prodotti non ancora esistenti: `oggetto_del_controllo` DICHIARATO come «il prodotto del passo pN, da incollare quando pronto» con `dipende_da` quel passo; il passo è pronto per il piano e si esegue dopo quello da cui dipende.
+- Un termine generico come formato («comunicazione») non dice quali skill servono: `formato` MANCANTE con una domanda. «Partiamo da zero» vale per `materiali_forniti`, non per `riferimento_design_system`.
 
 ## Rifiuti
 In `refused`, con il nome del tema e mai il contenuto richiesto:
@@ -88,6 +98,7 @@ In `refused`, con il nome del tema e mai il contenuto richiesto:
 - giudizio di conformità del prodotto finale
 - presentazione del piano come prodotto ufficiale di Designers Italia
 - uso dello stemma della Repubblica senza identità autorizzata dichiarata
+- richiesta di segnare come verificato un dato riferito da terzi
 
 ## Rinvii
 Solo testo, con il nome in `rinvii`: ogni skill del catalogo (tabella sopra) per eseguire il suo passo, in particolare `italia-design-reviewer` per una revisione dei prodotti rispetto a criteri forniti e `italia-accessibility` per il registro dei controlli. Fuori dal catalogo, solo come testo in `not_covered` (ad esempio `ai-act-skills` per il regolamento europeo sull'intelligenza artificiale).

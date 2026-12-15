@@ -14,7 +14,7 @@ skill = Path(__file__).resolve().parents[1]
 expected = "italia-design-system"
 validator = "validate_design_system"
 example = "references/example-design-system.json"
-required = ["SKILL.md", "references/design-system-template.md", example, "references/test-cases.md",
+required = ["SKILL.md", "references/eval-results.md", "references/design-system-template.md", example, "references/test-cases.md",
             "scripts/check_skill.py", f"scripts/{validator}.py", "scripts/validator_common.py", "scripts/test_design_system.py"]
 sections = ["## Obiettivo", "## Cosa non fa", "## Dati essenziali", "## Procedura", "## Output", "## Stati ed esiti",
             "## Rifiuti", "## Rinvii", "## Limiti", "## Fonti di partenza"]

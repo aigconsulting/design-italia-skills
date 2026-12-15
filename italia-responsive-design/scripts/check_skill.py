@@ -14,7 +14,7 @@ skill = Path(__file__).resolve().parents[1]
 expected = "italia-responsive-design"
 validator = "validate_responsive_design"
 example = "references/example-responsive-design.json"
-required = ["SKILL.md", "references/responsive-design-template.md", example, "references/test-cases.md",
+required = ["SKILL.md", "references/eval-results.md", "references/responsive-design-template.md", example, "references/test-cases.md",
             "scripts/check_skill.py", f"scripts/{validator}.py", "scripts/validator_common.py", "scripts/test_responsive_design.py"]
 sections = ["## Obiettivo", "## Cosa non fa", "## Dati essenziali", "## Procedura", "## Output", "## Stati ed esiti",
             "## Rifiuti", "## Rinvii", "## Limiti", "## Fonti di partenza"]

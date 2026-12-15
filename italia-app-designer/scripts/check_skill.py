@@ -14,7 +14,7 @@ skill = Path(__file__).resolve().parents[1]
 expected = "italia-app-designer"
 validator = "validate_app_designer"
 example = "references/example-app-designer.json"
-required = ["SKILL.md", "references/app-designer-template.md", example, "references/test-cases.md",
+required = ["SKILL.md", "references/eval-results.md", "references/app-designer-template.md", example, "references/test-cases.md",
             "scripts/check_skill.py", f"scripts/{validator}.py", "scripts/validator_common.py", "scripts/test_app_designer.py"]
 sections = ["## Obiettivo", "## Cosa non fa", "## Dati essenziali", "## Procedura", "## Output", "## Stati ed esiti",
             "## Rifiuti", "## Rinvii", "## Limiti", "## Fonti di partenza"]

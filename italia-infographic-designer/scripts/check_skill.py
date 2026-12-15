@@ -14,7 +14,7 @@ skill = Path(__file__).resolve().parents[1]
 expected = "italia-infographic-designer"
 validator = "validate_infographic_designer"
 example = "references/example-infographic-designer.json"
-required = ["SKILL.md", "references/infographic-designer-template.md", example, "references/test-cases.md",
+required = ["SKILL.md", "references/eval-results.md", "references/infographic-designer-template.md", example, "references/test-cases.md",
             "scripts/check_skill.py", f"scripts/{validator}.py", "scripts/validator_common.py", "scripts/test_infographic_designer.py"]
 sections = ["## Obiettivo", "## Cosa non fa", "## Dati essenziali", "## Procedura", "## Output", "## Stati ed esiti",
             "## Rifiuti", "## Rinvii", "## Limiti", "## Fonti di partenza"]
