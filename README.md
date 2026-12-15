@@ -46,6 +46,7 @@ Confini comuni: nessuna formula di conformità o certificazione e nessuna dichia
 - [italia-accessibility](italia-accessibility/SKILL.md)
 - [italia-web-designer](italia-web-designer/SKILL.md)
 - [italia-app-designer](italia-app-designer/SKILL.md)
+- [italia-ui-components](italia-ui-components/SKILL.md)
 
 Le altre skill restano nella forma storica finché non vengono pilotate.
 

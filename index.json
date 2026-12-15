@@ -53,7 +53,18 @@
     },
     {
       "name": "italia-ui-components",
-      "path": "italia-ui-components/SKILL.md"
+      "path": "italia-ui-components/SKILL.md",
+      "version": "8937cc0fdd85",
+      "files": [
+        "SKILL.md",
+        "references/example-ui-components.json",
+        "references/test-cases.md",
+        "references/ui-components-template.md",
+        "scripts/check_skill.py",
+        "scripts/test_ui_components.py",
+        "scripts/validate_ui_components.py",
+        "scripts/validator_common.py"
+      ]
     },
     {
       "name": "italia-document-designer",

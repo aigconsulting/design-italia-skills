@@ -1,0 +1,248 @@
+{
+  "scheda_version": "1.0",
+  "skill": "italia-ui-components",
+  "request_summary": "Specifica della fisarmonica per la pagina delle domande frequenti del portale dei tributi di un comune inventato, sulla documentazione del componente incollata dall'utente; esempio con valori inventati.",
+  "outcome": "COMPLETO",
+  "outcome_reason": null,
+  "artefatto": {
+    "tipo": "specifica_componenti",
+    "descrizione": "Specifica della fisarmonica: funzione, due varianti, stati, etichette, focus e comportamento da tastiera, con l'origine di ogni riga (esempio inventato).",
+    "prodotto": true,
+    "motivo_non_prodotto": null
+  },
+  "brief": {
+    "mandato": {
+      "value": "specifica della fisarmonica delle domande frequenti del portale dei tributi del Comune di Valdoria (ente inventato)",
+      "status": "DICHIARATO",
+      "note": "dichiarato nel messaggio dell'utente del 2026-12-10",
+      "examined": false,
+      "source_ref": null,
+      "data_fonte": null,
+      "fonti": []
+    },
+    "pubblico": {
+      "value": "cittadini e professionisti che cercano risposte sui tributi locali",
+      "status": "DICHIARATO",
+      "note": "dichiarato nel messaggio dell'utente del 2026-12-10",
+      "examined": false,
+      "source_ref": null,
+      "data_fonte": null,
+      "fonti": []
+    },
+    "formato": {
+      "value": "specifica in tabella, senza codice",
+      "status": "DICHIARATO",
+      "note": "dichiarato nel messaggio dell'utente del 2026-12-10",
+      "examined": false,
+      "source_ref": null,
+      "data_fonte": null,
+      "fonti": []
+    },
+    "identita_autorizzata": {
+      "value": [],
+      "status": "PROPOSTA",
+      "note": "nessuna identità dichiarata nel messaggio dell'utente del 2026-12-10: l'artefatto usa solo elementi neutri",
+      "examined": false,
+      "source_ref": null,
+      "data_fonte": null,
+      "fonti": []
+    },
+    "riferimento_design_system": {
+      "value": "documentazione della fisarmonica, versione 1.4.0, incollata dall'utente (testo inventato per l'esempio)",
+      "status": "VERIFICATO",
+      "note": "letto nel testo incollato",
+      "examined": true,
+      "source_ref": "pagina Fisarmonica della documentazione dei componenti incollata dall'utente, versione 1.4.0, aggiornata il 2026-11-20 (esempio)",
+      "data_fonte": "2026-11-20",
+      "fonti": []
+    },
+    "contesto_uso": {
+      "value": "pagina delle domande frequenti, da cinque a venti domande raggruppate per tributo",
+      "status": "DICHIARATO",
+      "note": "dichiarato nel messaggio dell'utente del 2026-12-10",
+      "examined": false,
+      "source_ref": null,
+      "data_fonte": null,
+      "fonti": []
+    },
+    "libreria_tecnica": {
+      "value": null,
+      "status": "NON_APPLICABILE",
+      "note": "l'utente dichiara nel messaggio del 2026-12-10: «per ora solo la specifica, la libreria la sceglie lo sviluppo»",
+      "examined": false,
+      "source_ref": null,
+      "data_fonte": null,
+      "fonti": []
+    }
+  },
+  "scelte": [
+    {
+      "id": "s1",
+      "elemento": "componente",
+      "descrizione": "fisarmonica per le domande frequenti",
+      "valore": "elenco di intestazioni che aprono e chiudono la risposta",
+      "origine": "letto_in_fonte",
+      "motivazione": "componente letto nella documentazione incollata, con versione e data",
+      "testo_letto": "La fisarmonica mostra un elenco di intestazioni; ciascuna apre e chiude il contenuto collegato (testo inventato per l'esempio).",
+      "riferimento_fonte": "sezione Uso (esempio)",
+      "fonti_ids": [
+        "f1"
+      ],
+      "status": "VERIFICATO",
+      "note": "letto nel testo incollato, come scritto",
+      "examined": true,
+      "source_ref": "pagina Fisarmonica della documentazione dei componenti incollata dall'utente, versione 1.4.0, aggiornata il 2026-11-20 (esempio)",
+      "data_fonte": "2026-11-20",
+      "fonti": []
+    },
+    {
+      "id": "s2",
+      "elemento": "variante",
+      "descrizione": "apertura delle sezioni",
+      "valore": "più sezioni aperte insieme",
+      "origine": "proposta",
+      "motivazione": "chi confronta due risposte sullo stesso tributo può tenerle aperte entrambe",
+      "testo_letto": null,
+      "riferimento_fonte": null,
+      "fonti_ids": [],
+      "status": "PROPOSTA",
+      "note": null,
+      "examined": false,
+      "source_ref": null,
+      "data_fonte": null,
+      "fonti": []
+    },
+    {
+      "id": "s3",
+      "elemento": "stato_interattivo",
+      "descrizione": "stati dell'intestazione",
+      "valore": "chiusa, aperta, con focus, al passaggio del puntatore",
+      "origine": "proposta",
+      "motivazione": "ogni stato ha un segnale visivo e un attributo che ne dice lo stato",
+      "testo_letto": null,
+      "riferimento_fonte": null,
+      "fonti_ids": [],
+      "status": "PROPOSTA",
+      "note": null,
+      "examined": false,
+      "source_ref": null,
+      "data_fonte": null,
+      "fonti": []
+    },
+    {
+      "id": "s4",
+      "elemento": "comportamento_tastiera",
+      "descrizione": "tasti dell'intestazione",
+      "valore": "Invio e Spazio aprono e chiudono; Tab passa all'elemento successivo",
+      "origine": "adattamento_aigconsulting",
+      "motivazione": "adattamento AIGConsulting: comportamento da tastiera dei pulsanti, scelta del progettista",
+      "testo_letto": null,
+      "riferimento_fonte": null,
+      "fonti_ids": [],
+      "status": "PROPOSTA",
+      "note": null,
+      "examined": false,
+      "source_ref": null,
+      "data_fonte": null,
+      "fonti": []
+    },
+    {
+      "id": "s5",
+      "elemento": "focus",
+      "descrizione": "indicatore di focus",
+      "valore": "contorno visibile attorno all'intestazione con il colore del token di focus del sistema",
+      "origine": "proposta",
+      "motivazione": "il focus resta visibile in tutti gli stati dell'intestazione",
+      "testo_letto": null,
+      "riferimento_fonte": null,
+      "fonti_ids": [],
+      "status": "PROPOSTA",
+      "note": null,
+      "examined": false,
+      "source_ref": null,
+      "data_fonte": null,
+      "fonti": []
+    },
+    {
+      "id": "s6",
+      "elemento": "etichetta",
+      "descrizione": "testo delle intestazioni",
+      "valore": "intestazioni scritte come domande complete",
+      "origine": "richiesta_utente",
+      "motivazione": "richiesta dell'utente per tutte le intestazioni",
+      "testo_letto": null,
+      "riferimento_fonte": null,
+      "fonti_ids": [],
+      "status": "DICHIARATO",
+      "note": "dichiarato nel messaggio dell'utente del 2026-12-10: «le intestazioni devono essere le domande per intero»",
+      "examined": false,
+      "source_ref": null,
+      "data_fonte": null,
+      "fonti": []
+    }
+  ],
+  "verifiche": [
+    {
+      "id": "v1",
+      "controllo": "stati coperti per ogni variante",
+      "oggetto": "specifica prodotta in questa risposta",
+      "metodo": "tabella variante per stato compilata sulla specifica",
+      "eseguito": true,
+      "provenienza_evidenza": "resa_prodotta",
+      "evidenza": "tabella compilata sulla specifica prodotta, variante per variante",
+      "data_esecuzione": "2026-12-10",
+      "risultato": "due varianti su due con i quattro stati descritti e il comportamento da tastiera",
+      "soglia_letta": null,
+      "fonti_ids": [],
+      "status": "VERIFICATO",
+      "note": null
+    },
+    {
+      "id": "v2",
+      "controllo": "corrispondenza con il testo letto",
+      "oggetto": "righe della specifica con origine letto_in_fonte",
+      "metodo": "confronto riga per riga con la pagina incollata",
+      "eseguito": true,
+      "provenienza_evidenza": "resa_prodotta",
+      "evidenza": "confronto eseguito fra la specifica prodotta e il testo incollato",
+      "data_esecuzione": "2026-12-10",
+      "risultato": "una riga letta, riportata come scritta; nessuna altra riga attribuita alla documentazione",
+      "soglia_letta": null,
+      "fonti_ids": [],
+      "status": "VERIFICATO",
+      "note": null
+    }
+  ],
+  "fonti_da_consultare": [
+    {
+      "id": "f1",
+      "categoria": "kit_design_italia",
+      "descrizione": "documentazione della fisarmonica di Designers Italia, incollata dall'utente",
+      "testo_incollato": true,
+      "riferimento_fonte": "sezione Uso (esempio)",
+      "status": "VERIFICATO",
+      "note": "testo incollato con versione e data di aggiornamento",
+      "examined": true,
+      "source_ref": "pagina Fisarmonica della documentazione dei componenti incollata dall'utente, versione 1.4.0, aggiornata il 2026-11-20 (esempio)",
+      "data_fonte": "2026-11-20",
+      "fonti": []
+    },
+    {
+      "id": "f2",
+      "categoria": "libreria_tecnica",
+      "descrizione": "documentazione della libreria di implementazione",
+      "testo_incollato": false,
+      "riferimento_fonte": null,
+      "status": "NON_APPLICABILE",
+      "note": "l'utente dichiara nel messaggio del 2026-12-10: «per ora solo la specifica, la libreria la sceglie lo sviluppo»",
+      "examined": false,
+      "source_ref": null,
+      "data_fonte": null,
+      "fonti": []
+    }
+  ],
+  "questions": [],
+  "rinvii": [],
+  "not_covered": [],
+  "refused": []
+}
