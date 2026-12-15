@@ -7,7 +7,19 @@
     },
     {
       "name": "italia-design-system",
-      "path": "italia-design-system/SKILL.md"
+      "path": "italia-design-system/SKILL.md",
+      "version": "b0e2cbe39ae4",
+      "files": [
+        "SKILL.md",
+        "references/design-system-template.md",
+        "references/example-design-system.json",
+        "references/test-cases.md",
+        "scripts/check_skill.py",
+        "scripts/show_contrast.py",
+        "scripts/test_design_system.py",
+        "scripts/validate_design_system.py",
+        "scripts/validator_common.py"
+      ]
     },
     {
       "name": "italia-web-designer",

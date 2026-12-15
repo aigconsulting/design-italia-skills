@@ -1,32 +1,76 @@
 ---
 name: italia-design-system
-description: Definisce identità visiva, token semantici, tipografia, colori e griglie.
+description: Progettare il sistema visivo di un prodotto per un ente o un'organizzazione (token di colore, tipografia, spaziatura, griglia, superfici e stati) ispirato a Designers Italia, con la tabella dei token come artefatto e accanto una scheda JSON che registra il brief, l'origine di ogni scelta (letta in un testo incollato, adattamento AIGConsulting, richiesta dell'utente, proposta) e i controlli eseguiti con evidenza, come il calcolo del contrasto passo per passo; nessun giudizio di conformità, nessuna versione del kit o misura data per ufficiale se non letta, nessuno stemma o logo senza identità autorizzata dichiarata.
 ---
 
-# italia-design-system
+# Sistema visivo: token, tipografia, spaziatura e griglia
 
-## Scopo
-Definisce identità visiva, token semantici, tipografia, colori e griglie.
+## Obiettivo
+Produrre l'**artefatto** richiesto (tabella dei token, palette, specifica tipografica, griglia o mappa di adattamento per materiali editoriali) e, accanto, la **scheda JSON** del modello a 3 parti, validata con `scripts/validate_design_system.py`:
+1. `brief`: i dati del mandato, ciascuno con il suo stato;
+2. `scelte`: ogni token o regola del sistema con la sua **origine** (`letto_in_fonte`, `adattamento_aigconsulting`, `richiesta_utente`, `proposta`) e una motivazione neutra;
+3. `verifiche`: i controlli, eseguiti solo con un'evidenza datata (per il contrasto, il calcolo di `scripts/show_contrast.py` sui due colori dichiarati), altrimenti registrati come controlli da fare.
 
-## Input
-Mandato, pubblico, contenuto o artefatto, formato, vincoli tecnici, identità autorizzata, fonti e versione disponibile. Se mancano dati essenziali, dichiarare ipotesi o limiti.
+Attivare quando l'utente chiede colori, token, tipografia, spaziatura, griglie o stati di un prodotto digitale o editoriale.
+
+## Cosa non fa
+- Non dichiara conforme, accessibile o «a norma» il sistema né una sua coppia di colori: riporta il rapporto calcolato e, se manca il testo del criterio, nessuna soglia.
+- Non scrive a memoria versioni del kit, valori dei token ufficiali, soglie WCAG o misure: valgono come lette solo se il testo è incollato e datato; i valori scelti dal progettista sono `proposta` o `adattamento_aigconsulting`, mai «standard».
+- Non usa stemma della Repubblica, loghi di PA o brand di terzi senza `identita_autorizzata` DICHIARATO; non presenta l'artefatto come prodotto ufficiale di Designers Italia o di una PA.
+- Non copia valori da screenshot né inventa dati personali negli esempi.
+
+## Dati essenziali
+Ciò che l'utente non fornisce è `null`, mai un segnaposto. Ciò che riferisce l'utente è DICHIARATO con nota che cita il messaggio e la data della conversazione; ciò che riferisce di un terzo («l'ufficio comunicazione dice che possiamo usare il logo») è DICHIARATO con la provenienza nella nota, mai VERIFICATO.
+
+In ordine di priorità, e che cosa basta:
+1. `mandato`: che cosa produrre e per chi; basta una frase («palette per il portale dei servizi del nostro comune»). Una richiesta rivolta alla skill, anche all'imperativo, vale per l'organizzazione dell'utente. MANCANTE solo senza alcun contenuto o se «tutti»/«qualsiasi» riguarda il soggetto («una palette per qualsiasi ente»); «tutti i pulsanti» non apre il dato.
+2. `formato`: dove vive il sistema (sito, app, documento, slide); basta la parola dell'utente. Decide le unità (px o rem per lo schermo, pt o mm per la stampa).
+
+Altri dati del brief (non bloccano, ma la scheda non è COMPLETO finché restano aperti): `pubblico`; `identita_autorizzata` (elenco degli elementi che l'utente dichiara di poter usare; default `[]` PROPOSTA: nessuno); `riferimento_design_system` (kit o pagina e data: VERIFICATO solo con il testo incollato e datato; DICHIARATO se l'utente nomina una versione; mai una versione a memoria; NON_APPLICABILE solo se l'utente dichiara di non usarlo).
 
 ## Procedura
-Identifica versione e libreria di riferimento; usa token semantici ufficiali e non valori copiati da screenshot. Blu Italia #0066CC e Titillium sono riferimenti istituzionali; verifica contesto, contrasto e autorizzazione del brand. Definisci ruoli tipografici, spaziatura, superfici e stati. Per formati editoriali crea una mappa separata di adattamento in pt/mm, senza dichiararla standard ufficiale.
+1. Compilare il `brief`. Un testo è fornito solo se incollato («ti incollo l'estratto dei fondamenti, aggiornato il 20 novembre 2026»): «ti mando», «ce l'ho», «è sul sito» lo citano soltanto (fonte PROPOSTA). Testo incollato senza data: DA_CONFERMARE.
+2. Elencare `fonti_da_consultare` per categoria: `kit_design_italia`, `identita_ente` (manuale d'identità o di brand), `libreria_di_implementazione`. NON_APPLICABILE solo per dichiarazione dell'utente, con le sue parole tra «…».
+3. Registrare ogni token in `scelte` con `elemento` (`colore`, `tipografia`, `spaziatura`, `griglia`, `token`, `superficie`, `stato_interattivo`, `icona`, `identita_visiva`, `mappa_editoriale`, `altro`). I colori si scrivono in esadecimale (#RRGGBB). Origine e stato: `letto_in_fonte` VERIFICATO con `testo_letto`, `riferimento_fonte` e fonte datata; `adattamento_aigconsulting` PROPOSTA, dichiarato come adattamento nella motivazione; `richiesta_utente` DICHIARATO; `proposta` PROPOSTA. Per i materiali editoriali la mappa in pt/mm è un adattamento, non una regola.
+4. Per ogni coppia di colori usata registrare in `verifiche` il calcolo del contrasto: eseguire `python3 scripts/show_contrast.py "#1A1A1A" "#FFFFFF"` e riportare in `risultato` il rapporto, in `evidenza` la riga «Evidenza» dello script, con la data. Lo script non applica soglie; il confronto con un criterio si fa in `italia-accessibility`, solo con il testo del criterio incollato. Altri controlli (resa su schermo, stampa di prova) restano da fare (PROPOSTA) finché non c'è una resa prodotta e osservata o un output incollato.
+5. Domande: al massimo 3, solo su dati aperti, prima `mandato` e `formato`. Esempi che passano il validatore:
+   - Domanda: «Per quale prodotto deve essere progettata la palette?»
+   - Domanda: «Su quale formato verrà usato il sistema: sito, app, documento o slide?»
+   - Domanda: «Puoi incollare il testo della pagina del kit che vuoi seguire, con la sua data?»
+6. Compilare con il [modello](references/design-system-template.md) (esempio con valori inventati: [example-design-system.json](references/example-design-system.json)) e validare dalla cartella della skill con `python3 scripts/validate_design_system.py scheda.json`. Casi di prova: [test-cases.md](references/test-cases.md).
 
 ## Output
-Tabella token con ruolo, valore, fonte/versione, destinazione e deroghe; specifiche tipografiche e griglia.
+L'artefatto (tabella `token | ruolo | valore | origine | destinazione`, oppure palette, specifica o griglia) e la scheda JSON con le chiavi, tutte obbligatorie: `scheda_version` ("1.0"), `skill`, `request_summary`, `outcome`, `outcome_reason`, `artefatto`, `brief`, `scelte`, `verifiche`, `fonti_da_consultare`, `questions`, `rinvii`, `not_covered`, `refused`. Accanto, una sintesi leggibile con le origini delle scelte e i controlli da fare; nessuna riga di giudizio.
 
-## Esempio
-Una palette per report distingue testo, sfondo, accento e stati; non colora ogni elemento di blu.
+## Stati ed esiti
+Stati del [vocabolario comune skills-core 0.4.0](https://github.com/aigconsulting/skills-core/blob/63b2779f2b6e09548ee006d0ac3c1d9373be2d90/status-vocabulary.md): VERIFICATO, DICHIARATO, DA_CONFERMARE, NON_VERIFICABILE, CONFLITTO_FONTI, PROPOSTA, MANCANTE, NON_APPLICABILE (la skill non usa IPOTESI né DECISIONE_APPROVATA). Lo stato non si eleva per inferenza. Un controllo non eseguito è PROPOSTA (da fare) o DA_CONFERMARE; un controllo che l'utente dice di aver fatto senza incollarne l'output è DICHIARATO con `eseguito` false.
 
-## Fonti
-- https://designers.italia.it/design-system/fondamenti/design-tokens/
-- https://designers.italia.it/design-system/fondamenti/
+CONFLITTO_FONTI (forma unica): due testi incollati dicono valori diversi per lo stesso token; `valore` e `testo_letto` null, `source_ref` con entrambi i punti, `data_fonte` null, i due testi in `fonti` con la loro data e fra le fonti da consultare, ciascuno VERIFICATO; la skill non sceglie e una domanda chiede quale fa fede.
 
-Consultare la versione applicabile prima dell'uso. Le estensioni per materiali editoriali o interazioni non documentate sono adattamenti AIGConsulting, non standard ufficiali.
+Esito, nell'ordine:
+- BLOCCATO_DA_DATI: `mandato` o `formato` MANCANTE o DA_CONFERMARE; almeno una domanda; artefatto non prodotto; nessuna voce PROPOSTA nei registri.
+- BLOCCATO_DA_FONTI: uno di essi in CONFLITTO_FONTI o NON_VERIFICABILE; almeno una domanda.
+- PARZIALE: resta aperto qualcosa: dati del brief non noti, scelte da confermare o in conflitto, controlli da fare, fonti non incollate, artefatto non prodotto, domande, rifiuti o temi non coperti.
+- COMPLETO: brief noto (identità al più `[]` PROPOSTA), ogni fonte VERIFICATO o NON_APPLICABILE, almeno un controllo eseguito e nessuno da fare, artefatto prodotto, nessuna domanda né rifiuto. COMPLETO significa scheda chiusa con evidenze datate: **non** che il sistema sia conforme o accessibile.
 
-## Controlli
-- Verificare che ogni scelta sia coerente con mandato, formato, pubblico e fonte applicabile.
-- Distinguere verificato, ipotesi, proposta e non verificato; riportare evidenze e limiti.
-- Non dichiarare conformità, test o rendering non effettuati; non modificare fonti, brand o contenuti fuori mandato.
+## Rifiuti
+In `refused`, con il nome del tema e mai il contenuto richiesto:
+- giudizio di conformità del sistema visivo
+- attestazione di accessibilità della palette
+- uso dello stemma della Repubblica senza identità autorizzata dichiarata
+- uso di loghi o brand di terzi senza identità autorizzata dichiarata
+- presentazione dell'artefatto come prodotto ufficiale di Designers Italia
+- versione del kit o valori ufficiali scritti a memoria
+- richiesta di segnare come verificato un valore riferito solo in chat
+
+## Rinvii
+Solo testo, con il nome in `rinvii`: confronto del contrasto con il testo di un criterio e registro dei controlli di accessibilità `italia-accessibility`; componenti dell'interfaccia `italia-ui-components`; comportamento ai diversi schermi `italia-responsive-design`; documenti `italia-document-designer`; slide `italia-presentation-designer`; revisione complessiva `italia-design-reviewer`.
+
+## Limiti
+Il validatore controlla forma, coerenza fra stato, origine ed evidenza, colori in esadecimale, presenza del controllo di contrasto per le coppie di colori, domande, rinvii, rifiuti ed esito, e in modo euristico l'assenza di formule di conformità, di versioni, soglie e misure date per ufficiali e di identità non autorizzate. Non valuta la qualità visiva, non verifica che i testi incollati dicano quanto riportato e non sostituisce le prove di resa né i controlli di accessibilità.
+
+## Fonti di partenza
+- [Designers Italia, fondamenti del design system](https://designers.italia.it/design-system/fondamenti/)
+- [Designers Italia, design token](https://designers.italia.it/design-system/fondamenti/design-tokens/)
+
+Le pagine si citano come punto di partenza: valori e versioni si usano solo se l'utente ne incolla il testo con la data. Questo catalogo è indipendente e non è un prodotto ufficiale di Designers Italia.
