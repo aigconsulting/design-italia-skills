@@ -170,6 +170,13 @@ class Formule(unittest.TestCase):
         self.assertTrue(self.errs({"scelte": [{"motivazione": "breakpoint ufficiale del kit"}]}))
         self.assertEqual(self.errs({"scelte": [{"motivazione": "16px, scelta del progettista e non un valore ufficiale"}]}), [])
 
+    def test_measures_topic_name_allowed(self):
+        doc = {"refused": [{"request": "breakpoint o misure date per ufficiali senza testo",
+                            "reason": "un breakpoint ufficiale si riporta solo come letto"}],
+               "outcome_reason": "rifiutati i breakpoint dati per ufficiali senza testo"}
+        self.assertEqual(self.errs(doc), [])
+        self.assertTrue(self.errs({"artefatto": {"descrizione": "breakpoint ufficiali del kit"}}))
+
     def test_official_product(self):
         self.assertTrue(self.errs({"artefatto": {"descrizione": "kit approvato da Designers Italia"}}))
         self.assertTrue(self.errs({"artefatto": {"descrizione": "prodotto ufficiale dell'ente"}}))

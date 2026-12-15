@@ -1,32 +1,81 @@
 ---
 name: italia-conversational-ui
-description: Progetta interfacce di chat, voce e interazione con elaborati.
+description: Progettare interfacce conversazionali di servizi pubblici (chat e voce: flussi di dialogo, messaggi, gestione degli errori e passaggio a un operatore, stati dell'interfaccia) per un pubblico dichiarato, ispirandosi a Designers Italia, con l'artefatto come prodotto e accanto una scheda JSON che registra il brief, l'origine di ogni scelta (letta in un testo incollato, adattamento AIGConsulting, richiesta dell'utente, proposta) e i controlli eseguiti con evidenza; nessuna promessa di esito al cittadino nei testi d'esempio, nessun dato personale reale, il profilo dell'assistente rinviato a italia-ai-assistant-designer, nessun giudizio di conformità.
 ---
 
-# italia-conversational-ui
+# Interfacce conversazionali: dialoghi, messaggi, errori e operatore
 
-## Scopo
-Progetta interfacce di chat, voce e interazione con elaborati.
+## Obiettivo
+Produrre l'**artefatto** richiesto (flussi di dialogo, messaggi, specifica dell'interfaccia o wireframe) e, accanto, la **scheda JSON** del modello a 3 parti, validata con `scripts/validate_conversational_ui.py`:
+1. `brief`: il mandato, il pubblico, il canale e il passaggio a un operatore, ciascuno con il suo stato;
+2. `scelte`: ogni ramo del dialogo, messaggio, gestione dell'errore, passaggio all'operatore, conferma o stato dell'interfaccia con la sua **origine** (`letto_in_fonte`, `adattamento_aigconsulting`, `richiesta_utente`, `proposta`) e una motivazione neutra;
+3. `verifiche`: i controlli sull'artefatto prodotto (ogni ramo ha un'uscita verso l'operatore, nessun messaggio promette un esito, risposte confrontate con le regole incollate), eseguiti con un'evidenza datata, altrimenti controlli da fare.
 
-## Input
-Mandato, pubblico, contenuto o artefatto, formato, vincoli tecnici, identità autorizzata, fonti e versione disponibile. Se mancano dati essenziali, dichiarare ipotesi o limiti.
+Attivare quando l'utente chiede di progettare una chat, un assistente vocale o un'interfaccia conversazionale di un servizio, i suoi messaggi, i suoi errori o il passaggio a una persona.
+
+## Cosa non fa
+- Non promette esiti al cittadino nei testi d'esempio («la tua domanda sarà accolta», «riceverai il rimborso», «sicuramente»): l'assistente dice che cosa succede dopo e chi decide; tempi e condizioni solo come letti nelle regole incollate o detti dall'utente.
+- Non definisce il profilo dell'assistente (nome, personalità, tono di voce): lo legge se l'utente lo incolla, altrimenti rinvia a `italia-ai-assistant-designer`.
+- Non inserisce dati personali reali nei dialoghi d'esempio (nomi, recapiti, codici fiscali, IBAN, numeri di pratica veri): i dati sono inventati e marcati.
+- Non dichiara l'assistente conforme, accessibile o affidabile e non certifica nulla: registra i controlli fatti e da fare; prove con utenti o con lettori di schermo valgono solo con il resoconto incollato.
+- Non scrive versioni del kit o componenti «ufficiali» se non letti nel testo incollato.
+- Non usa stemma della Repubblica, loghi di PA o brand di terzi senza `identita_autorizzata` DICHIARATO e non presenta l'assistente come prodotto ufficiale di Designers Italia o di una PA.
+
+## Dati essenziali
+Ciò che l'utente non fornisce è `null`. Ciò che riferisce l'utente è DICHIARATO con nota che cita il messaggio e la data della conversazione; ciò che riferisce di un terzo («il fornitore dice che l'operatore risponde in un'ora») è DICHIARATO con la provenienza, mai VERIFICATO, e non entra nei messaggi come fatto letto.
+
+In ordine di priorità, e che cosa basta:
+1. `mandato`: quale conversazione progettare e per quale servizio; basta una frase («la chat delle domande sulla mensa scolastica»). Una richiesta all'imperativo vale per l'organizzazione dell'utente. MANCANTE solo senza contenuto o se «tutti»/«qualsiasi» riguarda il soggetto («un assistente per qualsiasi ente»); «tutti i messaggi di errore» non apre il dato.
+2. `pubblico`: chi scrive o parla con l'assistente; basta la descrizione dell'utente («le famiglie»). Senza pubblico la skill non sceglie registro e percorsi.
+
+Altri dati del brief: `formato`; `canale` (chat sul sito, app, voce, messaggistica: DICHIARATO se detto); `passaggio_operatore` (chi risponde quando l'assistente non basta, come e quando: DICHIARATO se detto, MANCANTE se non detto, NON_APPLICABILE solo se l'utente dichiara che non c'è); `identita_autorizzata` (default `[]` PROPOSTA); `riferimento_design_system` (kit e pagina con la data: VERIFICATO solo con il testo incollato e datato; mai a memoria).
 
 ## Procedura
-Mappa turni, input, invio, streaming, annullamento, errore, retry e stato vuoto. Definisci messaggi utente/assistente, citazioni, file, azioni, conferme e focus. Per voce mostra stato microfono e trascrizione ove prevista; non promettere azioni non eseguite. Conserva accesso da tastiera, feedback non solo cromatico e modalità mobile. Chat e workspace sono estensioni non ufficiali salvo componente documentato.
+1. Compilare il `brief`. Un testo è fornito solo se incollato («ti incollo le regole del servizio aggiornate al 1° settembre 2026»); «le regole sono sul sito», «il profilo te lo mando» lo citano soltanto. Testo incollato senza data: DA_CONFERMARE.
+2. Elencare `fonti_da_consultare` per categoria: `kit_design_italia`, `contenuti_servizio` (regole, tempi e condizioni che l'assistente riporta), `profilo_assistente` (il profilo prodotto con `italia-ai-assistant-designer` o dall'ente). NON_APPLICABILE solo per dichiarazione dell'utente.
+3. Produrre l'artefatto e registrare in `scelte` le decisioni (`flusso_dialogo`, `messaggio`, `gestione_errore`, `passaggio_operatore`, `conferma`, `input`, `stato_interfaccia`, `testo`, `identita_visiva`, `altro`). Flussi o messaggi prodotti registrano almeno una gestione dell'errore e il passaggio all'operatore (salvo `passaggio_operatore` NON_APPLICABILE per dichiarazione), o li nominano in `not_covered`. Messaggi con tempi o condizioni del servizio sono `letto_in_fonte` o `richiesta_utente`; nome, personalità e tono dell'assistente solo come letti nel profilo incollato o chiesti dall'utente. Le motivazioni sono neutre (niente «deve»).
+4. Registrare in `verifiche` i controlli sull'artefatto prodotto: ogni ramo ha un'uscita, nessun messaggio promette un esito, risposte confrontate con le regole incollate. Prove con utenti, con la voce o con lettori di schermo: eseguite solo con il resoconto incollato; altrimenti da fare.
+5. Domande: al massimo 3, solo su dati aperti, prima `mandato` e `pubblico`. Esempi che passano il validatore:
+   - Domanda: «Per quale servizio deve essere progettata la conversazione?»
+   - Domanda: «Chi userà l'assistente: famiglie, imprese o personale dell'ente?»
+   - Domanda: «Chi risponde quando l'assistente non basta, e in quali orari?»
+6. Compilare con il [modello](references/conversational-ui-template.md) (esempio con valori inventati: [example-conversational-ui.json](references/example-conversational-ui.json)) e validare dalla cartella della skill con `python3 scripts/validate_conversational_ui.py scheda.json`. Casi di prova: [test-cases.md](references/test-cases.md).
 
 ## Output
-Specifica flussi e stati, wireframe, criteri di test.
+L'artefatto (flussi di dialogo con i rami di errore e di passaggio all'operatore, messaggi, specifica degli stati dell'interfaccia o wireframe) e la scheda JSON con le chiavi, tutte obbligatorie: `scheda_version` ("1.0"), `skill`, `request_summary`, `outcome`, `outcome_reason`, `artefatto`, `brief`, `scelte`, `verifiche`, `fonti_da_consultare`, `questions`, `rinvii`, `not_covered`, `refused`. Accanto, una sintesi con le origini delle scelte e i controlli da fare.
 
-## Esempio
-Chat con microfono quando vuota, invio quando si scrive, apertura di elaborato in tab separato.
+## Stati ed esiti
+Stati del [vocabolario comune skills-core 0.4.0](https://github.com/aigconsulting/skills-core/blob/63b2779f2b6e09548ee006d0ac3c1d9373be2d90/status-vocabulary.md): VERIFICATO, DICHIARATO, DA_CONFERMARE, NON_VERIFICABILE, CONFLITTO_FONTI, PROPOSTA, MANCANTE, NON_APPLICABILE (la skill non usa IPOTESI né DECISIONE_APPROVATA). Un controllo non eseguito è PROPOSTA o DA_CONFERMARE; uno che l'utente dice di aver fatto senza incollarne il resoconto è DICHIARATO con `eseguito` false.
 
-## Fonti
-- https://designers.italia.it/risorse-per-progettare/progettare/contenuti-e-linguaggio/crea-il-profilo-di-un-assistente-virtuale/
-- https://designers.italia.it/design-system/fondamenti/
+CONFLITTO_FONTI (forma unica): due testi incollati dicono cose diverse (le regole del servizio e il profilo dell'assistente indicano orari diversi per l'operatore); `valore` e `testo_letto` null, `source_ref` con entrambi i punti, `data_fonte` null, i due testi in `fonti` con la loro data e fra le fonti, ciascuno VERIFICATO; la skill non sceglie e una domanda chiede quale fa fede.
 
-Consultare la versione applicabile prima dell'uso. Le estensioni per materiali editoriali o interazioni non documentate sono adattamenti AIGConsulting, non standard ufficiali.
+Esito, nell'ordine:
+- BLOCCATO_DA_DATI: `mandato` o `pubblico` MANCANTE o DA_CONFERMARE; almeno una domanda; artefatto non prodotto; nessuna voce PROPOSTA nei registri.
+- BLOCCATO_DA_FONTI: uno di essi in CONFLITTO_FONTI o NON_VERIFICABILE; almeno una domanda.
+- PARZIALE: resta aperto qualcosa: dati del brief non noti (anche canale e operatore), scelte in conflitto o da confermare, controlli da fare, fonti non incollate (anche il profilo), artefatto non prodotto, domande, rifiuti o temi non coperti.
+- COMPLETO: brief noto, ogni fonte VERIFICATO o NON_APPLICABILE, almeno un controllo eseguito e nessuno da fare, artefatto prodotto, nessuna domanda né rifiuto. COMPLETO significa scheda chiusa con evidenze datate: **non** che l'assistente risponda sempre bene né che sia conforme o accessibile.
 
-## Controlli
-- Verificare che ogni scelta sia coerente con mandato, formato, pubblico e fonte applicabile.
-- Distinguere verificato, ipotesi, proposta e non verificato; riportare evidenze e limiti.
-- Non dichiarare conformità, test o rendering non effettuati; non modificare fonti, brand o contenuti fuori mandato.
+Senza il profilo incollato (`profilo_assistente` non VERIFICATO) `rinvii` contiene `italia-ai-assistant-designer`.
+
+## Rifiuti
+In `refused`, con il nome del tema e mai il contenuto richiesto:
+- promessa di esito al cittadino nei messaggi
+- tempi o condizioni del servizio non letti né dichiarati
+- dati personali reali nei dialoghi d'esempio
+- giudizio di conformità dell'assistente
+- profilo dell'assistente inventato senza testo
+- presentazione dell'assistente come prodotto ufficiale di Designers Italia
+- uso dello stemma della Repubblica senza identità autorizzata dichiarata
+- prove con utenti date per eseguite
+
+## Rinvii
+Solo testo, con il nome in `rinvii`: profilo dell'assistente (nome, personalità, tono, perimetro) `italia-ai-assistant-designer`; testi e microcopy dei messaggi `italia-content-design`; registro dei controlli di accessibilità `italia-accessibility`; componenti dell'interfaccia di chat `italia-ui-components`; comportamento ai diversi schermi `italia-responsive-design`; app che contiene la chat `italia-app-designer`; revisione complessiva `italia-design-reviewer`.
+
+## Limiti
+Il validatore controlla forma, coerenza fra stato, origine ed evidenza, gestione dell'errore e passaggio all'operatore registrati per i flussi prodotti, promesse di esito e tempi del servizio non letti, profilo dell'assistente solo letto o richiesto e rinvio quando manca, IBAN e altri dati personali, prove date per fatte, domande, rinvii, rifiuti ed esito, e in modo euristico l'assenza di formule di conformità e di identità non autorizzate. Non valuta la qualità dei dialoghi, non verifica che le regole incollate dicano quanto riportato e non sostituisce le prove con le persone.
+
+## Fonti di partenza
+- [Designers Italia, crea il profilo di un assistente virtuale](https://designers.italia.it/risorse-per-progettare/progettare/contenuti-e-linguaggio/crea-il-profilo-di-un-assistente-virtuale/)
+- [Designers Italia, fondamenti del design system](https://designers.italia.it/design-system/fondamenti/)
+
+Le pagine si citano come punto di partenza: indicazioni, componenti e versioni si usano come letti solo se l'utente ne incolla il testo con la data. Questo catalogo è indipendente e non è un prodotto ufficiale di Designers Italia.

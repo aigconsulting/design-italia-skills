@@ -8,7 +8,7 @@
     {
       "name": "italia-design-system",
       "path": "italia-design-system/SKILL.md",
-      "version": "b0e2cbe39ae4",
+      "version": "7e63b2bccf16",
       "files": [
         "SKILL.md",
         "references/design-system-template.md",
@@ -24,7 +24,7 @@
     {
       "name": "italia-web-designer",
       "path": "italia-web-designer/SKILL.md",
-      "version": "1432efa78b75",
+      "version": "2d7a86c8ea59",
       "files": [
         "SKILL.md",
         "references/example-web-designer.json",
@@ -38,11 +38,33 @@
     },
     {
       "name": "italia-app-designer",
-      "path": "italia-app-designer/SKILL.md"
+      "path": "italia-app-designer/SKILL.md",
+      "version": "fd4abcbb25b7",
+      "files": [
+        "SKILL.md",
+        "references/app-designer-template.md",
+        "references/example-app-designer.json",
+        "references/test-cases.md",
+        "scripts/check_skill.py",
+        "scripts/test_app_designer.py",
+        "scripts/validate_app_designer.py",
+        "scripts/validator_common.py"
+      ]
     },
     {
       "name": "italia-ui-components",
-      "path": "italia-ui-components/SKILL.md"
+      "path": "italia-ui-components/SKILL.md",
+      "version": "8937cc0fdd85",
+      "files": [
+        "SKILL.md",
+        "references/example-ui-components.json",
+        "references/test-cases.md",
+        "references/ui-components-template.md",
+        "scripts/check_skill.py",
+        "scripts/test_ui_components.py",
+        "scripts/validate_ui_components.py",
+        "scripts/validator_common.py"
+      ]
     },
     {
       "name": "italia-document-designer",
@@ -66,7 +88,18 @@
     },
     {
       "name": "italia-conversational-ui",
-      "path": "italia-conversational-ui/SKILL.md"
+      "path": "italia-conversational-ui/SKILL.md",
+      "version": "45ba58405968",
+      "files": [
+        "SKILL.md",
+        "references/conversational-ui-template.md",
+        "references/example-conversational-ui.json",
+        "references/test-cases.md",
+        "scripts/check_skill.py",
+        "scripts/test_conversational_ui.py",
+        "scripts/validate_conversational_ui.py",
+        "scripts/validator_common.py"
+      ]
     },
     {
       "name": "italia-ai-assistant-designer",
@@ -75,7 +108,7 @@
     {
       "name": "italia-content-design",
       "path": "italia-content-design/SKILL.md",
-      "version": "856ae54bb3bb",
+      "version": "6dbb4bc3be88",
       "files": [
         "SKILL.md",
         "references/content-design-template.md",
@@ -90,7 +123,7 @@
     {
       "name": "italia-accessibility",
       "path": "italia-accessibility/SKILL.md",
-      "version": "87f465d666e5",
+      "version": "6043f1d9d9ef",
       "files": [
         "SKILL.md",
         "references/accessibility-template.md",
@@ -105,7 +138,18 @@
     },
     {
       "name": "italia-responsive-design",
-      "path": "italia-responsive-design/SKILL.md"
+      "path": "italia-responsive-design/SKILL.md",
+      "version": "c2c5366fd937",
+      "files": [
+        "SKILL.md",
+        "references/example-responsive-design.json",
+        "references/responsive-design-template.md",
+        "references/test-cases.md",
+        "scripts/check_skill.py",
+        "scripts/test_responsive_design.py",
+        "scripts/validate_responsive_design.py",
+        "scripts/validator_common.py"
+      ]
     },
     {
       "name": "italia-design-reviewer",

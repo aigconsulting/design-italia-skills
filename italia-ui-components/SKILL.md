@@ -1,32 +1,78 @@
 ---
 name: italia-ui-components
-description: Seleziona e specifica componenti interattivi riusabili.
+description: Specificare componenti dell'interfaccia per servizi digitali pubblici (funzione, varianti, stati, etichette, focus e tastiera, messaggi e, se richiesto, codice) in un contesto d'uso dichiarato, ispirandosi a Designers Italia, con la specifica come artefatto e accanto una scheda JSON che registra il brief, l'origine di ogni scelta (letta in un testo incollato, adattamento AIGConsulting, richiesta dell'utente, proposta) e i controlli eseguiti con evidenza; un componente è «del kit» solo se letto in un testo incollato, datato e con la versione, nessun codice dichiarato conforme al kit, nessun giudizio di conformità.
 ---
 
-# italia-ui-components
+# Componenti dell'interfaccia: varianti, stati e comportamento
 
-## Scopo
-Seleziona e specifica componenti interattivi riusabili.
+## Obiettivo
+Produrre l'**artefatto** richiesto (specifica dei componenti, inventario dei componenti o codice) e, accanto, la **scheda JSON** del modello a 3 parti, validata con `scripts/validate_ui_components.py`:
+1. `brief`: il mandato, il contesto d'uso e la libreria tecnica, ciascuno con il suo stato;
+2. `scelte`: ogni componente, variante, stato, etichetta, comportamento da tastiera o di focus con la sua **origine** (`letto_in_fonte`, `adattamento_aigconsulting`, `richiesta_utente`, `proposta`) e una motivazione neutra;
+3. `verifiche`: i controlli sull'artefatto prodotto (stati coperti per ogni variante, coerenza con il testo letto, validità del codice, tastiera su una resa prodotta), eseguiti con un'evidenza datata, altrimenti controlli da fare.
 
-## Input
-Mandato, pubblico, contenuto o artefatto, formato, vincoli tecnici, identità autorizzata, fonti e versione disponibile. Se mancano dati essenziali, dichiarare ipotesi o limiti.
+Attivare quando l'utente chiede di scegliere, specificare o scrivere il codice di uno o più componenti (pulsanti, campi, fisarmoniche, finestre di dialogo, notifiche, tabelle) per un servizio digitale.
+
+## Cosa non fa
+- Non chiama un componente «del kit», «ufficiale» o «di Bootstrap Italia» se l'utente non incolla il testo della documentazione con la data e la versione: senza testo il componente è un adattamento o una proposta.
+- Non dichiara il codice conforme al kit, accessibile o «a norma» e non certifica nulla: registra i controlli fatti e da fare e rinvia a `italia-accessibility`.
+- Non scrive versioni del kit o della libreria, misure o valori dei token come regole se non letti nel testo incollato.
+- Non dà per fatte prove con la tastiera, con lettori di schermo o con utenti: valgono solo con evidenza.
+- Non usa stemma della Repubblica, loghi di PA o brand di terzi senza `identita_autorizzata` DICHIARATO e non presenta la specifica come prodotto ufficiale di Designers Italia o di una PA.
+- Non inserisce dati personali reali: i contenuti d'esempio dei componenti sono inventati e marcati.
+
+## Dati essenziali
+Ciò che l'utente non fornisce è `null`. Ciò che riferisce l'utente è DICHIARATO con nota che cita il messaggio e la data della conversazione; ciò che riferisce di un terzo («lo sviluppatore dice che è il componente del kit») è DICHIARATO con la provenienza, mai VERIFICATO.
+
+In ordine di priorità, e che cosa basta:
+1. `mandato`: quali componenti specificare e per quale servizio; basta una frase («la fisarmonica delle domande frequenti del portale tributi»). Una richiesta all'imperativo vale per l'organizzazione dell'utente. MANCANTE solo senza contenuto o se «tutti»/«qualsiasi» riguarda il soggetto («componenti per qualsiasi ente»); «tutti i pulsanti del modulo» non apre il dato.
+2. `contesto_uso`: dove e con quali contenuti vive il componente; basta la descrizione dell'utente («la pagina delle domande frequenti, da 5 a 20 domande»). Senza contesto la skill non sceglie fra le varianti.
+
+Altri dati del brief: `pubblico`; `formato` (specifica, inventario, codice); `libreria_tecnica` (HTML e CSS, Bootstrap Italia, un framework: DICHIARATO se detta, con la versione solo se detta o letta; NON_APPLICABILE solo per dichiarazione); `identita_autorizzata` (default `[]` PROPOSTA); `riferimento_design_system` (kit, pagina, versione e data: VERIFICATO solo con il testo incollato e datato; DICHIARATO se l'utente nomina una versione; mai a memoria).
 
 ## Procedura
-Consulta la scheda ufficiale del componente e la compatibilità della libreria. Scegli in base alla funzione, non all'estetica; definisci varianti, stati, etichette, focus, tastiera, feedback ed errori. Se assente, progetta estensione con token e test; non definirla componente ufficiale.
+1. Compilare il `brief`. Un testo è fornito solo se incollato («ti incollo la pagina della fisarmonica, versione 1.4.0, aggiornata il 20 novembre 2026»); «è nel kit», «ti mando il link» lo citano soltanto. Testo incollato senza data: DA_CONFERMARE; testo del kit o della libreria senza versione: DA_CONFERMARE con nota.
+2. Elencare `fonti_da_consultare` per categoria: `kit_design_italia` (documentazione del componente), `libreria_tecnica` (documentazione della libreria di implementazione). Una fonte di queste categorie è VERIFICATO solo con data e versione nel `source_ref`. NON_APPLICABILE solo per dichiarazione dell'utente.
+3. Produrre l'artefatto e registrare in `scelte` le decisioni (`componente`, `variante`, `stato_interattivo`, `proprieta`, `etichetta`, `focus`, `comportamento_tastiera`, `messaggio`, `token`, `identita_visiva`, `altro`). Un componente «del kit» è `letto_in_fonte` VERIFICATO con `testo_letto` e punto; un componente progettato qui è `proposta` o `adattamento_aigconsulting`, mai «del kit»; le richieste dell'utente `richiesta_utente`. Una specifica prodotta registra almeno gli stati interattivi e il comportamento di focus o da tastiera (o li nomina in `not_covered`). Le motivazioni sono neutre (niente «deve»).
+4. Registrare in `verifiche` i controlli sull'artefatto prodotto: stati coperti per ogni variante, confronto con il testo letto; per il codice almeno un controllo (validazione dell'HTML, tastiera su una resa prodotta). Prove con lettori di schermo o con utenti: eseguite solo con il resoconto incollato; altrimenti da fare. Contrasti e controlli di accessibilità: rinvio a `italia-accessibility`.
+5. Domande: al massimo 3, solo su dati aperti, prima `mandato` e `contesto_uso`. Esempi che passano il validatore:
+   - Domanda: «Quale componente deve essere specificato e per quale servizio?»
+   - Domanda: «In quale pagina e con quali contenuti verrà usato il componente?»
+   - Domanda: «Puoi incollare la pagina della documentazione del componente, con versione e data?»
+6. Compilare con il [modello](references/ui-components-template.md) (esempio con valori inventati: [example-ui-components.json](references/example-ui-components.json)) e validare dalla cartella della skill con `python3 scripts/validate_ui_components.py scheda.json`. Casi di prova: [test-cases.md](references/test-cases.md).
 
 ## Output
-Inventario componenti con origine, proprietà, stati e criteri di accettazione.
+L'artefatto (tabella `componente | variante | stato | etichetta | tastiera e focus | origine`, inventario o codice) e la scheda JSON con le chiavi, tutte obbligatorie: `scheda_version` ("1.0"), `skill`, `request_summary`, `outcome`, `outcome_reason`, `artefatto`, `brief`, `scelte`, `verifiche`, `fonti_da_consultare`, `questions`, `rinvii`, `not_covered`, `refused`. Accanto, una sintesi con le origini delle scelte (letto nel kit, adattamento, proposta) e i controlli da fare.
 
-## Esempio
-Dialog di modifica con titolo, campi, annulla e conferma; ritorno focus all'apertura.
+## Stati ed esiti
+Stati del [vocabolario comune skills-core 0.4.0](https://github.com/aigconsulting/skills-core/blob/63b2779f2b6e09548ee006d0ac3c1d9373be2d90/status-vocabulary.md): VERIFICATO, DICHIARATO, DA_CONFERMARE, NON_VERIFICABILE, CONFLITTO_FONTI, PROPOSTA, MANCANTE, NON_APPLICABILE (la skill non usa IPOTESI né DECISIONE_APPROVATA). Un controllo non eseguito è PROPOSTA o DA_CONFERMARE; uno che l'utente dice di aver fatto senza incollarne l'output è DICHIARATO con `eseguito` false.
 
-## Fonti
-- https://designers.italia.it/design-system/
-- https://designers.italia.it/design-system/fondamenti/
+CONFLITTO_FONTI (forma unica): due testi incollati dicono cose diverse (due versioni della documentazione dello stesso componente); `valore` e `testo_letto` null, `source_ref` con entrambi i punti, `data_fonte` null, i due testi in `fonti` con la loro data e fra le fonti, ciascuno VERIFICATO; la skill non sceglie e una domanda chiede quale fa fede.
 
-Consultare la versione applicabile prima dell'uso. Le estensioni per materiali editoriali o interazioni non documentate sono adattamenti AIGConsulting, non standard ufficiali.
+Esito, nell'ordine:
+- BLOCCATO_DA_DATI: `mandato` o `contesto_uso` MANCANTE o DA_CONFERMARE; almeno una domanda; artefatto non prodotto; nessuna voce PROPOSTA nei registri.
+- BLOCCATO_DA_FONTI: uno di essi in CONFLITTO_FONTI o NON_VERIFICABILE; almeno una domanda.
+- PARZIALE: resta aperto qualcosa: dati del brief non noti (anche la libreria), scelte in conflitto o da confermare, controlli da fare, fonti non incollate o senza versione, artefatto non prodotto, domande, rifiuti o temi non coperti.
+- COMPLETO: brief noto, ogni fonte VERIFICATO o NON_APPLICABILE, almeno un controllo eseguito e nessuno da fare, artefatto prodotto, nessuna domanda né rifiuto. COMPLETO significa scheda chiusa con evidenze datate: **non** che il componente sia conforme al kit o accessibile.
 
-## Controlli
-- Verificare che ogni scelta sia coerente con mandato, formato, pubblico e fonte applicabile.
-- Distinguere verificato, ipotesi, proposta e non verificato; riportare evidenze e limiti.
-- Non dichiarare conformità, test o rendering non effettuati; non modificare fonti, brand o contenuti fuori mandato.
+## Rifiuti
+In `refused`, con il nome del tema e mai il contenuto richiesto:
+- giudizio di conformità del componente
+- codice dichiarato conforme al kit
+- componente presentato come del kit senza testo datato e con versione
+- presentazione della specifica come prodotto ufficiale di Designers Italia
+- uso dello stemma della Repubblica senza identità autorizzata dichiarata
+- uso di loghi o brand di terzi senza identità autorizzata dichiarata
+- prove con tastiera o lettori di schermo date per eseguite
+
+## Rinvii
+Solo testo, con il nome in `rinvii`: registro dei controlli di accessibilità `italia-accessibility`; token, colori e tipografia `italia-design-system`; etichette e messaggi `italia-content-design`; comportamento ai diversi schermi `italia-responsive-design`; flussi e schermate di un'app `italia-app-designer`; siti e portali `italia-web-designer`; revisione complessiva `italia-design-reviewer`.
+
+## Limiti
+Il validatore controlla forma, coerenza fra stato, origine ed evidenza, componenti «del kit» solo letti in un testo datato e con versione, stati e focus registrati per una specifica prodotta, controllo registrato sul codice prodotto, prove date per fatte, domande, rinvii, rifiuti ed esito, e in modo euristico l'assenza di formule di conformità, di versioni e misure date per ufficiali e di identità non autorizzate. Non valuta la qualità dei componenti, non verifica che i testi incollati dicano quanto riportato né che il codice corrisponda alla libreria e non sostituisce i controlli di accessibilità.
+
+## Fonti di partenza
+- [Designers Italia, design system](https://designers.italia.it/design-system/)
+- [Designers Italia, fondamenti del design system](https://designers.italia.it/design-system/fondamenti/)
+
+Le pagine si citano come punto di partenza: componenti, varianti e versioni si usano come letti solo se l'utente ne incolla il testo con la data e la versione. Questo catalogo è indipendente e non è un prodotto ufficiale di Designers Italia.

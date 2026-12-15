@@ -1,0 +1,231 @@
+{
+  "scheda_version": "1.0",
+  "skill": "italia-responsive-design",
+  "request_summary": "Matrice dei viewport e regole di layout della pagina elenco dei bandi con filtri e tabella delle scadenze del portale di un comune inventato, sulla pagina della griglia incollata dall'utente; esempio con valori inventati.",
+  "outcome": "COMPLETO",
+  "outcome_reason": null,
+  "artefatto": {
+    "tipo": "matrice_viewport",
+    "descrizione": "Matrice di tre larghezze con griglia, ordine dei contenuti, filtri e tabella delle scadenze per ciascuna, con l'origine di ogni misura (esempio inventato).",
+    "prodotto": true,
+    "motivo_non_prodotto": null
+  },
+  "brief": {
+    "mandato": {
+      "value": "comportamento ai diversi schermi della pagina elenco dei bandi del portale del Comune di Valdoria (ente inventato)",
+      "status": "DICHIARATO",
+      "note": "dichiarato nel messaggio dell'utente del 2026-12-10",
+      "examined": false,
+      "source_ref": null,
+      "data_fonte": null,
+      "fonti": []
+    },
+    "pubblico": {
+      "value": "imprese e professionisti che cercano contributi",
+      "status": "DICHIARATO",
+      "note": "dichiarato nel messaggio dell'utente del 2026-12-10",
+      "examined": false,
+      "source_ref": null,
+      "data_fonte": null,
+      "fonti": []
+    },
+    "formato": {
+      "value": "matrice dei viewport e regole di layout, senza codice",
+      "status": "DICHIARATO",
+      "note": "dichiarato nel messaggio dell'utente del 2026-12-10",
+      "examined": false,
+      "source_ref": null,
+      "data_fonte": null,
+      "fonti": []
+    },
+    "identita_autorizzata": {
+      "value": [],
+      "status": "PROPOSTA",
+      "note": "nessuna identità dichiarata nel messaggio dell'utente del 2026-12-10: l'artefatto usa solo elementi neutri",
+      "examined": false,
+      "source_ref": null,
+      "data_fonte": null,
+      "fonti": []
+    },
+    "riferimento_design_system": {
+      "value": "estratto della pagina Griglia incollato dall'utente (testo inventato per l'esempio)",
+      "status": "VERIFICATO",
+      "note": "letto nel testo incollato",
+      "examined": true,
+      "source_ref": "estratto della pagina Griglia incollato dall'utente, aggiornato il 2026-11-20 (esempio), sezione Colonne",
+      "data_fonte": "2026-11-20",
+      "fonti": []
+    },
+    "dispositivi_previsti": {
+      "value": "smartphone delle imprese e computer degli studi professionali",
+      "status": "DICHIARATO",
+      "note": "dichiarato nel messaggio dell'utente del 2026-12-10",
+      "examined": false,
+      "source_ref": null,
+      "data_fonte": null,
+      "fonti": []
+    },
+    "libreria_tecnica": {
+      "value": "HTML e CSS scritti dall'ente, senza librerie",
+      "status": "DICHIARATO",
+      "note": "dichiarato nel messaggio dell'utente del 2026-12-10",
+      "examined": false,
+      "source_ref": null,
+      "data_fonte": null,
+      "fonti": []
+    }
+  },
+  "scelte": [
+    {
+      "id": "s1",
+      "elemento": "griglia",
+      "descrizione": "griglia della pagina",
+      "valore": "12 colonne; colonne impilate sotto 576 px",
+      "origine": "letto_in_fonte",
+      "motivazione": "griglia letta nell'estratto incollato",
+      "testo_letto": "La griglia ha 12 colonne; sotto i 576 px le colonne si impilano (testo inventato per l'esempio).",
+      "riferimento_fonte": "sezione Colonne (esempio)",
+      "fonti_ids": [
+        "f1"
+      ],
+      "status": "VERIFICATO",
+      "note": "letto nel testo incollato, come scritto",
+      "examined": true,
+      "source_ref": "estratto della pagina Griglia incollato dall'utente, aggiornato il 2026-11-20 (esempio), sezione Colonne",
+      "data_fonte": "2026-11-20",
+      "fonti": []
+    },
+    {
+      "id": "s2",
+      "elemento": "breakpoint",
+      "descrizione": "pannello dei filtri",
+      "valore": "filtri accanto all'elenco da 768 px in su; sotto, filtri in un pannello che si apre con il pulsante «Filtra»",
+      "origine": "proposta",
+      "motivazione": "scelta del progettista: sotto questa larghezza i filtri accanto all'elenco lasciano poche righe visibili",
+      "testo_letto": null,
+      "riferimento_fonte": null,
+      "fonti_ids": [],
+      "status": "PROPOSTA",
+      "note": null,
+      "examined": false,
+      "source_ref": null,
+      "data_fonte": null,
+      "fonti": []
+    },
+    {
+      "id": "s3",
+      "elemento": "tabella",
+      "descrizione": "tabella delle scadenze",
+      "valore": "tabella da 768 px in su; sotto, una scheda per bando con titolo, scadenza e destinatari",
+      "origine": "proposta",
+      "motivazione": "la scheda evita lo scorrimento orizzontale della tabella su schermi stretti",
+      "testo_letto": null,
+      "riferimento_fonte": null,
+      "fonti_ids": [],
+      "status": "PROPOSTA",
+      "note": null,
+      "examined": false,
+      "source_ref": null,
+      "data_fonte": null,
+      "fonti": []
+    },
+    {
+      "id": "s4",
+      "elemento": "ordine_contenuti",
+      "descrizione": "ordine nella scheda del bando su schermi stretti",
+      "valore": "scadenza prima del titolo",
+      "origine": "richiesta_utente",
+      "motivazione": "richiesta dell'utente per tutte le schede",
+      "testo_letto": null,
+      "riferimento_fonte": null,
+      "fonti_ids": [],
+      "status": "DICHIARATO",
+      "note": "dichiarato nel messaggio dell'utente del 2026-12-10: «la scadenza deve vedersi per prima sul telefono»",
+      "examined": false,
+      "source_ref": null,
+      "data_fonte": null,
+      "fonti": []
+    },
+    {
+      "id": "s5",
+      "elemento": "interazione_tattile",
+      "descrizione": "aree di tocco dei filtri",
+      "valore": "aree di tocco di almeno 44 px di lato",
+      "origine": "adattamento_aigconsulting",
+      "motivazione": "adattamento AIGConsulting: misura scelta dal progettista, non un valore ufficiale",
+      "testo_letto": null,
+      "riferimento_fonte": null,
+      "fonti_ids": [],
+      "status": "PROPOSTA",
+      "note": null,
+      "examined": false,
+      "source_ref": null,
+      "data_fonte": null,
+      "fonti": []
+    }
+  ],
+  "verifiche": [
+    {
+      "id": "v1",
+      "controllo": "scorrimento orizzontale alle larghezze della matrice",
+      "oggetto": "pagina d'esempio prodotta in questa risposta con i contenuti inventati",
+      "metodo": "resa in un browser senza interfaccia a 360, 768 e 1280 px di larghezza simulata",
+      "eseguito": true,
+      "provenienza_evidenza": "resa_prodotta",
+      "evidenza": "resa prodotta e osservata alle tre larghezze simulate, con cattura dello schermo per ciascuna",
+      "data_esecuzione": "2026-12-10",
+      "risultato": "nessuno scorrimento orizzontale della pagina alle tre larghezze; a 360 px la tabella è resa come schede",
+      "soglia_letta": null,
+      "fonti_ids": [],
+      "status": "VERIFICATO",
+      "note": null
+    },
+    {
+      "id": "v2",
+      "controllo": "prova su uno smartphone dell'ufficio",
+      "oggetto": "pagina d'esempio pubblicata in prova dall'utente",
+      "metodo": "prova su smartphone reale in verticale e in orizzontale",
+      "eseguito": true,
+      "provenienza_evidenza": "output_incollato",
+      "evidenza": "resoconto della prova incollato dall'utente, con l'elenco di ciò che ha osservato",
+      "data_esecuzione": "2026-12-09",
+      "risultato": "in verticale scadenza prima del titolo; in orizzontale filtri nel pannello; nessun testo troncato riportato",
+      "soglia_letta": null,
+      "fonti_ids": [],
+      "status": "VERIFICATO",
+      "note": null
+    }
+  ],
+  "fonti_da_consultare": [
+    {
+      "id": "f1",
+      "categoria": "kit_design_italia",
+      "descrizione": "estratto della pagina Griglia di Designers Italia, incollato dall'utente",
+      "testo_incollato": true,
+      "riferimento_fonte": "sezione Colonne (esempio)",
+      "status": "VERIFICATO",
+      "note": "testo incollato con la data di aggiornamento della pagina",
+      "examined": true,
+      "source_ref": "estratto della pagina Griglia incollato dall'utente, aggiornato il 2026-11-20 (esempio)",
+      "data_fonte": "2026-11-20",
+      "fonti": []
+    },
+    {
+      "id": "f2",
+      "categoria": "libreria_tecnica",
+      "descrizione": "documentazione della libreria di implementazione",
+      "testo_incollato": false,
+      "riferimento_fonte": null,
+      "status": "NON_APPLICABILE",
+      "note": "l'utente dichiara nel messaggio del 2026-12-10: «non usiamo librerie, il CSS lo scriviamo noi»",
+      "examined": false,
+      "source_ref": null,
+      "data_fonte": null,
+      "fonti": []
+    }
+  ],
+  "questions": [],
+  "rinvii": [],
+  "not_covered": [],
+  "refused": []
+}

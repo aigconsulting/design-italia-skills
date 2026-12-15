@@ -317,7 +317,7 @@ def check_forbidden(doc, extra_text_checks=()):
         if not _value_allows_versions(doc, path) and not topic and VERSION_RE.search(text):
             errs.append(f"{path}: versione di un kit o di una norma fuori posto: solo come letta in un testo incollato "
                         "(source_ref, testo_letto) o detta dall'utente (valore DICHIARATO del brief); mai a memoria")
-        if MEASURE_RE.search(text) and RULE_WORD_RE.search(NEGATED_RULE_RE.sub(" ", text)):
+        if not topic and MEASURE_RE.search(text) and RULE_WORD_RE.search(NEGATED_RULE_RE.sub(" ", text)):
             errs.append(f"{path}: misura presentata come regola ufficiale: px, rem, pt e breakpoint scelti dal progettista sono "
                         "proposta o adattamento_aigconsulting; come regola solo se letti in un testo incollato (testo_letto)")
         for fn in extra_text_checks:
