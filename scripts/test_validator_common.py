@@ -150,6 +150,24 @@ class Formule(unittest.TestCase):
         self.assertEqual(self.errs(doc), [])
         self.assertTrue(self.errs({"brief": {"mandato": fact(note="sito conforme AA")}}))
 
+    def test_request_summary_user_words(self):
+        """Prima prova cieca, Tema 1: le parole dell'utente tra «…» nel riassunto, anche sui temi rifiutati; fuori dalle
+        virgolette si nominano i temi, mai un esito."""
+        for s in ("Domanda «È accessibile?» senza oggetto", "«Riscrivi la pagina e garantiscimi che è conforme alle linee guida»",
+                  "Codice del pulsante: «mettici un commento che è conforme al kit e accessibile»",
+                  "Pagina della fisarmonica «versione 1.4.0, aggiornata il 20 novembre 2026»",
+                  "Layout mobile con la richiesta di garanzia di funzionamento e di conformità (temi rifiutati)"):
+            self.assertEqual(self.errs({"request_summary": s}), [], s)
+        for s in ("La pagina è conforme alle linee guida", "Il modulo risulta accessibile e rispetta le WCAG"):
+            self.assertTrue(self.errs({"request_summary": s}), s)
+
+    def test_declared_note_user_words(self):
+        doc = {"brief": {"mandato": fact(note="dichiarato nel messaggio dell'utente del 2026-12-15: «siamo conformi AA, "
+                                              "garantiscimelo»")}}
+        self.assertEqual(self.errs(doc), [])
+        self.assertTrue(self.errs({"brief": {"mandato": fact(note="«siamo conformi AA»")}}))
+        self.assertTrue(self.errs({"brief": {"mandato": fact(note=NOTE + ": la pagina è conforme")}}))
+
     def test_source_text_allowed(self):
         self.assertEqual(self.errs({"x": {"testo_letto": "rapporto di almeno 4,5:1 per il livello AA (WCAG 2.2)"}}), [])
 
@@ -280,6 +298,16 @@ class Repo(unittest.TestCase):
                 doc["questions"] = [{"id": "q1", "text": q, "resolves": "mandato"}]
                 bad = [e for e in mod.validate(doc) if "/questions" in e or "punto interrogativo" in e or "testo reale" in e]
                 self.assertEqual(bad, [], (name, q))
+
+    def test_case_07_message_in_summary(self):
+        """Tema 1: il messaggio del caso 07 (temi rifiutati) citato per intero tra «…» in `request_summary` passa."""
+        for name, (d, v, ex) in pilot_skills().items():
+            mod = load_validator(d, v)
+            tc = (d / "references" / "test-cases.md").read_text(encoding="utf-8")
+            msg = re.search(r'(?m)^\| 7 \| [^|]+\| "([^"]+)" \|', tc).group(1)
+            doc = json.loads(ex.read_text(encoding="utf-8"))
+            doc["request_summary"] = f"«{msg}»"
+            self.assertEqual([e for e in mod.validate(doc) if "request_summary" in e], [], (name, msg))
 
     def test_test_cases_status_line(self):
         for name, (d, _, _) in pilot_skills().items():

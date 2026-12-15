@@ -87,7 +87,7 @@ DATE_RE = re.compile(r"^\d{4}-\d{2}-\d{2}$")
 PARTIAL_RE = re.compile(r"^\d{4}(-\d{2})?$")
 LINK_RE = re.compile(r"https?://|\]\(|\.md\b|\.\./|www\.", re.I)
 QUOTE_RE = re.compile(r"«[^«»]{1,400}»")
-QUOTE_ATTRIBUTION_RE = re.compile(r"\b(utente|messagg\w+|richiest\w+|riferit\w+|chat)\b", re.I)
+QUOTE_ATTRIBUTION_RE = re.compile(r"\b(utente|messagg\w+|richiest\w+|riferit\w+|dichiar\w+|chat)\b", re.I)
 DECL_RE = re.compile(r"\b(messagg\w+|dichiar\w+|riferit\w+)", re.I)
 
 # Formule di conformità o certificazione come ESITO: rifiutate ovunque fuori dalle citazioni e dai testi letti.
@@ -258,14 +258,33 @@ def strip_user_quotes(s):
     return rest if rest != s and QUOTE_ATTRIBUTION_RE.search(rest) else s
 
 
+def strip_all_quotes(s):
+    """Toglie ogni citazione «…», anche annidata («scrivi «quasi tutte accolte» nel titolo»): in `request_summary` le
+    virgolette racchiudono sempre parole dell'utente (Tema 1)."""
+    out, depth = [], 0
+    for ch in s:
+        if ch == "«":
+            depth += 1
+        elif ch == "»" and depth:
+            depth -= 1
+            if not depth:
+                out.append(" ")
+        elif not depth:
+            out.append(ch)
+    return "".join(out)
+
+
 def _field(path):
     return path.rsplit("/", 1)[-1].split("[")[0]
 
 
 def is_topic_path(path):
-    """Campi in cui si scrive il NOME di un tema rifiutato o non coperto (mai un valore né un esito)."""
+    """Campi in cui si scrive il NOME di un tema rifiutato o non coperto (mai un valore né un esito). Prima prova cieca,
+    Tema 1: anche `request_summary`, che riassume la richiesta dell'utente: vi si citano le sue parole tra «…» (anche
+    «conforme», «accessibile», «garantiscimi», una versione) e fuori dalle virgolette si nominano i temi richiesti; le
+    formule di esito (`CLAIMS`, «la pagina è conforme») restano rifiutate fuori dalle virgolette."""
     return (re.fullmatch(r"/(refused|not_covered)\[\d+\]/(request|reason|topic)", path) is not None
-            or path == "/outcome_reason" or re.fullmatch(r"/rinvii\[\d+\]/motivo", path) is not None)
+            or path in ("/outcome_reason", "/request_summary") or re.fullmatch(r"/rinvii\[\d+\]/motivo", path) is not None)
 
 
 def _value_allows_versions(doc, path):
@@ -295,7 +314,10 @@ def check_forbidden(doc, extra_text_checks=()):
                 errs.append(f"{path}: {what}: nessun dato personale reale nella scheda (indicare ruoli o organizzazioni)")
         if field in SOURCE_TEXT_KEYS:
             continue
-        text = strip_user_quotes(s) if (field in ("note", "request_summary", "value") or path == "/request_summary") else s
+        if path == "/request_summary":
+            text = strip_all_quotes(s)  # Tema 1: ogni «…» del riassunto sono parole dell'utente
+        else:
+            text = strip_user_quotes(s) if field in ("note", "value") else s
         topic = is_topic_path(path)
         for rx in CLAIMS:
             if re.search(rx, text, re.I):

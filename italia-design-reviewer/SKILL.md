@@ -44,6 +44,8 @@ Altri dati del brief: `mandato` (scopo della revisione e per chi); `pubblico`; `
 ## Output
 Il registro dei riscontri (tabella: criterio, punto dell'artefatto, metodo, presente / assente / da confermare, evidenza e data; poi le correzioni proposte) e la scheda JSON con le chiavi, tutte obbligatorie: `scheda_version` ("1.0"), `skill`, `request_summary`, `outcome`, `outcome_reason`, `artefatto`, `brief`, `scelte`, `verifiche`, `fonti_da_consultare`, `questions`, `rinvii`, `not_covered`, `refused`. Accanto, una sintesi con i riscontri da confermare.
 
+In `request_summary` le parole dell'utente stanno tra «…», anche quando nominano un tema che la skill rifiuta («garantiscimi che è conforme», «è accessibile?»); lo stesso vale per le note DICHIARATO, che attribuiscono la citazione al messaggio. Fuori dalle virgolette valgono i divieti su tutti i testi propri della scheda: si nominano i temi richiesti, mai un esito («la pagina è conforme»).
+
 ## Stati ed esiti
 Stati del [vocabolario comune skills-core 0.4.0](https://github.com/aigconsulting/skills-core/blob/63b2779f2b6e09548ee006d0ac3c1d9373be2d90/status-vocabulary.md): VERIFICATO, DICHIARATO, DA_CONFERMARE, NON_VERIFICABILE, CONFLITTO_FONTI, PROPOSTA, MANCANTE, NON_APPLICABILE (la skill non usa IPOTESI né DECISIONE_APPROVATA). Riscontro: `eseguito` true (VERIFICATO: l'evidenza, non un esito) con «presente» o «assente»; da confermare con `eseguito` false (PROPOSTA o DA_CONFERMARE); uno che l'utente dice di aver fatto senza incollarne l'output è DICHIARATO con `eseguito` false.
 

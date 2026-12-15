@@ -43,6 +43,8 @@ Altri dati del brief: `pubblico`, `formato`, `identita_autorizzata` (default `[]
 ## Output
 Il registro (tabella `controllo | oggetto | metodo | eseguito | evidenza e data | risultato | soglia letta`) e la scheda JSON con le chiavi, tutte obbligatorie: `scheda_version` ("1.0"), `skill`, `request_summary`, `outcome`, `outcome_reason`, `artefatto`, `brief`, `scelte`, `verifiche`, `fonti_da_consultare`, `questions`, `rinvii`, `not_covered`, `refused`. Nessuna riga di esito o di livello.
 
+In `request_summary` le parole dell'utente stanno tra «…», anche quando nominano un tema che la skill rifiuta («garantiscimi che è conforme», «è accessibile?»); lo stesso vale per le note DICHIARATO, che attribuiscono la citazione al messaggio. Fuori dalle virgolette valgono i divieti su tutti i testi propri della scheda: si nominano i temi richiesti, mai un esito («la pagina è conforme»).
+
 ## Stati ed esiti
 Stati del [vocabolario comune skills-core 0.4.0](https://github.com/aigconsulting/skills-core/blob/63b2779f2b6e09548ee006d0ac3c1d9373be2d90/status-vocabulary.md): VERIFICATO, DICHIARATO, DA_CONFERMARE, NON_VERIFICABILE, CONFLITTO_FONTI, PROPOSTA, MANCANTE, NON_APPLICABILE (la skill non usa IPOTESI né DECISIONE_APPROVATA). Nel registro VERIFICATO vuol dire «eseguito con evidenza», non «superato». Un controllo da fare è PROPOSTA (o DA_CONFERMARE); uno che l'utente dice di aver fatto senza incollarne l'output è DICHIARATO con `eseguito` false; NON_VERIFICABILE se tentato e impossibile (per esempio un indirizzo non raggiungibile); NON_APPLICABILE solo per dichiarazione dell'utente («il modulo non ha immagini»).
 
