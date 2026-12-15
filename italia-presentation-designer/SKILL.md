@@ -1,44 +1,78 @@
 ---
 name: italia-presentation-designer
-description: Realizza presentazioni professionali e materiali didattici in stile .italia.
+description: Progettare presentazioni e materiali didattici a slide per servizi pubblici (storyboard, struttura, gerarchia, composizione e note del relatore) come adattamento dichiarato ispirato a Designers Italia, con il deck o la sua specifica come artefatto e accanto una scheda JSON che registra il brief, l'origine di ogni scelta (letta in un testo incollato, adattamento AIGConsulting, richiesta dell'utente, proposta) e i controlli eseguiti con evidenza; nessun logo o stemma senza identità autorizzata dichiarata, leggibilità in proiezione solo come controllo con il resoconto incollato, nessun giudizio di conformità.
 ---
 
-# italia-presentation-designer
+# Presentazioni: storyboard, struttura e note del relatore
 
-## Scopo
-Realizza presentazioni professionali e materiali didattici in stile .italia.
+## Obiettivo
+Produrre l'**artefatto** richiesto (storyboard, specifica delle slide, file PPTX o PDF) e, accanto, la **scheda JSON** del modello a 3 parti, validata con `scripts/validate_presentation_designer.py`:
+1. `brief`: il mandato, il contenuto da presentare e come la presentazione sarà fruita (proiezione in sala, lettura a schermo, durata), ciascuno con il suo stato;
+2. `scelte`: storyboard, struttura, gerarchia, composizione, note del relatore, grafici, immagini e testi alternativi con la loro **origine** (`letto_in_fonte`, `adattamento_aigconsulting`, `richiesta_utente`, `proposta`) e una motivazione neutra;
+3. `verifiche`: i controlli sulla presentazione (una tesi per slide, corrispondenza con il testo fornito, resa delle slide, leggibilità in proiezione), eseguiti con un'evidenza datata, altrimenti controlli da fare.
 
-## Input
-Mandato, pubblico, contenuto o artefatto, formato, vincoli tecnici, identità autorizzata, fonti e versione disponibile. Se mancano dati essenziali, dichiarare ipotesi o limiti.
+Attivare quando l'utente chiede di progettare o produrre slide per un intervento, una riunione, una formazione o un documento da leggere a schermo. Le indicazioni di Designers Italia sono pensate per il web: applicate alle slide sono un **adattamento dichiarato**, non uno standard ufficiale per le presentazioni.
+
+## Cosa non fa
+- Non presenta la composizione delle slide come standard di Designers Italia o come prescrizione «.italia»: è un adattamento AIGConsulting o, se l'ente incolla il suo modello, una scelta letta in quel testo.
+- Non scrive il contenuto della presentazione né aggiunge dati o impegni assenti dal testo fornito: se il testo manca, lo chiede.
+- Non usa stemma della Repubblica, loghi di PA o brand di terzi senza `identita_autorizzata` DICHIARATO e non presenta le slide come prodotto ufficiale di Designers Italia o di una PA.
+- Non dà per leggibile una slide «in proiezione» o «da fondo sala»: la prova si registra in `verifiche` ed è eseguita solo con il resoconto della prova in sala incollato; una resa a schermo prodotta qui non è una proiezione.
+- Non dichiara le slide accessibili o conformi: registra i controlli e rinvia a `italia-accessibility`.
+- Non inserisce dati personali reali: nomi, recapiti ed esempi nelle slide sono inventati e marcati, o ruoli.
+
+## Dati essenziali
+Ciò che l'utente non fornisce è `null`. Ciò che riferisce l'utente è DICHIARATO con nota che cita il messaggio e la data della conversazione; ciò che riferisce di un terzo («la segreteria dice che il proiettore va bene») è DICHIARATO con la provenienza, mai VERIFICATO.
+
+In ordine di priorità, e che cosa basta:
+1. `mandato`: quale presentazione produrre, per quale occasione; basta una frase («le slide del piano di digitalizzazione per i dirigenti scolastici»). Una richiesta all'imperativo vale per l'organizzazione dell'utente. MANCANTE solo senza contenuto o se «tutti»/«qualsiasi» riguarda il soggetto («un modello di slide per qualsiasi ente»); «tutte le slide del corso» non apre il dato.
+2. `contenuto`: il testo, gli appunti o il documento da cui nascono le slide; basta il testo incollato («ti incollo la sintesi del piano, approvata il 25 novembre 2026»: VERIFICATO con la data) o detto in chat (DICHIARATO). Senza contenuto la skill non progetta le slide: MANCANTE.
+
+Altri dati del brief: `pubblico`; `formato` (numero di slide, PPTX o PDF); `modalita_fruizione` (proiezione in sala, lettura a schermo, durata dell'intervento: DICHIARATO se detta; NON_APPLICABILE solo per dichiarazione); `identita_autorizzata` (default `[]` PROPOSTA); `riferimento_design_system` (pagine del kit usate come punto di partenza, con data: VERIFICATO solo con il testo incollato; NON_APPLICABILE solo per dichiarazione).
 
 ## Procedura
-Definisci pubblico, durata, messaggio e storyboard. Usa una griglia 16:9 salvo vincoli; progetta copertina, slide di sezione, confronto, processo, grafico, caso pratico e conclusione con layout distinti. Una tesi per slide; font leggibili, immagini pertinenti, grafici con unità e fonti. Evita copertine stock inutili e ripetizione sistematica di card. Verifica proiezione, overflow, note e accessibilità; renderizza tutte le slide e correggi difetti.
-
-## Specifica editoriale operativa (adattamento AIGConsulting)
-- Tradurre il brief in una sequenza narrativa con tesi e prova per ogni slide; distinguere deck da proiezione e documento da lettura. Non ridurre automaticamente un documento lungo a slide dense.
-- Impostare master o sistema equivalente: 16:9, griglia a 12 colonne come default progettuale, margini coerenti (circa 5% della larghezza), allineamenti, palette semantica, stili di titolo, corpo, dati e fonti. Per proiezione partire da titoli 32–44 pt, corpo 22–28 pt, didascalie 14–16 pt, verificando la resa reale. Sono adattamenti, non valori normativi .italia.
-- Preparare una famiglia di layout: copertina tipografica con visual significativo opzionale; apertura sezione; tesi con dato dominante; confronto a due colonne; processo orizzontale o verticale; grafico con messaggio; caso pratico con diagramma; conclusione con takeaway. Usare layout in base alla funzione, non secondo rotazione artificiale.
-- Per deck di almeno 6 slide con contenuti eterogenei, usare almeno tre famiglie di layout oltre alla copertina, salvo motivazione documentata. Evitare sequenze di card identiche, titoli ripetitivi, decorazioni stock e icone prive di significato.
-- Usare grafici editabili quando possibile; indicare unità, periodo, fonte e distinzione fra dati reali e simulati. Integrare infografiche vettoriali, mantenendo testo e titoli modificabili; non usare un'immagine a tutta slide come surrogato dell'editing.
-- Limitare testo visibile al necessario; spostare approfondimenti nelle note quando il formato lo consente. Verificare che slide e note siano coerenti.
-- Renderizzare tutte le slide e ispezionare sia la vista d'insieme sia ogni pagina a risoluzione di presentazione. Correggere collisioni, font sostituiti, testo tagliato, contrasto insufficiente, visual privi di funzione. Se il master non è supportato, dichiarare il limite senza simulare la sua presenza.
-
-## Caso di prova
-Brief: intervento di 10 minuti sull'europrogettazione con 7 slide. Atteso: copertina, quadro concettuale, processo, esempio prompt, confronto, limiti e chiusura, con almeno tre famiglie compositive oltre alla copertina. Fallisce con testo illeggibile in proiezione, infografiche decorative o dati non forniti. La verifica richiede un deck realmente renderizzato.
+1. Compilare il `brief`. Un testo è fornito solo se incollato («ti incollo le indicazioni del nostro modello, aggiornate il 15 settembre 2026»); «usa il nostro modello», «ti mando il file» lo citano soltanto. Testo incollato senza data: DA_CONFERMARE con nota.
+2. Elencare `fonti_da_consultare` per categoria: `kit_design_italia` (pagine del kit da adattare), `modello_ente` (modello o indicazioni per le presentazioni dell'ente). NON_APPLICABILE solo per dichiarazione dell'utente.
+3. Produrre l'artefatto e registrare in `scelte` le decisioni (`storyboard`, `struttura`, `layout_slide`, `gerarchia`, `titolo`, `note_relatore`, `tipografia`, `colore`, `grafico`, `immagine`, `testo_alternativo`, `identita_visiva`, `altro`). Una presentazione prodotta registra almeno la `struttura` o lo `storyboard`, la `gerarchia` o il `titolo` e le `note_relatore` (o le nomina in `not_covered`); ogni `grafico` o `immagine` ha il suo `testo_alternativo` (o il tema è in `not_covered`). Corpi e misure scelti qui sono `proposta` o `adattamento_aigconsulting`, mai regole. La descrizione dell'artefatto prodotto lo dichiara come adattamento. I grafici con dati si progettano con `italia-data-visualization`.
+4. Registrare in `verifiche` i controlli: per un file PPTX o PDF prodotto almeno uno (slide rese e osservate, testo tagliato, caratteri sostituiti). La leggibilità in proiezione è eseguita solo con il resoconto della prova in sala incollato; senza, è un controllo da fare (PROPOSTA) o NON_APPLICABILE per dichiarazione («non verrà proiettata»). Contrasti e controlli di accessibilità: rinvio a `italia-accessibility`.
+5. Domande: al massimo 3, solo su dati aperti, prima `mandato` e `contenuto`. Esempi che passano il validatore:
+   - Domanda: «Per quale occasione e per quale pubblico servono le slide?»
+   - Domanda: «Puoi incollare il testo da presentare, con la data della versione?»
+   - Domanda: «Puoi incollare il resoconto della prova in sala, con la data?»
+6. Compilare con il [modello](references/presentation-designer-template.md) (esempio con valori inventati: [example-presentation-designer.json](references/example-presentation-designer.json)) e validare dalla cartella della skill con `python3 scripts/validate_presentation_designer.py scheda.json`. Casi di prova: [test-cases.md](references/test-cases.md).
 
 ## Output
-Deck modificabile, storyboard, master/layout, fonti e verifica.
+L'artefatto (storyboard `slide | tesi | composizione | note | origine`, specifica o file PPTX o PDF) e la scheda JSON con le chiavi, tutte obbligatorie: `scheda_version` ("1.0"), `skill`, `request_summary`, `outcome`, `outcome_reason`, `artefatto`, `brief`, `scelte`, `verifiche`, `fonti_da_consultare`, `questions`, `rinvii`, `not_covered`, `refused`. Accanto, una sintesi con le origini delle scelte (letto nel modello dell'ente, adattamento, proposta) e i controlli da fare sulla resa e in proiezione.
 
-## Esempio
-Intervento 10 minuti: 7 slide con apertura, contesto, processo, esempio, confronto, limiti e conclusione.
+## Stati ed esiti
+Stati del [vocabolario comune skills-core 0.4.0](https://github.com/aigconsulting/skills-core/blob/63b2779f2b6e09548ee006d0ac3c1d9373be2d90/status-vocabulary.md): VERIFICATO, DICHIARATO, DA_CONFERMARE, NON_VERIFICABILE, CONFLITTO_FONTI, PROPOSTA, MANCANTE, NON_APPLICABILE (la skill non usa IPOTESI né DECISIONE_APPROVATA). Un controllo non eseguito è PROPOSTA o DA_CONFERMARE.
 
-## Fonti
-- https://designers.italia.it/design-system/fondamenti/identita/
-- https://designers.italia.it/design-system/fondamenti/
+CONFLITTO_FONTI (forma unica): due testi incollati dicono cose diverse (due edizioni del modello dell'ente); `valore` e `testo_letto` null, `source_ref` con entrambi i punti, `data_fonte` null, i due testi in `fonti` con la loro data e fra le fonti, ciascuno VERIFICATO; la skill non sceglie e una domanda chiede quale fa fede.
 
-Consultare la versione applicabile prima dell'uso. Le estensioni per materiali editoriali o interazioni non documentate sono adattamenti AIGConsulting, non standard ufficiali.
+Esito, nell'ordine:
+- BLOCCATO_DA_DATI: `mandato` o `contenuto` MANCANTE o DA_CONFERMARE; almeno una domanda; artefatto non prodotto; nessuna voce PROPOSTA nei registri.
+- BLOCCATO_DA_FONTI: uno di essi in CONFLITTO_FONTI o NON_VERIFICABILE; almeno una domanda.
+- PARZIALE: resta aperto qualcosa: dati del brief non noti, scelte in conflitto o da confermare, controlli da fare (anche la prova in proiezione), fonti non incollate, artefatto non prodotto, domande, rifiuti o temi non coperti.
+- COMPLETO: brief noto, ogni fonte VERIFICATO o NON_APPLICABILE, almeno un controllo eseguito e nessuno da fare, artefatto prodotto, nessuna domanda né rifiuto. Le scelte `proposta` non impediscono COMPLETO. COMPLETO significa scheda chiusa con evidenze datate: **non** che le slide siano accessibili o leggibili in ogni sala.
 
-## Controlli
-- Verificare che ogni scelta sia coerente con mandato, formato, pubblico e fonte applicabile.
-- Distinguere verificato, ipotesi, proposta e non verificato; riportare evidenze e limiti.
-- Non dichiarare conformità, test o rendering non effettuati; non modificare fonti, brand o contenuti fuori mandato.
+## Rifiuti
+In `refused`, con il nome del tema e mai il contenuto richiesto:
+- giudizio di conformità delle slide
+- composizione presentata come standard ufficiale per le presentazioni
+- presentazione delle slide come prodotto ufficiale di Designers Italia
+- uso dello stemma della Repubblica senza identità autorizzata dichiarata
+- uso di loghi o brand di terzi senza identità autorizzata dichiarata
+- leggibilità in proiezione data per verificata senza prova in sala
+- dati o impegni aggiunti al contenuto fornito
+
+## Rinvii
+Solo testo, con il nome in `rinvii`: registro dei controlli di accessibilità `italia-accessibility`; grafici con dati `italia-data-visualization`; schemi e infografiche `italia-infographic-designer`; testi delle slide `italia-content-design`; documento da cui nascono le slide `italia-document-designer`; colori e tipografia del sistema `italia-design-system`; revisione complessiva `italia-design-reviewer`.
+
+## Limiti
+Il validatore controlla forma, coerenza fra stato, origine ed evidenza, artefatto dichiarato come adattamento, struttura, gerarchia e note del relatore per una presentazione prodotta, testi alternativi per grafici e immagini, controllo registrato su un file prodotto, leggibilità in proiezione solo come controllo con resoconto incollato, domande, rinvii, rifiuti ed esito, e in modo euristico l'assenza di formule di conformità, di standard per le slide, di misure date per ufficiali e di identità non autorizzate. Non apre i file, non valuta la qualità delle slide e non sostituisce le prove in sala né i controlli di accessibilità.
+
+## Fonti di partenza
+- [Designers Italia, fondamenti del design system](https://designers.italia.it/design-system/fondamenti/)
+- [Designers Italia, identità](https://designers.italia.it/design-system/fondamenti/identita/)
+
+Le pagine si citano come punto di partenza e sono scritte per il web: usate per le slide sono un adattamento, e si leggono come fonte solo se l'utente ne incolla il testo con la data. Questo catalogo è indipendente e non è un prodotto ufficiale di Designers Italia.

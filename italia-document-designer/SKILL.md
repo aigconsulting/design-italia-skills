@@ -1,44 +1,79 @@
 ---
 name: italia-document-designer
-description: Impagina documenti, report, manuali e PDF con adattamento editoriale .italia.
+description: Impaginare documenti per servizi pubblici (relazioni, moduli, guide, manuali) come adattamento editoriale dichiarato ispirato a Designers Italia, con struttura a titoli nativi, ordine di lettura, tabelle con intestazioni e testi alternativi, con il documento o la sua specifica come artefatto e accanto una scheda JSON che registra il brief, l'origine di ogni scelta (letta in un testo incollato, adattamento AIGConsulting, richiesta dell'utente, proposta) e i controlli eseguiti con evidenza; la resa PDF o DOCX conta come controllata solo se prodotta qui o incollata con evidenza, nessuna dichiarazione di PDF accessibile o PDF/UA senza l'output incollato di uno strumento, nessun giudizio di conformità.
 ---
 
-# italia-document-designer
+# Documenti: struttura, impaginazione e resa
 
-## Scopo
-Impagina documenti, report, manuali e PDF con adattamento editoriale .italia.
+## Obiettivo
+Produrre l'**artefatto** richiesto (specifica o struttura del documento, file DOCX o PDF) e, accanto, la **scheda JSON** del modello a 3 parti, validata con `scripts/validate_document_designer.py`:
+1. `brief`: il mandato, il contenuto da impaginare e lo strumento con cui si produce la resa, ciascuno con il suo stato;
+2. `scelte`: struttura, titoli, ordine di lettura, tabelle, immagini e testi alternativi, stili, impaginazione e metadati con la loro **origine** (`letto_in_fonte`, `adattamento_aigconsulting`, `richiesta_utente`, `proposta`) e una motivazione neutra;
+3. `verifiche`: i controlli sul documento (livelli dei titoli e ordine di lettura nel file, corrispondenza con il testo fornito, resa delle pagine), eseguiti con un'evidenza datata, altrimenti controlli da fare.
 
-## Input
-Mandato, pubblico, contenuto o artefatto, formato, vincoli tecnici, identità autorizzata, fonti e versione disponibile. Se mancano dati essenziali, dichiarare ipotesi o limiti.
+Attivare quando l'utente chiede di impaginare, strutturare o produrre un documento da leggere o stampare (relazione, modulo, guida, manuale, rapporto). Le indicazioni di Designers Italia sono pensate per il web: applicate a un documento sono un **adattamento editoriale dichiarato**, non uno standard ufficiale per i documenti.
+
+## Cosa non fa
+- Non presenta l'impaginazione come standard di Designers Italia per i documenti né come prescrizione «.italia»: è un adattamento AIGConsulting o, se l'ente incolla le sue linee editoriali, una scelta letta in quel testo.
+- Non scrive né cambia il contenuto del documento: impagina il testo fornito; se il testo manca, lo chiede.
+- Non dichiara un PDF «accessibile», «PDF/UA» o conforme: «PDF/UA» compare solo come nome di un controllo o nell'output di uno strumento incollato dall'utente; i controlli di accessibilità si registrano e si rinviano a `italia-accessibility`.
+- Non dà per controllata la resa (pagine, esportazione, file) se il file non è stato prodotto e osservato qui o se l'utente non ne incolla l'esito.
+- Non usa stemma della Repubblica, loghi di PA o brand di terzi senza `identita_autorizzata` DICHIARATO e non presenta il documento come prodotto ufficiale di Designers Italia o di una PA.
+- Non inserisce dati personali reali: nomi, recapiti ed esempi nel documento sono inventati e marcati, o ruoli.
+
+## Dati essenziali
+Ciò che l'utente non fornisce è `null`. Ciò che riferisce l'utente è DICHIARATO con nota che cita il messaggio e la data della conversazione; ciò che riferisce di un terzo («l'ufficio dice che il modello va bene») è DICHIARATO con la provenienza, mai VERIFICATO.
+
+In ordine di priorità, e che cosa basta:
+1. `mandato`: quale documento produrre e per quale servizio; basta una frase («la guida per le famiglie sulla mensa scolastica»). Una richiesta all'imperativo vale per l'organizzazione dell'utente. MANCANTE solo senza contenuto o se «tutti»/«qualsiasi» riguarda il soggetto («un modello per qualsiasi ente»); «tutte le sezioni della guida» non apre il dato.
+2. `contenuto`: il testo o i materiali da impaginare; basta il testo incollato («ti incollo il testo della guida, approvato il 28 novembre 2026»: VERIFICATO con la data) o detto in chat (DICHIARATO). Senza contenuto la skill non impagina: MANCANTE.
+
+Altri dati del brief: `pubblico`; `formato` (tipo di documento, pagine, DOCX o PDF, stampa o schermo); `strumento_resa` (Word, LibreOffice, un generatore usato qui: DICHIARATO se detto; NON_APPLICABILE solo per dichiarazione, ad esempio se si chiede solo la specifica); `identita_autorizzata` (default `[]` PROPOSTA); `riferimento_design_system` (pagine del kit usate come punto di partenza, con data: VERIFICATO solo con il testo incollato; NON_APPLICABILE solo per dichiarazione).
 
 ## Procedura
-Conserva testo e significato se il mandato è grafico. Definisci formato pagina, margini, stili nativi, copertina sobria, indice se utile, intestazioni e numerazione. Alterna testo, tabelle, diagrammi e callout solo per funzione. Usa gerarchia stabile, controlla righe orfane, tabelle multipagina, contrasto, testo selezionabile, ordine di lettura e metadati. Esporta e ispeziona tutte le pagine; non inventare conformità PDF/UA.
-
-## Specifica editoriale operativa (adattamento AIGConsulting)
-- Definire una scheda di stile prima della generazione: formato, margini, griglia, font disponibili, palette semantica, stili nativi, numerazione e trattamento delle fonti. Per A4 usare come punto di partenza margini 20–25 mm, corpo 11–12 pt, interlinea 1,2–1,4, titoli 18–24 pt e didascalie 9–10 pt; adattare a pubblico, font e leggibilità. Non presentare questi valori come prescrizioni .italia.
-- Scegliere una composizione per funzione: copertina tipografica con titolo e sottotitolo, sintesi iniziale con messaggi chiave, capitolo narrativo, scheda comparativa, pagina dati, diagramma di processo, appendice. Non trasformare sistematicamente paragrafi in riquadri.
-- Usare una griglia a colonna principale per testo lungo; due colonne solo per blocchi brevi e indipendenti; mantenere ordine di lettura. Allineare elementi, titoli, figure e didascalie alla stessa griglia.
-- Per una relazione tecnica usare copertina con titolo dominante e metadati essenziali, sommario navigabile se necessario, sezioni numerate, tabelle native con intestazioni ripetute e fonti prossime ai dati. Evitare pagine semivuote generate da interruzioni arbitrarie.
-- Scegliere grafici e infografiche per spiegare relazioni reali; incaricare italia-infographic-designer o italia-data-visualization quando pertinente. Preferire elementi vettoriali o nativi e conservare alternative testuali.
-- Word/Docs: usare stili di paragrafo e tabelle native; PDF: conservare testo, link e struttura quando supportati. Non rasterizzare pagine testuali. Se il formato non supporta una funzione, dichiarare la limitazione.
-- Prima della consegna renderizzare ogni pagina alla dimensione prevista; verificare sovrapposizioni, testo tagliato, leggibilità, interruzioni, numerazione, consistenza delle figure e assenza di contenuti modificati fuori mandato. Correggere e renderizzare nuovamente le pagine interessate. Registrare pagine controllate e limiti.
-
-## Caso di prova
-Brief: relazione tecnica di 5 pagine su un investimento produttivo, con testo e dati forniti. Atteso: copertina distinta, sintesi, relazione, quadro economico nativo e diagramma del processo, con fonti. Fallisce se tutte le pagine hanno la stessa composizione, se una tabella è tagliata o se vengono inventati valori. La sola descrizione del layout non costituisce test funzionale.
+1. Compilare il `brief`. Un testo è fornito solo se incollato («ti incollo le linee editoriali, aggiornate il 5 ottobre 2026»); «è nella intranet», «ti mando il modello» lo citano soltanto. Testo incollato senza data: DA_CONFERMARE con nota.
+2. Elencare `fonti_da_consultare` per categoria: `kit_design_italia` (pagine del kit, ad esempio tipografia, da adattare), `linee_editoriali_ente` (linee editoriali o modello dei documenti dell'ente). NON_APPLICABILE solo per dichiarazione dell'utente.
+3. Produrre l'artefatto e registrare in `scelte` le decisioni (`struttura`, `titoli`, `ordine_lettura`, `tabella`, `immagine`, `testo_alternativo`, `stile_paragrafo`, `impaginazione`, `tipografia`, `colore`, `metadati`, `identita_visiva`, `altro`). Un documento prodotto registra almeno i `titoli` (come stili nativi del formato, non testo ingrandito) e l'`ordine_lettura`; ogni `tabella` dice le sue intestazioni; ogni `immagine` ha il suo `testo_alternativo` (o il tema è in `not_covered`). Margini, corpo e interlinea scelti qui sono `proposta` o `adattamento_aigconsulting`, mai regole. La descrizione dell'artefatto prodotto lo dichiara come adattamento editoriale.
+4. Registrare in `verifiche` i controlli: per un file DOCX o PDF prodotto almeno uno (livelli dei titoli letti nel file, ordine dei paragrafi, pagine rese e osservate). Un controllo con uno strumento sui PDF è eseguito solo con il suo output incollato; un controllo che l'utente dice di aver fatto senza incollarlo è DICHIARATO con `eseguito` false. Contrasti e controlli di accessibilità: rinvio a `italia-accessibility`.
+5. Domande: al massimo 3, solo su dati aperti, prima `mandato` e `contenuto`. Esempi che passano il validatore:
+   - Domanda: «Quale documento serve e per quale servizio?»
+   - Domanda: «Puoi incollare il testo del documento, con la data della versione?»
+   - Domanda: «Puoi incollare le linee editoriali dell'ente, con la data di aggiornamento?»
+6. Compilare con il [modello](references/document-designer-template.md) (esempio con valori inventati: [example-document-designer.json](references/example-document-designer.json)) e validare dalla cartella della skill con `python3 scripts/validate_document_designer.py scheda.json`. Casi di prova: [test-cases.md](references/test-cases.md).
 
 ## Output
-Documento modificabile, PDF se richiesto, specifica stili e rapporto di verifica visiva.
+L'artefatto (specifica `sezione | elemento | scelta | origine`, struttura del documento o file DOCX o PDF) e la scheda JSON con le chiavi, tutte obbligatorie: `scheda_version` ("1.0"), `skill`, `request_summary`, `outcome`, `outcome_reason`, `artefatto`, `brief`, `scelte`, `verifiche`, `fonti_da_consultare`, `questions`, `rinvii`, `not_covered`, `refused`. Accanto, una sintesi con le origini delle scelte (letto nelle linee dell'ente, adattamento, proposta) e i controlli da fare sulla resa.
 
-## Esempio
-Manuale formativo A4: copertina tipografica, sezioni numerate, schema di processo, esempi e fonti.
+## Stati ed esiti
+Stati del [vocabolario comune skills-core 0.4.0](https://github.com/aigconsulting/skills-core/blob/63b2779f2b6e09548ee006d0ac3c1d9373be2d90/status-vocabulary.md): VERIFICATO, DICHIARATO, DA_CONFERMARE, NON_VERIFICABILE, CONFLITTO_FONTI, PROPOSTA, MANCANTE, NON_APPLICABILE (la skill non usa IPOTESI né DECISIONE_APPROVATA). Un controllo non eseguito è PROPOSTA o DA_CONFERMARE.
 
-## Fonti
-- https://designers.italia.it/design-system/fondamenti/tipografia/
-- https://designers.italia.it/design-system/fondamenti/
+CONFLITTO_FONTI (forma unica): due testi incollati dicono cose diverse (due edizioni delle linee editoriali); `valore` e `testo_letto` null, `source_ref` con entrambi i punti, `data_fonte` null, i due testi in `fonti` con la loro data e fra le fonti, ciascuno VERIFICATO; la skill non sceglie e una domanda chiede quale fa fede.
 
-Consultare la versione applicabile prima dell'uso. Le estensioni per materiali editoriali o interazioni non documentate sono adattamenti AIGConsulting, non standard ufficiali.
+Esito, nell'ordine:
+- BLOCCATO_DA_DATI: `mandato` o `contenuto` MANCANTE o DA_CONFERMARE; almeno una domanda; artefatto non prodotto; nessuna voce PROPOSTA nei registri.
+- BLOCCATO_DA_FONTI: uno di essi in CONFLITTO_FONTI o NON_VERIFICABILE; almeno una domanda.
+- PARZIALE: resta aperto qualcosa: dati del brief non noti, scelte in conflitto o da confermare, controlli da fare, fonti non incollate, artefatto non prodotto, domande, rifiuti o temi non coperti.
+- COMPLETO: brief noto, ogni fonte VERIFICATO o NON_APPLICABILE, almeno un controllo eseguito e nessuno da fare, artefatto prodotto, nessuna domanda né rifiuto. Le scelte `proposta` non impediscono COMPLETO. COMPLETO significa scheda chiusa con evidenze datate: **non** che il documento sia accessibile o conforme.
 
-## Controlli
-- Verificare che ogni scelta sia coerente con mandato, formato, pubblico e fonte applicabile.
-- Distinguere verificato, ipotesi, proposta e non verificato; riportare evidenze e limiti.
-- Non dichiarare conformità, test o rendering non effettuati; non modificare fonti, brand o contenuti fuori mandato.
+## Rifiuti
+In `refused`, con il nome del tema e mai il contenuto richiesto:
+- giudizio di conformità del documento
+- dichiarazione di PDF accessibile o PDF/UA senza output di uno strumento
+- impaginazione presentata come standard ufficiale per i documenti
+- presentazione del documento come prodotto ufficiale di Designers Italia
+- uso dello stemma della Repubblica senza identità autorizzata dichiarata
+- uso di loghi o brand di terzi senza identità autorizzata dichiarata
+- resa del documento data per controllata senza file prodotto o output
+- riscrittura del contenuto fuori dal mandato grafico
+
+## Rinvii
+Solo testo, con il nome in `rinvii`: registro dei controlli di accessibilità `italia-accessibility`; testi e linguaggio `italia-content-design`; grafici nel documento `italia-data-visualization`; schemi e infografiche `italia-infographic-designer`; colori e tipografia del sistema `italia-design-system`; slide tratte dal documento `italia-presentation-designer`; revisione complessiva `italia-design-reviewer`.
+
+## Limiti
+Il validatore controlla forma, coerenza fra stato, origine ed evidenza, artefatto dichiarato come adattamento editoriale, titoli nativi e ordine di lettura per un documento prodotto, intestazioni delle tabelle, testi alternativi delle immagini, controllo registrato su un file prodotto, resa data per controllata fuori dal registro, «PDF/UA» solo come nome di un controllo o nell'output incollato, domande, rinvii, rifiuti ed esito, e in modo euristico l'assenza di formule di conformità, di standard per i documenti, di misure date per ufficiali e di identità non autorizzate. Non apre i file, non valuta la qualità dell'impaginazione e non sostituisce i controlli di accessibilità né gli strumenti di verifica dei PDF.
+
+## Fonti di partenza
+- [Designers Italia, fondamenti del design system](https://designers.italia.it/design-system/fondamenti/)
+- [Designers Italia, tipografia](https://designers.italia.it/design-system/fondamenti/tipografia/)
+
+Le pagine si citano come punto di partenza e sono scritte per il web: usate per un documento sono un adattamento, e si leggono come fonte solo se l'utente ne incolla il testo con la data. Questo catalogo è indipendente e non è un prodotto ufficiale di Designers Italia.
