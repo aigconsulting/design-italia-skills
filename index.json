@@ -129,7 +129,18 @@
     },
     {
       "name": "italia-visual-communication",
-      "path": "italia-visual-communication/SKILL.md"
+      "path": "italia-visual-communication/SKILL.md",
+      "version": "ebfe9f071bbb",
+      "files": [
+        "SKILL.md",
+        "references/example-visual-communication.json",
+        "references/test-cases.md",
+        "references/visual-communication-template.md",
+        "scripts/check_skill.py",
+        "scripts/test_visual_communication.py",
+        "scripts/validate_visual_communication.py",
+        "scripts/validator_common.py"
+      ]
     },
     {
       "name": "italia-conversational-ui",

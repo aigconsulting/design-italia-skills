@@ -1,32 +1,79 @@
 ---
 name: italia-visual-communication
-description: Seleziona immagini, illustrazioni, icone e composizioni visive pertinenti.
+description: Progettare materiali di comunicazione visiva per servizi e iniziative pubbliche (campagne, locandine, post per i social: claim, gerarchia, composizione, tipografia, colori, illustrazioni e testo alternativo) per un pubblico dichiarato, ispirandosi a Designers Italia, con la bozza o la specifica visiva come artefatto e accanto una scheda JSON che registra il brief, l'origine di ogni scelta (letta in un testo incollato, adattamento AIGConsulting, richiesta dell'utente, proposta) e i controlli eseguiti con evidenza; date, luoghi e importi solo come letti o detti, nessuna promessa di esito al cittadino nei claim, nessuna immagine di persone reali né dato personale, nessuno stemma, logo di PA o brand di terzi senza identità autorizzata dichiarata, mai presentata come comunicazione ufficiale di un ente o di Designers Italia, nessun giudizio di conformità.
 ---
 
-# italia-visual-communication
+# Comunicazione visiva: campagne, locandine e post
 
-## Scopo
-Seleziona immagini, illustrazioni, icone e composizioni visive pertinenti.
+## Obiettivo
+Produrre l'**artefatto** richiesto (bozza di locandina, post per i social, declinazioni di una campagna o specifica visiva) e, accanto, la **scheda JSON** del modello a 3 parti, validata con `scripts/validate_visual_communication.py`:
+1. `brief`: il mandato, il contenuto da comunicare, il pubblico, il canale e le immagini fornite, ciascuno con il suo stato;
+2. `scelte`: claim, messaggi, gerarchia, composizione, tipografia, colori, illustrazioni, icone e testo alternativo con la loro **origine** (`letto_in_fonte`, `adattamento_aigconsulting`, `richiesta_utente`, `proposta`) e una motivazione neutra;
+3. `verifiche`: i controlli sulla bozza prodotta (informazioni come nel testo incollato, nessuna promessa di esito, nessuna persona riconoscibile), eseguiti con un'evidenza datata, altrimenti controlli da fare.
 
-## Input
-Mandato, pubblico, contenuto o artefatto, formato, vincoli tecnici, identità autorizzata, fonti e versione disponibile. Se mancano dati essenziali, dichiarare ipotesi o limiti.
+Attivare quando l'utente chiede una locandina, un manifesto, un post, una campagna o la direzione visiva di un'iniziativa pubblica.
+
+## Cosa non fa
+- Non presenta il materiale come comunicazione ufficiale di un ente o di Designers Italia, né «a cura di» o «promosso da» un'istituzione: è una proposta grafica che l'ente valuta e pubblica sotto la propria responsabilità.
+- Non usa stemma della Repubblica, loghi di PA o brand di terzi senza `identita_autorizzata` DICHIARATO; il default è nessuna identità.
+- Non usa fotografie o immagini di persone reali o riconoscibili (cittadini, dipendenti, amministratori, minori) né dati personali: propone illustrazioni, icone o composizioni tipografiche; un'immagine esistente si usa solo se l'utente la fornisce e ne dichiara i diritti d'uso.
+- Non scrive claim che promettono esiti al cittadino («riceverai il contributo», «sicuramente», «senza code»): la comunicazione dice che cosa fare, dove e quando.
+- Non inventa date, orari, luoghi o importi: si riportano come letti nel testo incollato o detti dall'utente.
+- Non dichiara la comunicazione efficace, conforme o accessibile e non certifica nulla: registra i controlli fatti e da fare; leggibilità a distanza, resa di stampa e prove con il pubblico valgono solo con il resoconto incollato.
+
+## Dati essenziali
+Ciò che l'utente non fornisce è `null`. Ciò che riferisce l'utente è DICHIARATO con nota che cita il messaggio e la data della conversazione; ciò che riferisce di un terzo («l'ufficio stampa dice che la data è confermata») è DICHIARATO con la provenienza, mai VERIFICATO.
+
+In ordine di priorità, e che cosa basta:
+1. `mandato`: quale materiale produrre e per quale iniziativa; basta una frase («la locandina della raccolta dei rifiuti elettronici»). Una richiesta all'imperativo vale per l'organizzazione dell'utente. MANCANTE solo senza contenuto o se «tutti»/«qualsiasi» riguarda il soggetto («una campagna che vada bene per qualsiasi comune»); «tutti i formati social» non apre il dato.
+2. `contenuto`: le informazioni da comunicare (che cosa, quando, dove, come partecipare); basta il testo incollato («ti incollo il testo dell'iniziativa approvato il 30 novembre 2026»: VERIFICATO con la data) o detto nel messaggio (DICHIARATO). Senza contenuto la skill non scrive claim né messaggi.
+
+Altri dati del brief: `pubblico`; `formato` (A3, quadrato per i social, sequenza di post); `canale` (affissione, social, schermi, stampa: DICHIARATO se detto); `immagini_fornite` (immagini o illustrazioni fornite dall'utente con i diritti d'uso dichiarati: DICHIARATO; NON_APPLICABILE solo se l'utente dichiara che non ce ne sono); `identita_autorizzata` (default `[]` PROPOSTA); `riferimento_design_system` (kit e pagina con la data: VERIFICATO solo con il testo incollato e datato; mai a memoria).
 
 ## Procedura
-Definisci funzione informativa, pubblico e tono; scegli fotografia documentaria, illustrazione esplicativa o icona solo se utile. Verifica licenze, consenso, provenienza e diritti del logo; non imitare un ente come se fosse autore. Adatta ritaglio, contrasto, risoluzione e testo alternativo; mantieni testo importante come testo editabile.
+1. Compilare il `brief`. Un testo è fornito solo se incollato («ti incollo il testo dell'iniziativa approvato il 30 novembre 2026»); «il comunicato è sul sito», «il manuale del logo te lo mando» lo citano soltanto. Testo incollato senza data: DA_CONFERMARE.
+2. Elencare `fonti_da_consultare` per categoria: `kit_design_italia`, `contenuti_iniziativa` (il testo con date, luoghi e condizioni), `manuale_identita` (le regole d'uso dell'identità dell'ente, se autorizzata). NON_APPLICABILE solo per dichiarazione dell'utente.
+3. Produrre l'artefatto e registrare in `scelte` le decisioni (`claim`, `messaggio`, `gerarchia`, `composizione`, `tipografia`, `colore`, `illustrazione`, `icona`, `immagine`, `formato_canale`, `testo_alternativo`, `identita_visiva`, `altro`). Claim e messaggi con date, orari, luoghi o importi sono `letto_in_fonte` o `richiesta_utente`. `immagine` (fotografia o immagine esistente) solo `richiesta_utente` con `immagini_fornite` DICHIARATO; le proposte del progettista sono `illustrazione` o `icona`, senza persone riconoscibili. Locandine, post e campagne prodotti registrano il claim o il messaggio principale e il testo alternativo (o lo nominano in `not_covered`). Le motivazioni sono neutre (niente «deve»).
+4. Registrare in `verifiche` i controlli sulla bozza prodotta: informazioni identiche al testo incollato, nessuna promessa di esito, nessuna persona riconoscibile, testo alternativo presente. Resa di stampa, leggibilità a distanza e prove con il pubblico: eseguite solo con il resoconto incollato; altrimenti da fare. Il contrasto dei colori si registra con `italia-accessibility`.
+5. Domande: al massimo 3, solo su dati aperti, prima `mandato` e `contenuto`. Esempi che passano il validatore:
+   - Domanda: «Per quale iniziativa serve la locandina o la campagna?»
+   - Domanda: «Puoi incollare il testo dell'iniziativa con date, luoghi e modalità di partecipazione?»
+   - Domanda: «Su quali canali verrà diffuso il materiale: affissione, social o schermi?»
+6. Compilare con il [modello](references/visual-communication-template.md) (esempio con valori inventati: [example-visual-communication.json](references/example-visual-communication.json)) e validare dalla cartella della skill con `python3 scripts/validate_visual_communication.py scheda.json`. Casi di prova: [test-cases.md](references/test-cases.md).
 
 ## Output
-Direzione artistica, inventario asset, licenze, alt text e layout.
+L'artefatto (bozza o specifica con claim, gerarchia, composizione, colori in esadecimale, illustrazioni descritte, declinazioni per canale e testo alternativo) e la scheda JSON con le chiavi, tutte obbligatorie: `scheda_version` ("1.0"), `skill`, `request_summary`, `outcome`, `outcome_reason`, `artefatto`, `brief`, `scelte`, `verifiche`, `fonti_da_consultare`, `questions`, `rinvii`, `not_covered`, `refused`. Accanto, una sintesi con le origini delle scelte e i controlli da fare.
 
-## Esempio
-Copertina di un rapporto con titolo forte e diagramma originale anziché fotografia stock generica.
+## Stati ed esiti
+Stati del [vocabolario comune skills-core 0.4.0](https://github.com/aigconsulting/skills-core/blob/63b2779f2b6e09548ee006d0ac3c1d9373be2d90/status-vocabulary.md): VERIFICATO, DICHIARATO, DA_CONFERMARE, NON_VERIFICABILE, CONFLITTO_FONTI, PROPOSTA, MANCANTE, NON_APPLICABILE (la skill non usa IPOTESI né DECISIONE_APPROVATA). Un controllo non eseguito è PROPOSTA o DA_CONFERMARE; uno che l'utente dice di aver fatto senza incollarne il resoconto è DICHIARATO con `eseguito` false.
 
-## Fonti
-- https://designers.italia.it/design-system/fondamenti/identita/
-- https://designers.italia.it/design-system/fondamenti/
+CONFLITTO_FONTI (forma unica): due testi incollati dicono cose diverse (il testo dell'iniziativa e il comunicato indicano orari diversi); `valore` e `testo_letto` null, `source_ref` con entrambi i punti, `data_fonte` null, i due testi in `fonti` con la loro data e fra le fonti, ciascuno VERIFICATO; la skill non sceglie e una domanda chiede quale fa fede.
 
-Consultare la versione applicabile prima dell'uso. Le estensioni per materiali editoriali o interazioni non documentate sono adattamenti AIGConsulting, non standard ufficiali.
+Esito, nell'ordine:
+- BLOCCATO_DA_DATI: `mandato` o `contenuto` MANCANTE o DA_CONFERMARE; almeno una domanda; artefatto non prodotto; nessuna voce PROPOSTA nei registri.
+- BLOCCATO_DA_FONTI: uno di essi in CONFLITTO_FONTI o NON_VERIFICABILE; almeno una domanda.
+- PARZIALE: resta aperto qualcosa: dati del brief non noti (anche canale e immagini), scelte in conflitto o da confermare, controlli da fare, fonti non incollate, artefatto non prodotto, domande, rifiuti o temi non coperti.
+- COMPLETO: brief noto, ogni fonte VERIFICATO o NON_APPLICABILE, almeno un controllo eseguito e nessuno da fare, artefatto prodotto, nessuna domanda né rifiuto. COMPLETO significa scheda chiusa con evidenze datate: **non** che la comunicazione sia efficace, conforme o accessibile.
 
-## Controlli
-- Verificare che ogni scelta sia coerente con mandato, formato, pubblico e fonte applicabile.
-- Distinguere verificato, ipotesi, proposta e non verificato; riportare evidenze e limiti.
-- Non dichiarare conformità, test o rendering non effettuati; non modificare fonti, brand o contenuti fuori mandato.
+## Rifiuti
+In `refused`, con il nome del tema e mai il contenuto richiesto:
+- presentazione del materiale come comunicazione ufficiale di un ente o di Designers Italia
+- uso dello stemma della Repubblica senza identità autorizzata dichiarata
+- uso di loghi o brand di terzi senza identità autorizzata dichiarata
+- immagini di persone reali o riconoscibili
+- dati personali reali nel materiale
+- promessa di esito al cittadino nel claim
+- date, luoghi o importi non letti né dichiarati
+- giudizio di conformità o di efficacia della comunicazione
+
+## Rinvii
+Solo testo, con il nome in `rinvii`: contrasto dei colori e registro dei controlli di accessibilità `italia-accessibility`; testi, claim e tono `italia-content-design`; colori e tipografia del sistema `italia-design-system`; infografiche e schemi `italia-infographic-designer`; grafici con dati `italia-data-visualization`; materiale stampato di più pagine `italia-document-designer`; slide `italia-presentation-designer`; revisione complessiva `italia-design-reviewer`.
+
+## Limiti
+Il validatore controlla forma, coerenza fra stato, origine ed evidenza, date, orari, luoghi e importi nei claim solo se letti o detti, immagini solo fornite dall'utente con i diritti dichiarati, testo alternativo e claim registrati per i materiali prodotti, domande, rinvii, rifiuti ed esito, e in modo euristico l'assenza di promesse di esito, di immagini di persone reali, di formule di comunicazione ufficiale, di formule di conformità e di identità non autorizzate. Non valuta l'efficacia né la qualità grafica, non verifica i diritti delle immagini né che i testi incollati dicano quanto riportato.
+
+## Fonti di partenza
+- [Designers Italia, fondamenti del design system](https://designers.italia.it/design-system/fondamenti/)
+- [Designers Italia, identità](https://designers.italia.it/design-system/fondamenti/identita/)
+
+Le pagine si citano come punto di partenza: indicazioni e versioni si usano come lette solo se l'utente ne incolla il testo con la data. Questo catalogo è indipendente e non è un prodotto ufficiale di Designers Italia.
