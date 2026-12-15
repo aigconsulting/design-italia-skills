@@ -78,7 +78,19 @@
     },
     {
       "name": "italia-accessibility",
-      "path": "italia-accessibility/SKILL.md"
+      "path": "italia-accessibility/SKILL.md",
+      "version": "87f465d666e5",
+      "files": [
+        "SKILL.md",
+        "references/accessibility-template.md",
+        "references/example-accessibility.json",
+        "references/test-cases.md",
+        "scripts/check_skill.py",
+        "scripts/show_contrast.py",
+        "scripts/test_accessibility.py",
+        "scripts/validate_accessibility.py",
+        "scripts/validator_common.py"
+      ]
     },
     {
       "name": "italia-responsive-design",
