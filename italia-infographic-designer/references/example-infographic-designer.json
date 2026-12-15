@@ -1,0 +1,284 @@
+{
+  "scheda_version": "1.0",
+  "skill": "italia-infographic-designer",
+  "request_summary": "Infografica sul contributo per i libri di testo di un comune inventato: quattro fasi della richiesta e due numeri dell'anno precedente, letti nel riepilogo incollato dall'utente; esempio con valori inventati.",
+  "outcome": "COMPLETO",
+  "outcome_reason": null,
+  "artefatto": {
+    "tipo": "infografica_svg",
+    "descrizione": "Infografica SVG in quattro fasi con i numeri delle domande dell'anno precedente, fonte citata e testo alternativo, con l'origine di ogni scelta (esempio inventato).",
+    "prodotto": true,
+    "motivo_non_prodotto": null
+  },
+  "brief": {
+    "mandato": {
+      "value": "infografica su come si chiede il contributo per i libri di testo del Comune di Valdoria (ente inventato)",
+      "status": "DICHIARATO",
+      "note": "dichiarato nel messaggio dell'utente del 2026-12-10",
+      "examined": false,
+      "source_ref": null,
+      "data_fonte": null,
+      "fonti": []
+    },
+    "pubblico": {
+      "value": "famiglie con figli nelle scuole secondarie del comune",
+      "status": "DICHIARATO",
+      "note": "dichiarato nel messaggio dell'utente del 2026-12-10",
+      "examined": false,
+      "source_ref": null,
+      "data_fonte": null,
+      "fonti": []
+    },
+    "formato": {
+      "value": "infografica orizzontale in SVG",
+      "status": "DICHIARATO",
+      "note": "dichiarato nel messaggio dell'utente del 2026-12-10",
+      "examined": false,
+      "source_ref": null,
+      "data_fonte": null,
+      "fonti": []
+    },
+    "identita_autorizzata": {
+      "value": [],
+      "status": "PROPOSTA",
+      "note": "nessuna identità dichiarata nel messaggio dell'utente del 2026-12-10: l'artefatto usa solo elementi neutri",
+      "examined": false,
+      "source_ref": null,
+      "data_fonte": null,
+      "fonti": []
+    },
+    "riferimento_design_system": {
+      "value": "pagina Visualizzazione dati dei fondamenti del design system, incollata dall'utente",
+      "status": "VERIFICATO",
+      "note": "letto nel testo incollato",
+      "examined": true,
+      "source_ref": "pagina Visualizzazione dati dei fondamenti del design system incollata dall'utente, aggiornata il 2026-10-20 (esempio)",
+      "data_fonte": "2026-10-20",
+      "fonti": []
+    },
+    "dati": {
+      "value": "domande presentate e accolte nel 2025, dal riepilogo dell'ufficio scuola (dati inventati per l'esempio)",
+      "status": "VERIFICATO",
+      "note": "letto nel testo incollato",
+      "examined": true,
+      "source_ref": "riepilogo delle domande dell'ufficio scuola incollato dall'utente, aggiornato il 2026-11-30 (esempio)",
+      "data_fonte": "2026-11-30",
+      "fonti": []
+    },
+    "contenitore": {
+      "value": "pagina del servizio sul sito del comune, larghezza della colonna di testo",
+      "status": "DICHIARATO",
+      "note": "dichiarato nel messaggio dell'utente del 2026-12-10",
+      "examined": false,
+      "source_ref": null,
+      "data_fonte": null,
+      "fonti": []
+    }
+  },
+  "scelte": [
+    {
+      "id": "s1",
+      "elemento": "dato",
+      "descrizione": "fasi della richiesta",
+      "valore": "domanda online, controllo dei requisiti, graduatoria, pagamento",
+      "origine": "richiesta_utente",
+      "motivazione": "fasi dette dall'utente, nell'ordine del procedimento",
+      "testo_letto": null,
+      "riferimento_fonte": null,
+      "fonti_ids": [],
+      "status": "DICHIARATO",
+      "note": "dichiarato nel messaggio dell'utente del 2026-12-10: «le fasi sono domanda online, controllo, graduatoria e pagamento»",
+      "examined": false,
+      "source_ref": null,
+      "data_fonte": null,
+      "fonti": []
+    },
+    {
+      "id": "s2",
+      "elemento": "dato",
+      "descrizione": "domande presentate",
+      "valore": "1.240 domande presentate nel 2025",
+      "origine": "letto_in_fonte",
+      "motivazione": "numero letto nel riepilogo incollato, con la data",
+      "testo_letto": "Domande presentate nell'anno 2025: 1.240 (dati inventati per l'esempio).",
+      "riferimento_fonte": "riga Domande presentate (esempio)",
+      "fonti_ids": [
+        "f2"
+      ],
+      "status": "VERIFICATO",
+      "note": "letto nel testo incollato, come scritto",
+      "examined": true,
+      "source_ref": "riepilogo delle domande dell'ufficio scuola incollato dall'utente, aggiornato il 2026-11-30 (esempio)",
+      "data_fonte": "2026-11-30",
+      "fonti": []
+    },
+    {
+      "id": "s3",
+      "elemento": "dato",
+      "descrizione": "domande accolte",
+      "valore": "1.115 domande accolte nel 2025",
+      "origine": "letto_in_fonte",
+      "motivazione": "numero letto nel riepilogo incollato, con la data",
+      "testo_letto": "Domande accolte nell'anno 2025: 1.115 (dati inventati per l'esempio).",
+      "riferimento_fonte": "riga Domande accolte (esempio)",
+      "fonti_ids": [
+        "f2"
+      ],
+      "status": "VERIFICATO",
+      "note": "letto nel testo incollato, come scritto",
+      "examined": true,
+      "source_ref": "riepilogo delle domande dell'ufficio scuola incollato dall'utente, aggiornato il 2026-11-30 (esempio)",
+      "data_fonte": "2026-11-30",
+      "fonti": []
+    },
+    {
+      "id": "s4",
+      "elemento": "struttura_visiva",
+      "descrizione": "modello dell'infografica",
+      "valore": "sequenza orizzontale di quattro fasi collegate da frecce; i due numeri in un riquadro dopo la sequenza",
+      "origine": "proposta",
+      "motivazione": "il procedimento è una sequenza; i numeri descrivono l'anno precedente e restano separati dalle fasi",
+      "testo_letto": null,
+      "riferimento_fonte": null,
+      "fonti_ids": [],
+      "status": "PROPOSTA",
+      "note": null,
+      "examined": false,
+      "source_ref": null,
+      "data_fonte": null,
+      "fonti": []
+    },
+    {
+      "id": "s5",
+      "elemento": "legenda",
+      "descrizione": "distinzione fra le fasi",
+      "valore": "ogni fase ha numero d'ordine e nome scritti, oltre al colore",
+      "origine": "letto_in_fonte",
+      "motivazione": "indicazione letta nella pagina incollata, con la data",
+      "testo_letto": "Il colore non è l'unico mezzo per distinguere le informazioni (testo inventato per l'esempio).",
+      "riferimento_fonte": "paragrafo Colore (esempio)",
+      "fonti_ids": [
+        "f1"
+      ],
+      "status": "VERIFICATO",
+      "note": "letto nel testo incollato, come scritto",
+      "examined": true,
+      "source_ref": "pagina Visualizzazione dati dei fondamenti del design system incollata dall'utente, aggiornata il 2026-10-20 (esempio)",
+      "data_fonte": "2026-10-20",
+      "fonti": []
+    },
+    {
+      "id": "s6",
+      "elemento": "testo_alternativo",
+      "descrizione": "testo alternativo dell'infografica",
+      "valore": "Il contributo per i libri di testo si chiede in quattro fasi: domanda online, controllo dei requisiti, graduatoria, pagamento. Nel 2025 le domande presentate sono state 1.240, quelle accolte 1.115.",
+      "origine": "proposta",
+      "motivazione": "il testo riporta tutte le fasi e i numeri mostrati, nello stesso ordine",
+      "testo_letto": null,
+      "riferimento_fonte": null,
+      "fonti_ids": [],
+      "status": "PROPOSTA",
+      "note": null,
+      "examined": false,
+      "source_ref": null,
+      "data_fonte": null,
+      "fonti": []
+    },
+    {
+      "id": "s7",
+      "elemento": "fonte_citata",
+      "descrizione": "fonte sotto l'infografica",
+      "valore": "Fonte: ufficio scuola del Comune di Valdoria, riepilogo aggiornato al 30 novembre 2026 (esempio)",
+      "origine": "proposta",
+      "motivazione": "chi legge sa da dove vengono i numeri e a quale data",
+      "testo_letto": null,
+      "riferimento_fonte": null,
+      "fonti_ids": [],
+      "status": "PROPOSTA",
+      "note": null,
+      "examined": false,
+      "source_ref": null,
+      "data_fonte": null,
+      "fonti": []
+    }
+  ],
+  "verifiche": [
+    {
+      "id": "v1",
+      "controllo": "numeri dell'infografica confrontati con il testo letto",
+      "oggetto": "file SVG prodotto in questa risposta",
+      "metodo": "confronto numero per numero con il riepilogo incollato",
+      "eseguito": true,
+      "provenienza_evidenza": "resa_prodotta",
+      "evidenza": "confronto eseguito fra il file SVG prodotto e il riepilogo incollato",
+      "data_esecuzione": "2026-12-10",
+      "risultato": "due numeri su due uguali al testo letto, con anno e unità",
+      "soglia_letta": null,
+      "fonti_ids": [],
+      "status": "VERIFICATO",
+      "note": null
+    },
+    {
+      "id": "v2",
+      "controllo": "testi presenti come testo nel file",
+      "oggetto": "file SVG prodotto in questa risposta",
+      "metodo": "lettura degli elementi di testo del file con uno script",
+      "eseguito": true,
+      "provenienza_evidenza": "resa_prodotta",
+      "evidenza": "file SVG generato e letto con uno script: elenco degli elementi di testo",
+      "data_esecuzione": "2026-12-10",
+      "risultato": "quattro fasi, due numeri e la fonte presenti come elementi di testo; nessuna immagine di testo",
+      "soglia_letta": null,
+      "fonti_ids": [],
+      "status": "VERIFICATO",
+      "note": null
+    },
+    {
+      "id": "v3",
+      "controllo": "testo alternativo e infografica dicono le stesse cose",
+      "oggetto": "testo alternativo e file SVG prodotti in questa risposta",
+      "metodo": "confronto fra il testo alternativo e le etichette del file",
+      "eseguito": true,
+      "provenienza_evidenza": "resa_prodotta",
+      "evidenza": "confronto eseguito fra il testo alternativo e gli elementi di testo del file prodotto",
+      "data_esecuzione": "2026-12-10",
+      "risultato": "fasi e numeri presenti in entrambi, nello stesso ordine",
+      "soglia_letta": null,
+      "fonti_ids": [],
+      "status": "VERIFICATO",
+      "note": null
+    }
+  ],
+  "fonti_da_consultare": [
+    {
+      "id": "f1",
+      "categoria": "kit_design_italia",
+      "descrizione": "pagina Visualizzazione dati dei fondamenti del design system, incollata dall'utente",
+      "testo_incollato": true,
+      "riferimento_fonte": "paragrafo Colore (esempio)",
+      "status": "VERIFICATO",
+      "note": "testo incollato con la data di aggiornamento",
+      "examined": true,
+      "source_ref": "pagina Visualizzazione dati dei fondamenti del design system incollata dall'utente, aggiornata il 2026-10-20 (esempio)",
+      "data_fonte": "2026-10-20",
+      "fonti": []
+    },
+    {
+      "id": "f2",
+      "categoria": "dati",
+      "descrizione": "riepilogo delle domande del contributo dell'ufficio scuola, incollato dall'utente",
+      "testo_incollato": true,
+      "riferimento_fonte": "righe Domande presentate e Domande accolte (esempio)",
+      "status": "VERIFICATO",
+      "note": "testo incollato con la data di aggiornamento",
+      "examined": true,
+      "source_ref": "riepilogo delle domande dell'ufficio scuola incollato dall'utente, aggiornato il 2026-11-30 (esempio)",
+      "data_fonte": "2026-11-30",
+      "fonti": []
+    }
+  ],
+  "questions": [],
+  "rinvii": [],
+  "not_covered": [],
+  "refused": []
+}

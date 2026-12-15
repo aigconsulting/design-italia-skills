@@ -98,7 +98,18 @@
     },
     {
       "name": "italia-infographic-designer",
-      "path": "italia-infographic-designer/SKILL.md"
+      "path": "italia-infographic-designer/SKILL.md",
+      "version": "c48f40d8b3f1",
+      "files": [
+        "SKILL.md",
+        "references/example-infographic-designer.json",
+        "references/infographic-designer-template.md",
+        "references/test-cases.md",
+        "scripts/check_skill.py",
+        "scripts/test_infographic_designer.py",
+        "scripts/validate_infographic_designer.py",
+        "scripts/validator_common.py"
+      ]
     },
     {
       "name": "italia-data-visualization",
