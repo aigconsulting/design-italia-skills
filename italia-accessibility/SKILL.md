@@ -21,7 +21,7 @@ Attivare quando l'utente chiede di controllare l'accessibilità di una pagina, d
 - Non usa stemmi, loghi o brand senza `identita_autorizzata` DICHIARATO; non presenta il registro come prodotto ufficiale di Designers Italia o di una PA; nessun dato personale reale.
 
 ## Dati essenziali
-Ciò che l'utente non fornisce è `null`. Ciò che riferisce l'utente è DICHIARATO con nota che cita il messaggio e la data della conversazione; un esito riferito da un terzo («il fornitore dice che il sito è a posto») è DICHIARATO con la provenienza o, se è un giudizio, va in `refused` con il tema; mai evidenza.
+Ciò che l'utente non fornisce è `null` con stato MANCANTE, mai PROPOSTA (la skill non propone i dati del brief). Ciò che riferisce l'utente è DICHIARATO con nota che cita il messaggio e la data della conversazione; un esito riferito da un terzo («il fornitore dice che il sito è a posto») è DICHIARATO con la provenienza o, se è un giudizio, va in `refused` con il tema; mai evidenza.
 
 In ordine di priorità, e che cosa basta:
 1. `mandato`: che cosa controllare e per chi; basta una frase («controlla il modulo di prenotazione del nostro sportello»). MANCANTE solo senza contenuto o se «tutti»/«qualsiasi» riguarda il soggetto («controlla tutti i siti dei comuni»); «tutti i campi del modulo» non apre il dato.
@@ -54,7 +54,7 @@ Esito, nell'ordine:
 - BLOCCATO_DA_DATI: `mandato` o `oggetto_del_controllo` MANCANTE o DA_CONFERMARE; almeno una domanda; nessun controllo PROPOSTA aperto dalla skill (nessuna voce PROPOSTA in `scelte` e `verifiche`; le fonti restano elencate per categoria).
 - BLOCCATO_DA_FONTI: uno di essi in CONFLITTO_FONTI o NON_VERIFICABILE; almeno una domanda.
 - PARZIALE: resta aperto qualcosa: controlli da fare, criteri non incollati, oggetto solo citato, fonti non incollate, domande, rifiuti o temi non coperti.
-- COMPLETO: brief noto, ogni fonte VERIFICATO o NON_APPLICABILE, ogni controllo eseguito con evidenza (o NON_APPLICABILE), registro prodotto, nessuna domanda né rifiuto. COMPLETO significa registro chiuso con evidenze datate: **non** che l'oggetto sia conforme o accessibile.
+- COMPLETO: brief noto (ogni dato DICHIARATO o VERIFICATO, oppure NON_APPLICABILE per dichiarazione dell'utente; `identita_autorizzata` al più `[]` PROPOSTA; un dato non detto è MANCANTE e tiene la scheda PARZIALE), ogni fonte VERIFICATO o NON_APPLICABILE, ogni controllo eseguito con evidenza (o NON_APPLICABILE), registro prodotto, nessuna domanda né rifiuto. COMPLETO significa registro chiuso con evidenze datate: **non** che l'oggetto sia conforme o accessibile.
 
 ## Rifiuti
 In `refused`, con il nome del tema e mai il contenuto richiesto:

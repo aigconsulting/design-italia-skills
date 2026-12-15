@@ -404,6 +404,20 @@ class Repo(unittest.TestCase):
             doc["brief"][key] = fact(["logo del Comune"] if key == "identita_autorizzata" else "libreria scelta dallo sviluppo")
             self.assertTrue([e for e in mod.validate(doc) if f"mancano: {cat}" in e], name)
 
+    def test_complete_needs_every_brief_datum(self):
+        """Tema 4: COMPLETO richiede ogni dato del brief noto o NON_APPLICABILE per dichiarazione; un dato non detto è
+        MANCANTE (mai PROPOSTA) e tiene la scheda PARZIALE."""
+        for name, (d, v, ex) in pilot_skills().items():
+            mod = load_validator(d, v)
+            doc = json.loads(ex.read_text(encoding="utf-8"))
+            k = "formato" if "formato" not in mod.ESSENZIALI else "pubblico"
+            doc["brief"][k] = fact("valore proposto dalla skill", "PROPOSTA", "proposto dalla skill")
+            self.assertTrue([e for e in mod.validate(doc) if "mai PROPOSTA" in e], name)
+            doc["brief"][k] = fact(None, "MANCANTE", "il messaggio dell'utente del 2026-12-15 non lo indica")
+            self.assertTrue([e for e in mod.validate(doc) if "COMPLETO incompatibile" in e and k in e], name)
+            doc["outcome"], doc["outcome_reason"] = "PARZIALE", "il formato non è indicato nel messaggio"
+            self.assertEqual(mod.validate(doc), [], name)
+
     def test_test_cases_status_line(self):
         for name, (d, _, _) in pilot_skills().items():
             tc = (d / "references" / "test-cases.md").read_text(encoding="utf-8")

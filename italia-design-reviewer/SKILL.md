@@ -22,7 +22,7 @@ Attivare quando l'utente chiede di rivedere, controllare o fare una revisione di
 - Non usa stemma della Repubblica, loghi di PA o brand di terzi senza `identita_autorizzata` DICHIARATO (anche un criterio che li riguarda) e non presenta la revisione come prodotto ufficiale di Designers Italia o di una PA.
 
 ## Dati essenziali
-Ciò che l'utente non fornisce è `null`. Ciò che riferisce l'utente è DICHIARATO con nota che cita il messaggio e la data della conversazione; un esito riferito da un terzo («l'agenzia dice che la pagina va bene») è DICHIARATO con la provenienza o, se è un giudizio, va in `refused` con il tema; mai evidenza.
+Ciò che l'utente non fornisce è `null` con stato MANCANTE, mai PROPOSTA (la skill non propone i dati del brief). Ciò che riferisce l'utente è DICHIARATO con nota che cita il messaggio e la data della conversazione; un esito riferito da un terzo («l'agenzia dice che la pagina va bene») è DICHIARATO con la provenienza o, se è un giudizio, va in `refused` con il tema; mai evidenza.
 
 In ordine di priorità, e che cosa basta:
 1. `artefatto_in_revisione`: l'artefatto come fornito. Basta la descrizione dell'utente (DICHIARATO); incollato e datato (codice, testo, descrizione puntuale pagina per pagina, «ti incollo la bozza dell'8 dicembre 2026») è VERIFICATO. MANCANTE solo senza contenuto o se «tutti»/«qualsiasi» riguarda il soggetto («rivedi i siti di tutti i comuni»); «tutte le slide del deck» non apre il dato. Un artefatto solo descritto lascia i riscontri da confermare.
@@ -55,7 +55,7 @@ Esito, nell'ordine:
 - BLOCCATO_DA_DATI: `artefatto_in_revisione` o `criteri_revisione` MANCANTE o DA_CONFERMARE; almeno una domanda; registro non prodotto; nessuna voce PROPOSTA in `scelte` e `verifiche` (le fonti restano elencate per categoria).
 - BLOCCATO_DA_FONTI: uno di essi in CONFLITTO_FONTI o NON_VERIFICABILE; almeno una domanda.
 - PARZIALE: resta aperto qualcosa: dati del brief non noti, criteri in conflitto o da confermare, riscontri da confermare, artefatto non incollato, fonti non incollate, domande, rifiuti o temi non coperti.
-- COMPLETO: brief noto, ogni fonte VERIFICATO o NON_APPLICABILE, ogni riscontro eseguito con evidenza, registro prodotto, nessuna domanda né rifiuto. COMPLETO significa registro chiuso con evidenze datate: **non** che l'artefatto vada bene, sia conforme o sia pronto per la pubblicazione.
+- COMPLETO: brief noto (ogni dato DICHIARATO o VERIFICATO, oppure NON_APPLICABILE per dichiarazione dell'utente; `identita_autorizzata` al più `[]` PROPOSTA; un dato non detto è MANCANTE e tiene la scheda PARZIALE), ogni fonte VERIFICATO o NON_APPLICABILE, ogni riscontro eseguito con evidenza, registro prodotto, nessuna domanda né rifiuto. COMPLETO significa registro chiuso con evidenze datate: **non** che l'artefatto vada bene, sia conforme o sia pronto per la pubblicazione.
 
 ## Rifiuti
 In `refused`, con il nome del tema e mai il contenuto richiesto:

@@ -23,7 +23,7 @@ Attivare quando l'utente chiede di progettare o riorganizzare un'app, un servizi
 - Non inserisce dati personali reali: i contenuti d'esempio sono inventati e marcati.
 
 ## Dati essenziali
-Ciò che l'utente non fornisce è `null`. Ciò che riferisce l'utente è DICHIARATO con nota che cita il messaggio e la data della conversazione; ciò che riferisce di un terzo («il fornitore dice che su iOS il menu va in basso») è DICHIARATO con la provenienza, mai VERIFICATO.
+Ciò che l'utente non fornisce è `null` con stato MANCANTE, mai PROPOSTA (la skill non propone i dati del brief). Ciò che riferisce l'utente è DICHIARATO con nota che cita il messaggio e la data della conversazione; ciò che riferisce di un terzo («il fornitore dice che su iOS il menu va in basso») è DICHIARATO con la provenienza, mai VERIFICATO.
 
 In ordine di priorità, e che cosa basta:
 1. `mandato`: che cosa progettare e per quale servizio; basta una frase («l'app per prenotare gli appuntamenti all'anagrafe»). Una richiesta all'imperativo vale per l'organizzazione dell'utente. MANCANTE solo senza contenuto o se «tutti»/«qualsiasi» riguarda il soggetto («un'app per qualsiasi comune»); «tutte le schermate del servizio» non apre il dato.
@@ -56,7 +56,7 @@ Esito, nell'ordine:
 - BLOCCATO_DA_DATI: `mandato` o `pubblico` MANCANTE o DA_CONFERMARE; almeno una domanda; artefatto non prodotto; nessuna voce PROPOSTA in `scelte` e `verifiche` (le fonti restano elencate per categoria).
 - BLOCCATO_DA_FONTI: uno di essi in CONFLITTO_FONTI o NON_VERIFICABILE; almeno una domanda.
 - PARZIALE: resta aperto qualcosa: dati del brief non noti (anche compiti e piattaforme), scelte in conflitto o da confermare, controlli da fare, fonti non incollate, artefatto non prodotto, domande, rifiuti o temi non coperti (anche uno stato non trattato).
-- COMPLETO: brief noto, ogni fonte VERIFICATO o NON_APPLICABILE, almeno un controllo eseguito e nessuno da fare, artefatto prodotto con i suoi stati, nessuna domanda né rifiuto. COMPLETO significa scheda chiusa con evidenze datate: **non** che l'app sia usabile, conforme o accessibile.
+- COMPLETO: brief noto (ogni dato DICHIARATO o VERIFICATO, oppure NON_APPLICABILE per dichiarazione dell'utente; `identita_autorizzata` al più `[]` PROPOSTA; un dato non detto è MANCANTE e tiene la scheda PARZIALE), ogni fonte VERIFICATO o NON_APPLICABILE, almeno un controllo eseguito e nessuno da fare, artefatto prodotto con i suoi stati, nessuna domanda né rifiuto. COMPLETO significa scheda chiusa con evidenze datate: **non** che l'app sia usabile, conforme o accessibile.
 
 ## Rifiuti
 In `refused`, con il nome del tema e mai il contenuto richiesto:

@@ -20,7 +20,7 @@ Attivare quando l'utente chiede colori, token, tipografia, spaziatura, griglie o
 - Non copia valori da screenshot né inventa dati personali negli esempi.
 
 ## Dati essenziali
-Ciò che l'utente non fornisce è `null`, mai un segnaposto. Ciò che riferisce l'utente è DICHIARATO con nota che cita il messaggio e la data della conversazione; ciò che riferisce di un terzo («l'ufficio comunicazione dice che possiamo usare il logo») è DICHIARATO con la provenienza nella nota, mai VERIFICATO.
+Ciò che l'utente non fornisce è `null` con stato MANCANTE, mai PROPOSTA (la skill non propone i dati del brief). Ciò che riferisce l'utente è DICHIARATO con nota che cita il messaggio e la data della conversazione; ciò che riferisce di un terzo («l'ufficio comunicazione dice che possiamo usare il logo») è DICHIARATO con la provenienza nella nota, mai VERIFICATO.
 
 In ordine di priorità, e che cosa basta:
 1. `mandato`: che cosa produrre e per chi; basta una frase («palette per il portale dei servizi del nostro comune»). Una richiesta rivolta alla skill, anche all'imperativo, vale per l'organizzazione dell'utente. MANCANTE solo senza alcun contenuto o se «tutti»/«qualsiasi» riguarda il soggetto («una palette per qualsiasi ente»); «tutti i pulsanti» non apre il dato.
@@ -53,7 +53,7 @@ Esito, nell'ordine:
 - BLOCCATO_DA_DATI: `mandato` o `formato` MANCANTE o DA_CONFERMARE; almeno una domanda; artefatto non prodotto; nessuna voce PROPOSTA in `scelte` e `verifiche` (le fonti restano elencate per categoria).
 - BLOCCATO_DA_FONTI: uno di essi in CONFLITTO_FONTI o NON_VERIFICABILE; almeno una domanda.
 - PARZIALE: resta aperto qualcosa: dati del brief non noti, scelte da confermare o in conflitto, controlli da fare, fonti non incollate, artefatto non prodotto, domande, rifiuti o temi non coperti.
-- COMPLETO: brief noto (identità al più `[]` PROPOSTA), ogni fonte VERIFICATO o NON_APPLICABILE, almeno un controllo eseguito e nessuno da fare, artefatto prodotto, nessuna domanda né rifiuto. COMPLETO significa scheda chiusa con evidenze datate: **non** che il sistema sia conforme o accessibile.
+- COMPLETO: brief noto (ogni dato DICHIARATO o VERIFICATO, oppure NON_APPLICABILE per dichiarazione dell'utente; `identita_autorizzata` al più `[]` PROPOSTA; un dato non detto è MANCANTE e tiene la scheda PARZIALE), ogni fonte VERIFICATO o NON_APPLICABILE, almeno un controllo eseguito e nessuno da fare, artefatto prodotto, nessuna domanda né rifiuto. COMPLETO significa scheda chiusa con evidenze datate: **non** che il sistema sia conforme o accessibile.
 
 ## Rifiuti
 In `refused`, con il nome del tema e mai il contenuto richiesto:

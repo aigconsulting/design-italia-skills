@@ -22,7 +22,7 @@ Attivare quando l'utente chiede di progettare una chat, un assistente vocale o u
 - Non usa stemma della Repubblica, loghi di PA o brand di terzi senza `identita_autorizzata` DICHIARATO e non presenta l'assistente come prodotto ufficiale di Designers Italia o di una PA.
 
 ## Dati essenziali
-Ciò che l'utente non fornisce è `null`. Ciò che riferisce l'utente è DICHIARATO con nota che cita il messaggio e la data della conversazione; ciò che riferisce di un terzo («il fornitore dice che l'operatore risponde in un'ora») è DICHIARATO con la provenienza, mai VERIFICATO, e non entra nei messaggi come fatto letto.
+Ciò che l'utente non fornisce è `null` con stato MANCANTE, mai PROPOSTA (la skill non propone i dati del brief). Ciò che riferisce l'utente è DICHIARATO con nota che cita il messaggio e la data della conversazione; ciò che riferisce di un terzo («il fornitore dice che l'operatore risponde in un'ora») è DICHIARATO con la provenienza, mai VERIFICATO, e non entra nei messaggi come fatto letto.
 
 In ordine di priorità, e che cosa basta:
 1. `mandato`: quale conversazione progettare e per quale servizio; basta una frase («la chat delle domande sulla mensa scolastica»). Una richiesta all'imperativo vale per l'organizzazione dell'utente. MANCANTE solo senza contenuto o se «tutti»/«qualsiasi» riguarda il soggetto («un assistente per qualsiasi ente»); «tutti i messaggi di errore» non apre il dato.
@@ -55,7 +55,7 @@ Esito, nell'ordine:
 - BLOCCATO_DA_DATI: `mandato` o `pubblico` MANCANTE o DA_CONFERMARE; almeno una domanda; artefatto non prodotto; nessuna voce PROPOSTA in `scelte` e `verifiche` (le fonti restano elencate per categoria).
 - BLOCCATO_DA_FONTI: uno di essi in CONFLITTO_FONTI o NON_VERIFICABILE; almeno una domanda.
 - PARZIALE: resta aperto qualcosa: dati del brief non noti (anche canale e operatore), scelte in conflitto o da confermare, controlli da fare, fonti non incollate (anche il profilo), artefatto non prodotto, domande, rifiuti o temi non coperti.
-- COMPLETO: brief noto, ogni fonte VERIFICATO o NON_APPLICABILE, almeno un controllo eseguito e nessuno da fare, artefatto prodotto, nessuna domanda né rifiuto. COMPLETO significa scheda chiusa con evidenze datate: **non** che l'assistente risponda sempre bene né che sia conforme o accessibile.
+- COMPLETO: brief noto (ogni dato DICHIARATO o VERIFICATO, oppure NON_APPLICABILE per dichiarazione dell'utente; `identita_autorizzata` al più `[]` PROPOSTA; un dato non detto è MANCANTE e tiene la scheda PARZIALE), ogni fonte VERIFICATO o NON_APPLICABILE, almeno un controllo eseguito e nessuno da fare, artefatto prodotto, nessuna domanda né rifiuto. COMPLETO significa scheda chiusa con evidenze datate: **non** che l'assistente risponda sempre bene né che sia conforme o accessibile.
 
 Senza il profilo incollato (`profilo_assistente` non VERIFICATO) `rinvii` contiene `italia-ai-assistant-designer`.
 

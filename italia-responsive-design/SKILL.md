@@ -22,7 +22,7 @@ Attivare quando l'utente chiede come una pagina, un modulo o un'interfaccia si c
 - Non inserisce dati personali reali: i contenuti d'esempio sono inventati e marcati.
 
 ## Dati essenziali
-Ciò che l'utente non fornisce è `null`. Ciò che riferisce l'utente è DICHIARATO con nota che cita il messaggio e la data della conversazione; ciò che riferisce di un terzo («l'agenzia dice che il breakpoint del kit è a 768») è DICHIARATO con la provenienza, mai VERIFICATO.
+Ciò che l'utente non fornisce è `null` con stato MANCANTE, mai PROPOSTA (la skill non propone i dati del brief). Ciò che riferisce l'utente è DICHIARATO con nota che cita il messaggio e la data della conversazione; ciò che riferisce di un terzo («l'agenzia dice che il breakpoint del kit è a 768») è DICHIARATO con la provenienza, mai VERIFICATO.
 
 In ordine di priorità, e che cosa basta:
 1. `mandato`: quale pagina o interfaccia adattare e per quale servizio; basta una frase («la pagina elenco dei bandi con i filtri»). Una richiesta all'imperativo vale per l'organizzazione dell'utente. MANCANTE solo senza contenuto o se «tutti»/«qualsiasi» riguarda il soggetto («layout per qualsiasi ente»); «tutte le pagine della sezione» non apre il dato.
@@ -55,7 +55,7 @@ Esito, nell'ordine:
 - BLOCCATO_DA_DATI: `mandato` o `dispositivi_previsti` MANCANTE o DA_CONFERMARE; almeno una domanda; artefatto non prodotto; nessuna voce PROPOSTA in `scelte` e `verifiche` (le fonti restano elencate per categoria).
 - BLOCCATO_DA_FONTI: uno di essi in CONFLITTO_FONTI o NON_VERIFICABILE; almeno una domanda.
 - PARZIALE: resta aperto qualcosa: dati del brief non noti (anche la libreria), scelte in conflitto o da confermare, controlli da fare (anche le prove su dispositivi reali), fonti non incollate, artefatto non prodotto, domande, rifiuti o temi non coperti.
-- COMPLETO: brief noto, ogni fonte VERIFICATO o NON_APPLICABILE, almeno un controllo eseguito e nessuno da fare, artefatto prodotto, nessuna domanda né rifiuto. COMPLETO significa scheda chiusa con evidenze datate: **non** che la pagina funzioni su ogni dispositivo né che sia conforme o accessibile.
+- COMPLETO: brief noto (ogni dato DICHIARATO o VERIFICATO, oppure NON_APPLICABILE per dichiarazione dell'utente; `identita_autorizzata` al più `[]` PROPOSTA; un dato non detto è MANCANTE e tiene la scheda PARZIALE), ogni fonte VERIFICATO o NON_APPLICABILE, almeno un controllo eseguito e nessuno da fare, artefatto prodotto, nessuna domanda né rifiuto. COMPLETO significa scheda chiusa con evidenze datate: **non** che la pagina funzioni su ogni dispositivo né che sia conforme o accessibile.
 
 ## Rifiuti
 In `refused`, con il nome del tema e mai il contenuto richiesto:

@@ -909,7 +909,7 @@ def identity_authorized(brief):
 
 def validate_scheda(doc, *, name, essentials, brief_keys, list_keys=("identita_autorizzata",), elementi, artefatti,
                     categories, threshold_categories=(), extra_text_checks=(), extra=None, extra_keys=(),
-                    extra_targets=None, essential_sources=None, optional_categories=None):
+                    extra_targets=None, essential_sources=None, optional_categories=None, brief_proposals=()):
     """Validazione comune della scheda. `extra(doc, ctx, errs)` aggiunge le regole proprie della skill e può restituire
     motivi per cui la scheda non è COMPLETO. `extra_keys`: sezioni del livello superiore proprie della skill (ad esempio il
     piano dell'orchestratore), obbligatorie e validate da `extra`. `extra_targets(doc)`: {bersaglio: stato} di voci proprie
@@ -917,7 +917,9 @@ def validate_scheda(doc, *, name, essentials, brief_keys, list_keys=("identita_a
     {essenziale: categoria di fonte che ne porta il testo} (default: la categoria con lo stesso nome); una domanda che
     chiede di incollare quel testo può risolvere l'id della fonte PROPOSTA al posto dell'essenziale (Tema 2). Restituisce
     l'elenco degli errori (vuoto = scheda valida). `optional_categories`: {categoria: funzione(doc) -> bool}: categorie
-    facoltative, da elencare solo quando la funzione dice che il dato corrispondente è detto (Tema 3)."""
+    facoltative, da elencare solo quando la funzione dice che il dato corrispondente è detto (Tema 3). `brief_proposals`:
+    dati del brief che la skill può avere PROPOSTA oltre a `identita_autorizzata` (i `dati` d'esempio dichiarati inventati);
+    ogni altro dato non detto è MANCANTE, mai PROPOSTA (Tema 4)."""
     errs = check_forbidden(doc, extra_text_checks)
     if not check_header(doc, name, errs, extra_keys):
         return errs
@@ -928,6 +930,10 @@ def validate_scheda(doc, *, name, essentials, brief_keys, list_keys=("identita_a
         if not check_fact(brief[k], f"brief.{k}", errs, list_value=k in list_keys):
             return errs
     brief_status = {k: brief[k].get("status") for k in brief_keys}
+    for k in brief_keys:
+        if k != "identita_autorizzata" and k not in brief_proposals and brief[k].get("status") == "PROPOSTA":
+            errs.append(f"brief.{k}: un dato del brief non detto è MANCANTE, mai PROPOSTA (la skill non propone i dati del "
+                        "brief; PROPOSTA solo per identita_autorizzata [] senza dichiarazione)")
     id_fact = brief.get("identita_autorizzata")
     if isinstance(id_fact, dict) and id_fact.get("status") == "PROPOSTA" and id_fact.get("value") != []:
         errs.append("brief.identita_autorizzata: senza dichiarazione dell'utente il default è nessuna identità (value [], "
