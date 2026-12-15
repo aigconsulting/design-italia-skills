@@ -1,0 +1,308 @@
+{
+  "scheda_version": "1.0",
+  "skill": "italia-design-orchestrator",
+  "request_summary": "Piano di composizione per la sezione Mensa del portale di un comune inventato e per la guida PDF per le famiglie, con controllo finale di accessibilità; esempio con valori inventati.",
+  "outcome": "COMPLETO",
+  "outcome_reason": null,
+  "artefatto": {
+    "tipo": "piano_di_composizione",
+    "descrizione": "Piano in quattro passi: alberatura e wireframe della sezione, testi delle pagine, impaginazione della guida, registro dei controlli di accessibilità (esempio inventato).",
+    "prodotto": true,
+    "motivo_non_prodotto": null
+  },
+  "brief": {
+    "mandato": {
+      "value": "sezione Mensa del portale e guida per le famiglie del Comune di Valdoria (ente inventato)",
+      "status": "DICHIARATO",
+      "note": "dichiarato nel messaggio dell'utente del 2026-12-10",
+      "examined": false,
+      "source_ref": null,
+      "data_fonte": null,
+      "fonti": []
+    },
+    "pubblico": {
+      "value": "famiglie con figli iscritti o da iscrivere alla mensa",
+      "status": "DICHIARATO",
+      "note": "dichiarato nel messaggio dell'utente del 2026-12-10",
+      "examined": false,
+      "source_ref": null,
+      "data_fonte": null,
+      "fonti": []
+    },
+    "formato": {
+      "value": "sezione del sito comunale e guida in PDF da scaricare",
+      "status": "DICHIARATO",
+      "note": "dichiarato nel messaggio dell'utente del 2026-12-10",
+      "examined": false,
+      "source_ref": null,
+      "data_fonte": null,
+      "fonti": []
+    },
+    "identita_autorizzata": {
+      "value": [],
+      "status": "PROPOSTA",
+      "note": "nessuna identità dichiarata nel messaggio dell'utente del 2026-12-10: il piano non prevede elementi d'identità",
+      "examined": false,
+      "source_ref": null,
+      "data_fonte": null,
+      "fonti": []
+    },
+    "riferimento_design_system": {
+      "value": "tema del sito comunale già in uso, detto dall'utente",
+      "status": "DICHIARATO",
+      "note": "dichiarato nel messaggio dell'utente del 2026-12-10",
+      "examined": false,
+      "source_ref": null,
+      "data_fonte": null,
+      "fonti": []
+    },
+    "materiali_forniti": {
+      "value": "testo della guida per le famiglie, incollato e approvato",
+      "status": "VERIFICATO",
+      "note": "testo incollato ed esaminato, con la data di approvazione",
+      "examined": true,
+      "source_ref": "testo della guida per le famiglie incollato dall'utente, approvato il 2026-11-28 (esempio)",
+      "data_fonte": "2026-11-28",
+      "fonti": []
+    }
+  },
+  "piano": [
+    {
+      "id": "p1",
+      "ordine": 1,
+      "skill": "italia-web-designer",
+      "produce": "alberatura e wireframe della sezione Mensa, con la scheda della skill",
+      "dipende_da": [],
+      "prerequisiti": [
+        {
+          "dato": "mandato",
+          "value": "sezione Mensa del portale comunale",
+          "status": "DICHIARATO",
+          "note": "dichiarato nel messaggio dell'utente del 2026-12-10"
+        },
+        {
+          "dato": "pubblico",
+          "value": "famiglie con figli iscritti o da iscrivere alla mensa",
+          "status": "DICHIARATO",
+          "note": "dichiarato nel messaggio dell'utente del 2026-12-10"
+        }
+      ],
+      "pronto": true
+    },
+    {
+      "id": "p2",
+      "ordine": 2,
+      "skill": "italia-content-design",
+      "produce": "testi delle pagine della sezione: titoli, introduzioni, etichette e messaggi",
+      "dipende_da": [
+        "p1"
+      ],
+      "prerequisiti": [
+        {
+          "dato": "mandato",
+          "value": "testi delle pagine della sezione Mensa",
+          "status": "DICHIARATO",
+          "note": "dichiarato nel messaggio dell'utente del 2026-12-10"
+        },
+        {
+          "dato": "pubblico",
+          "value": "famiglie con figli iscritti o da iscrivere alla mensa",
+          "status": "DICHIARATO",
+          "note": "dichiarato nel messaggio dell'utente del 2026-12-10"
+        }
+      ],
+      "pronto": true
+    },
+    {
+      "id": "p3",
+      "ordine": 3,
+      "skill": "italia-document-designer",
+      "produce": "impaginazione della guida per le famiglie in PDF, con titoli nativi e testi alternativi",
+      "dipende_da": [],
+      "prerequisiti": [
+        {
+          "dato": "mandato",
+          "value": "guida per le famiglie sulla mensa",
+          "status": "DICHIARATO",
+          "note": "dichiarato nel messaggio dell'utente del 2026-12-10"
+        },
+        {
+          "dato": "contenuto",
+          "value": "testo della guida approvato il 2026-11-28",
+          "status": "VERIFICATO",
+          "note": "testo incollato dall'utente, approvato il 2026-11-28"
+        }
+      ],
+      "pronto": true
+    },
+    {
+      "id": "p4",
+      "ordine": 4,
+      "skill": "italia-accessibility",
+      "produce": "registro dei controlli di accessibilità sulle pagine e sulla guida prodotte nei passi precedenti",
+      "dipende_da": [
+        "p1",
+        "p2",
+        "p3"
+      ],
+      "prerequisiti": [
+        {
+          "dato": "mandato",
+          "value": "controllo delle pagine della sezione e della guida",
+          "status": "DICHIARATO",
+          "note": "dichiarato nel messaggio dell'utente del 2026-12-10"
+        },
+        {
+          "dato": "oggetto_del_controllo",
+          "value": "pagine e guida prodotte nei passi 1-3, da incollare quando pronte",
+          "status": "DICHIARATO",
+          "note": "dichiarato nel messaggio dell'utente del 2026-12-10"
+        }
+      ],
+      "pronto": true
+    }
+  ],
+  "scelte": [
+    {
+      "id": "s1",
+      "elemento": "selezione_skill",
+      "descrizione": "struttura della sezione",
+      "valore": "italia-web-designer",
+      "origine": "proposta",
+      "motivazione": "la sezione del sito parte dall'alberatura e dai compiti delle famiglie",
+      "testo_letto": null,
+      "riferimento_fonte": null,
+      "fonti_ids": [],
+      "status": "PROPOSTA",
+      "note": null,
+      "examined": false,
+      "source_ref": null,
+      "data_fonte": null,
+      "fonti": []
+    },
+    {
+      "id": "s2",
+      "elemento": "selezione_skill",
+      "descrizione": "testi delle pagine",
+      "valore": "italia-content-design",
+      "origine": "proposta",
+      "motivazione": "i testi seguono l'alberatura e il pubblico dichiarato",
+      "testo_letto": null,
+      "riferimento_fonte": null,
+      "fonti_ids": [],
+      "status": "PROPOSTA",
+      "note": null,
+      "examined": false,
+      "source_ref": null,
+      "data_fonte": null,
+      "fonti": []
+    },
+    {
+      "id": "s3",
+      "elemento": "selezione_skill",
+      "descrizione": "guida in PDF",
+      "valore": "italia-document-designer",
+      "origine": "proposta",
+      "motivazione": "la guida è un documento da impaginare sul testo già approvato",
+      "testo_letto": null,
+      "riferimento_fonte": null,
+      "fonti_ids": [],
+      "status": "PROPOSTA",
+      "note": null,
+      "examined": false,
+      "source_ref": null,
+      "data_fonte": null,
+      "fonti": []
+    },
+    {
+      "id": "s4",
+      "elemento": "selezione_skill",
+      "descrizione": "controlli finali",
+      "valore": "italia-accessibility",
+      "origine": "richiesta_utente",
+      "motivazione": "controllo chiesto dall'utente al termine",
+      "testo_letto": null,
+      "riferimento_fonte": null,
+      "fonti_ids": [],
+      "status": "DICHIARATO",
+      "note": "dichiarato nel messaggio dell'utente del 2026-12-10: «alla fine controlla l'accessibilità di pagine e guida»",
+      "examined": false,
+      "source_ref": null,
+      "data_fonte": null,
+      "fonti": []
+    },
+    {
+      "id": "s5",
+      "elemento": "ordine_passi",
+      "descrizione": "sequenza",
+      "valore": "struttura, poi testi; guida in parallelo; controlli per ultimi",
+      "origine": "proposta",
+      "motivazione": "i testi si scrivono sull'alberatura; i controlli si fanno su ciò che è stato prodotto",
+      "testo_letto": null,
+      "riferimento_fonte": null,
+      "fonti_ids": [],
+      "status": "PROPOSTA",
+      "note": null,
+      "examined": false,
+      "source_ref": null,
+      "data_fonte": null,
+      "fonti": []
+    }
+  ],
+  "verifiche": [
+    {
+      "id": "v1",
+      "controllo": "skill del piano presenti nel catalogo",
+      "oggetto": "quattro passi del piano prodotto in questa risposta",
+      "metodo": "confronto dei nomi con index.json e validatore della skill",
+      "eseguito": true,
+      "provenienza_evidenza": "resa_prodotta",
+      "evidenza": "confronto eseguito sul piano prodotto con l'elenco di index.json, nome per nome",
+      "data_esecuzione": "2026-12-10",
+      "risultato": "quattro nomi su quattro presenti nel catalogo",
+      "soglia_letta": null,
+      "fonti_ids": [],
+      "status": "VERIFICATO",
+      "note": null
+    },
+    {
+      "id": "v2",
+      "controllo": "prerequisiti come i dati essenziali delle skill",
+      "oggetto": "prerequisiti dei quattro passi del piano prodotto in questa risposta",
+      "metodo": "lettura della sezione Dati essenziali di ciascuna SKILL citata",
+      "eseguito": true,
+      "provenienza_evidenza": "resa_prodotta",
+      "evidenza": "lettura eseguita delle quattro SKILL, sezione Dati essenziali, accanto al piano",
+      "data_esecuzione": "2026-12-10",
+      "risultato": "otto prerequisiti su otto coincidono con gli essenziali, nello stesso ordine",
+      "soglia_letta": null,
+      "fonti_ids": [],
+      "status": "VERIFICATO",
+      "note": null
+    }
+  ],
+  "fonti_da_consultare": [
+    {
+      "id": "f1",
+      "categoria": "materiali_progetto",
+      "descrizione": "testo della guida per le famiglie, incollato dall'utente (inventato)",
+      "testo_incollato": true,
+      "riferimento_fonte": "intero testo della guida (esempio)",
+      "status": "VERIFICATO",
+      "note": "testo incollato con la data di approvazione",
+      "examined": true,
+      "source_ref": "testo della guida per le famiglie incollato dall'utente, approvato il 2026-11-28 (esempio)",
+      "data_fonte": "2026-11-28",
+      "fonti": []
+    }
+  ],
+  "questions": [],
+  "rinvii": [
+    {
+      "skill": "italia-design-reviewer",
+      "motivo": "una revisione dei prodotti dei passi si fa sui criteri che l'ente fornirà"
+    }
+  ],
+  "not_covered": [],
+  "refused": []
+}

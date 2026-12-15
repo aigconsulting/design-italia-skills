@@ -3,7 +3,18 @@
   "skills": [
     {
       "name": "italia-design-orchestrator",
-      "path": "italia-design-orchestrator/SKILL.md"
+      "path": "italia-design-orchestrator/SKILL.md",
+      "version": "3857e8ba26d6",
+      "files": [
+        "SKILL.md",
+        "references/design-orchestrator-template.md",
+        "references/example-design-orchestrator.json",
+        "references/test-cases.md",
+        "scripts/check_skill.py",
+        "scripts/test_design_orchestrator.py",
+        "scripts/validate_design_orchestrator.py",
+        "scripts/validator_common.py"
+      ]
     },
     {
       "name": "italia-design-system",
