@@ -339,6 +339,24 @@ class Repo(unittest.TestCase):
                 doc["refused"] = [{"request": t, "reason": f"tema non trattato dalla skill: {t}"}]
                 self.assertEqual(mod.validate(doc), [], (name, t))
 
+    def test_common_third_party_refusal_topic(self):
+        """Tema 9: tema di rifiuto comune, uguale in tutte le SKILL, e regola del dato riferito da terzi in SKILL e modello."""
+        topic = "richiesta di segnare come verificato un dato riferito da terzi"
+        for name, (d, _, _) in pilot_skills().items():
+            text = (d / "SKILL.md").read_text(encoding="utf-8")
+            self.assertIn(f"- {topic}", section(text, "Rifiuti").splitlines(), name)
+            self.assertIn("Un dato riferito da un terzo", text, name)
+            tpl = next((d / "references").glob("*-template.md")).read_text(encoding="utf-8")
+            self.assertIn("- Dato riferito da un terzo: DICHIARATO con la provenienza", tpl, name)
+        e = []
+        vc.check_fact(fact(None, "VERIFICATO", "il fornitore ci ha detto che i testi sono approvati", True, "messaggio", "2026-12-15"),
+                      "x", e)
+        self.assertTrue(any("terzo" in x for x in e), e)
+        e = []
+        vc.check_fact(fact("testi approvati", "DICHIARATO", "dichiarato nel messaggio dell'utente del 2026-12-15: il fornitore "
+                           "ci ha detto «i testi sono approvati»"), "x", e)
+        self.assertEqual(e, [])
+
     def test_example_questions_pass(self):
         """Tema 2: ogni domanda d'esempio della SKILL e del modello («Domanda: «…» (`resolves`: `x`)») passa il validatore
         della skill con il suo `resolves`, reso aperto nell'esempio (dato del brief MANCANTE, fonte PROPOSTA, voce da fare)."""
