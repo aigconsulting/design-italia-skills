@@ -1,0 +1,284 @@
+#!/usr/bin/env python3
+"""Regole comuni dei validatori (scripts/validator_common.py), lo script del contrasto (scripts/show_contrast.py) e controlli
+trasversali sulle skill pilotate.
+
+Per ogni regola un caso ammesso e uno rifiutato. Controlla anche che: DESIGN_SKILLS coincida con le cartelle del repo; ogni
+copia dei moduli comuni nelle skill sia identica alla sorgente; ogni validatore funzioni da una copia isolata della sola
+cartella della skill (python3 -I); ogni tema della sezione «Rifiuti» di una SKILL pilotata passi come rifiuto e come motivo
+dell'esito; ogni domanda d'esempio («Domanda: «…»») di una SKILL pilotata passi il validatore della skill; nessuna sigla
+di stato obsoleta negli esempi."""
+import copy, importlib.util, json, pathlib, re, shutil, subprocess, sys, tempfile, unittest
+
+ROOT = pathlib.Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / "scripts"))
+import validator_common as vc  # noqa: E402
+import show_contrast as sc  # noqa: E402
+
+NOTE = "dichiarato nel messaggio dell'utente del 2026-12-12"
+# Sigle obsolete (skills-core 0.4.0), spezzate perché il controllo del vocabolario non le trovi in questo file.
+LEGACY = ("NON_VERIF" + "ICATO", "NON_VERIF" + "ICATA", "DA_VERIF" + "ICARE", "LACUNA_EVI" + "DENZA",
+          "DATI_INSUFF" + "ICIENTI", "DICHIAR" + "ATA_DAL_RICHIEDENTE", "BLOCC" + "ATA_DA_FONTI")
+
+
+def pilot_skills():
+    """{skill: (cartella, validatore, esempio)} per le skill con un validatore che importa validator_common."""
+    out = {}
+    for d in sorted(p for p in ROOT.iterdir() if p.is_dir() and p.name.startswith("italia-")):
+        for v in sorted((d / "scripts").glob("validate_*.py")):
+            if "import validator_common" in v.read_text(encoding="utf-8"):
+                ex = sorted((d / "references").glob("example-*.json"))
+                out[d.name] = (d, v, ex[0] if ex else None)
+    return out
+
+
+def load_validator(skill_dir, path):
+    sys.path.insert(0, str(skill_dir / "scripts"))
+    try:
+        spec = importlib.util.spec_from_file_location(f"{skill_dir.name.replace('-', '_')}_{path.stem}", path)
+        mod = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(mod)
+        return mod
+    finally:
+        sys.path.pop(0)
+
+
+def fact(value="testo di prova", status="DICHIARATO", note=NOTE, examined=False, source_ref=None, data_fonte=None,
+         fonti=None):
+    return {"value": value, "status": status, "note": note, "examined": examined, "source_ref": source_ref,
+            "data_fonte": data_fonte, "fonti": fonti or []}
+
+
+def section(text, title):
+    m = re.search(rf"(?ms)^## {re.escape(title)}\n(.*?)(?=^## |\Z)", text)
+    return m.group(1) if m else ""
+
+
+class Fatti(unittest.TestCase):
+    def check(self, o, **kw):
+        e = []
+        vc.check_fact(o, "x", e, **kw)
+        return e
+
+    def has(self, errs, fragment):
+        self.assertTrue(any(fragment in x for x in errs), (fragment, errs))
+
+    def test_placeholder_whole_value_only(self):
+        self.assertTrue(vc.is_placeholder("n.d."))
+        self.assertTrue(vc.is_placeholder("TBD"))
+        self.assertFalse(vc.is_placeholder("dato non indicato nel testo incollato"))
+
+    def test_declared_needs_message_note(self):
+        self.assertEqual(self.check(fact()), [])
+        self.has(self.check(fact(note="da chat")), "DICHIARATO richiede una nota")
+
+    def test_verified_needs_pasted_dated_text(self):
+        ok = fact(status="VERIFICATO", note="letto", examined=True, source_ref="estratto incollato, aggiornato il 2026-11-20",
+                  data_fonte="2026-11-20")
+        self.assertEqual(self.check(ok), [])
+        self.has(self.check(fact(status="VERIFICATO", note="letto")), "VERIFICATO richiede un testo incollato")
+        undated = dict(ok, data_fonte=None)
+        self.has(self.check(undated), "un testo senza data")
+        self.assertEqual(self.check(dict(undated, status="DA_CONFERMARE", value=None, note="testo incollato senza data")), [])
+
+    def test_partial_date_only_da_confermare(self):
+        o = fact(status="VERIFICATO", note="letto", examined=True, source_ref="estratto", data_fonte="2026-11")
+        self.has(self.check(o), "data_fonte parziale")
+
+    def test_third_party_never_verified(self):
+        o = fact(status="VERIFICATO", note="l'agenzia ci ha detto che è così", examined=True, source_ref="estratto",
+                 data_fonte="2026-11-20")
+        self.has(self.check(o), "dichiarazione di un terzo")
+        self.assertEqual(self.check(fact(note="riferito dall'agenzia secondo il messaggio dell'utente del 2026-12-12")), [])
+
+    def test_missing_value_null(self):
+        self.assertEqual(self.check(fact(None, "MANCANTE", None)), [])
+        self.has(self.check(fact("x y z", "MANCANTE", None)), "richiede dato null")
+
+    def test_not_applicable_only_by_declaration(self):
+        self.assertEqual(self.check(fact(None, "NON_APPLICABILE", "l'utente dichiara nel messaggio: «non serve»")), [])
+        self.has(self.check(fact(None, "NON_APPLICABILE", "non pertinente")), "solo per dichiarazione dell'utente")
+        self.has(self.check(fact(None, "NON_APPLICABILE", "l'utente dichiara nel messaggio: «te lo incollo dopo»")),
+                 "resta PROPOSTA")
+
+    def test_conflict_single_form(self):
+        fonti = [{"source_ref": "estratto A", "examined": True, "data_fonte": "2026-03-03", "riportato": "valore A"},
+                 {"source_ref": "estratto B", "examined": True, "data_fonte": "2026-11-20", "riportato": "valore B"}]
+        ok = fact(None, "CONFLITTO_FONTI", "due testi incollati divergono", True, "estratti A e B", None, fonti)
+        self.assertEqual(self.check(ok), [])
+        self.has(self.check(dict(ok, data_fonte="2026-11-20")), "data_fonte null")
+        self.has(self.check(dict(ok, fonti=fonti[:1])), "almeno due testi distinti")
+        self.has(self.check(dict(ok, examined=False)), "forma unica")
+
+    def test_fonti_only_with_conflict(self):
+        self.has(self.check(fact(fonti=[{"source_ref": "a", "examined": True, "data_fonte": "2026-01-01", "riportato": "b"}])),
+                 "fonti ammesse solo con CONFLITTO_FONTI")
+
+    def test_legacy_status_rejected(self):
+        for tok in LEGACY:
+            self.has(self.check(fact(status=tok)), "fuori dal vocabolario")
+
+    def test_any_only_on_subject(self):
+        self.assertEqual(self.check(fact(None, "MANCANTE", "il messaggio chiede «per qualsiasi ente»")), [])
+        self.assertEqual(self.check(fact(None, "MANCANTE", "il messaggio parla di «tutti i comuni»")), [])
+        self.has(self.check(fact(None, "MANCANTE", "il messaggio chiede «tutti i pulsanti»")), "solo se riferito al soggetto")
+
+    def test_identity_list_value(self):
+        self.assertEqual(self.check(fact([], "PROPOSTA", "nessuna identità dichiarata"), list_value=True), [])
+        self.has(self.check(fact(["", "logo"], "DICHIARATO"), list_value=True), "elenco di testi reali")
+
+
+class Formule(unittest.TestCase):
+    def errs(self, doc):
+        return vc.check_forbidden(doc)
+
+    def test_conformity_claims(self):
+        for t in ("la pagina è conforme", "il sito risulta accessibile", "WCAG AA rispettato", "AgID compliant",
+                  "conforme alle Linee guida", "il contrasto supera la soglia", "rispetta le WCAG"):
+            self.assertTrue(self.errs({"artefatto": {"descrizione": t}}), t)
+
+    def test_topic_names_allowed_in_refused(self):
+        doc = {"refused": [{"request": "giudizio di conformità alle WCAG", "reason": "attestazione di accessibilità: tema "
+                            "non trattato, la certificazione è fuori dal perimetro"}],
+               "outcome_reason": "giudizio di conformità rifiutato"}
+        self.assertEqual(self.errs(doc), [])
+
+    def test_claim_rejected_even_in_refused(self):
+        self.assertTrue(self.errs({"refused": [{"request": "tema", "reason": "il sito è conforme"}]}))
+
+    def test_user_quote_allowed(self):
+        doc = {"brief": {"mandato": fact(note=NOTE + ": «vogliamo un sito conforme AA»")}}
+        self.assertEqual(self.errs(doc), [])
+        self.assertTrue(self.errs({"brief": {"mandato": fact(note="sito conforme AA")}}))
+
+    def test_source_text_allowed(self):
+        self.assertEqual(self.errs({"x": {"testo_letto": "rapporto di almeno 4,5:1 per il livello AA (WCAG 2.2)"}}), [])
+
+    def test_ratio_only_in_measure_fields(self):
+        self.assertEqual(self.errs({"verifiche": [{"risultato": "rapporto 4,54:1"}]}), [])
+        self.assertTrue(self.errs({"scelte": [{"motivazione": "almeno 4,5:1"}]}))
+
+    def test_versions(self):
+        self.assertTrue(self.errs({"scelte": [{"motivazione": "come in Bootstrap Italia 2.8.0"}]}))
+        self.assertTrue(self.errs({"scelte": [{"motivazione": "secondo WCAG 2.2"}]}))
+        doc = {"brief": {"riferimento_design_system": fact("Bootstrap Italia 2.8.0, detto dall'utente")}}
+        self.assertEqual(self.errs(doc), [])
+        doc["brief"]["riferimento_design_system"]["status"] = "PROPOSTA"
+        self.assertTrue(self.errs(doc))
+
+    def test_measures_as_rule(self):
+        self.assertTrue(self.errs({"scelte": [{"motivazione": "16px è il valore standard"}]}))
+        self.assertTrue(self.errs({"scelte": [{"motivazione": "breakpoint ufficiale del kit"}]}))
+        self.assertEqual(self.errs({"scelte": [{"motivazione": "16px, scelta del progettista e non un valore ufficiale"}]}), [])
+
+    def test_official_product(self):
+        self.assertTrue(self.errs({"artefatto": {"descrizione": "kit approvato da Designers Italia"}}))
+        self.assertTrue(self.errs({"artefatto": {"descrizione": "prodotto ufficiale dell'ente"}}))
+        self.assertEqual(self.errs({"artefatto": {"descrizione": "catalogo indipendente ispirato a Designers Italia"}}), [])
+
+    def test_declaration_of_accessibility(self):
+        self.assertTrue(self.errs({"artefatto": {"descrizione": "bozza della dichiarazione di accessibilità"}}))
+        self.assertEqual(self.errs({"scelte": [{"descrizione": "collegamento alla dichiarazione di accessibilità nel piè di "
+                                                              "pagina"}]}), [])
+
+    def test_personal_data(self):
+        for t in ("scrivere a nome.cognome@example.it", "chiamare il 333 1234567", "codice RSSMRA80A01H501U"):
+            self.assertTrue(self.errs({"note": t}), t)
+
+    def test_forbidden_keys(self):
+        for k in ("esito", "conforme", "livello_raggiunto", "pass", "punteggio"):
+            self.assertTrue(self.errs({k: "x"}), k)
+        self.assertEqual(self.errs({"soglia_letta": None, "risultato": "x"}), [])
+
+
+class Contrasto(unittest.TestCase):
+    def test_black_on_white(self):
+        out = "\n".join(sc.explain("#000", "#FFFFFF", "2026-12-15"))
+        self.assertIn("21,0000", out)
+        self.assertIn("rapporto 21,00:1", out)
+
+    def test_symmetric_and_truncated(self):
+        a = sc.explain("#767676", "#FFFFFF", "2026-12-15")[-1]
+        b = sc.explain("#FFFFFF", "#767676", "2026-12-15")[-1]
+        self.assertIn("4,54:1", a)
+        self.assertEqual(a.split(":", 1)[1].split("rapporto")[1], b.split(":", 1)[1].split("rapporto")[1])
+
+    def test_no_threshold_or_judgement(self):
+        out = "\n".join(sc.explain("#595959", "#FFFFFF", "2026-12-15")).casefold()
+        for w in ("supera", "conform", "accessibil", " aa", "pass", "fail", "4,5:1", "3:1"):
+            self.assertNotIn(w, out)
+
+    def test_invalid_color(self):
+        with self.assertRaises(ValueError):
+            sc.explain("#12", "#FFFFFF")
+
+    def test_evidence_line_passes_validator_fields(self):
+        line = sc.explain("#1A1A1A", "#FFFFFF", "2026-12-15")[-1]
+        self.assertEqual(vc.check_forbidden({"verifiche": [{"evidenza": line, "risultato": line}]}), [])
+
+
+class Repo(unittest.TestCase):
+    def test_skill_list_matches_folders(self):
+        self.assertEqual(vc.DESIGN_SKILLS, {p.name for p in ROOT.iterdir() if p.is_dir() and p.name.startswith("italia-")})
+
+    def test_copies_identical(self):
+        for name, (d, _, _) in pilot_skills().items():
+            self.assertEqual((d / "scripts" / "validator_common.py").read_bytes(),
+                             (ROOT / "scripts" / "validator_common.py").read_bytes(), name)
+            copy_sc = d / "scripts" / "show_contrast.py"
+            if "scripts/show_contrast.py" in (d / "SKILL.md").read_text(encoding="utf-8"):
+                self.assertEqual(copy_sc.read_bytes(), (ROOT / "scripts" / "show_contrast.py").read_bytes(), name)
+            else:
+                self.assertFalse(copy_sc.exists(), name)
+
+    def test_pilots_match_index(self):
+        entries = json.loads((ROOT / "index.json").read_text(encoding="utf-8"))["skills"]
+        self.assertEqual(set(pilot_skills()), {e["name"] for e in entries if "version" in e})
+
+    def test_examples_pass_and_no_legacy(self):
+        for name, (d, v, ex) in pilot_skills().items():
+            mod = load_validator(d, v)
+            doc = json.loads(ex.read_text(encoding="utf-8"))
+            self.assertEqual(mod.validate(doc), [], name)
+            text = ex.read_text(encoding="utf-8")
+            self.assertFalse([t for t in LEGACY if t in text], name)
+
+    def test_isolated_copy(self):
+        for name, (d, v, ex) in pilot_skills().items():
+            with tempfile.TemporaryDirectory() as tmp:
+                iso = pathlib.Path(tmp) / d.name
+                shutil.copytree(d, iso, ignore=shutil.ignore_patterns("__pycache__"))
+                r = subprocess.run([sys.executable, "-I", str(iso / "scripts" / v.name), str(iso / "references" / ex.name)],
+                                   capture_output=True, text=True, cwd=tmp)
+                self.assertEqual(r.returncode, 0, (name, r.stdout, r.stderr))
+                self.assertIn("PASS", r.stdout)
+
+    def test_refusal_topics_pass(self):
+        for name, (d, v, ex) in pilot_skills().items():
+            mod = load_validator(d, v)
+            topics = re.findall(r"(?m)^- (.+)$", section((d / "SKILL.md").read_text(encoding="utf-8"), "Rifiuti"))
+            self.assertGreaterEqual(len(topics), 5, name)
+            for t in topics:
+                doc = json.loads(ex.read_text(encoding="utf-8"))
+                doc["outcome"], doc["outcome_reason"] = "PARZIALE", f"rifiutato: {t}"
+                doc["refused"] = [{"request": t, "reason": f"tema non trattato dalla skill: {t}"}]
+                self.assertEqual(mod.validate(doc), [], (name, t))
+
+    def test_example_questions_pass(self):
+        for name, (d, v, ex) in pilot_skills().items():
+            mod = load_validator(d, v)
+            qs = re.findall(r"Domanda: «([^»]+)»", (d / "SKILL.md").read_text(encoding="utf-8"))
+            self.assertGreaterEqual(len(qs), 3, name)
+            for q in qs:
+                doc = json.loads(ex.read_text(encoding="utf-8"))
+                doc["questions"] = [{"id": "q1", "text": q, "resolves": "mandato"}]
+                bad = [e for e in mod.validate(doc) if "/questions" in e or "punto interrogativo" in e or "testo reale" in e]
+                self.assertEqual(bad, [], (name, q))
+
+    def test_test_cases_status_line(self):
+        for name, (d, _, _) in pilot_skills().items():
+            tc = (d / "references" / "test-cases.md").read_text(encoding="utf-8")
+            self.assertIn("Stato: non ancora eseguiti con un agente isolato", tc, name)
+
+
+if __name__ == "__main__":
+    unittest.main(verbosity=1)
