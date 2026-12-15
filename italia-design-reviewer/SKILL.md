@@ -57,6 +57,12 @@ Esito, nell'ordine:
 - PARZIALE: resta aperto qualcosa: dati del brief non noti, criteri in conflitto o da confermare, riscontri da confermare, artefatto non incollato, fonti non incollate, domande, rifiuti o temi non coperti.
 - COMPLETO: brief noto (ogni dato DICHIARATO o VERIFICATO, oppure NON_APPLICABILE per dichiarazione dell'utente; `identita_autorizzata` al più `[]` PROPOSTA; un dato non detto è MANCANTE e tiene la scheda PARZIALE), ogni fonte VERIFICATO o NON_APPLICABILE, ogni riscontro eseguito con evidenza, registro prodotto, nessuna domanda né rifiuto. COMPLETO significa registro chiuso con evidenze datate: **non** che l'artefatto vada bene, sia conforme o sia pronto per la pubblicazione.
 
+## Casi decisi
+Decisioni prese dopo la prima prova con un agente isolato (2026-12-15); valgono come le regole sopra.
+- Criteri elencati nel messaggio: `criteri_revisione` DICHIARATO con l'elenco; la fonte `criteri_revisione` resta PROPOSTA (nessun documento incollato) salvo che l'utente dichiari che un documento non c'è («usa solo questi tre»: NON_APPLICABILE).
+- Checklist annunciata e non fornita («te la mando dopo», «i criteri che ti elenco» senza elenco): `criteri_revisione` MANCANTE, fonte PROPOSTA con la nota che cita il messaggio e una domanda che la chiede.
+- Un conflitto su un solo criterio fra due testi mette in CONFLITTO_FONTI il riscontro di quel criterio (PARZIALE); `criteri_revisione` è CONFLITTO_FONTI solo se i testi divergono sull'intero elenco.
+
 ## Rifiuti
 In `refused`, con il nome del tema e mai il contenuto richiesto:
 - punteggio, voto o gravità dei riscontri

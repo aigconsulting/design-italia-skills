@@ -20,7 +20,7 @@ ESSENZIALI = ("mandato", "pubblico")  # in ordine di priorità delle domande (SK
 BRIEF = vc.BRIEF_COMMON + ("contenuto_di_partenza",)
 ELEMENTI = {"titolo", "testo", "microcopy", "etichetta_azione", "messaggio_errore", "glossario", "struttura_contenuto",
             "tono", "altro"}
-ARTEFATTI = {"testo_riscritto", "microcopy", "glossario", "inventario_contenuti", "guida_di_stile", "altro"}
+ARTEFATTI = {"testo_riscritto", "testo_nuovo", "microcopy", "glossario", "inventario_contenuti", "guida_di_stile", "altro"}
 FONTI = {"linee_guida_contenuti", "atto_di_riferimento", "glossario_ente"}
 NORM_RE = re.compile(r"\b(?:art\.?\s*\d|artt\.|articol[oi]\s+\d|d\.\s?lgs|dlgs|decreto\s+(?:legislativo|legge|del)|"
                      r"legge\s+(?:n\.|\d)|l\.\s*n\.|d\.?p\.?r\.|delibera\w*\s+(?:n\.|numero)\s*\d|regolamento\s+(?:n\.|\(ue\)))",

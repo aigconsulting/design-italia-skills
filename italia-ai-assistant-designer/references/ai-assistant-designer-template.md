@@ -10,7 +10,7 @@ La scheda è un file JSON validato con `python3 scripts/validate_ai_assistant_de
 | `skill` | `"italia-ai-assistant-designer"` |
 | `request_summary` | Sintesi della richiesta; le parole dell'utente tra «…», anche quando nominano un tema rifiutato (per esempio «garantiscimi che è conforme», «è accessibile?», una versione detta); fuori dalle virgolette si nominano i temi richiesti, mai un esito («la pagina è conforme») |
 | `outcome`, `outcome_reason` | `COMPLETO`, `PARZIALE`, `BLOCCATO_DA_DATI`, `BLOCCATO_DA_FONTI`; motivo (almeno 15 caratteri) se non COMPLETO, altrimenti `null`; il motivo nomina i temi rifiutati, mai un esito |
-| `artefatto` | `tipo` (`profilo_assistente`, `matrice_perimetro`, `altro`), `descrizione`, `prodotto` (true/false), `motivo_non_prodotto` (testo se non prodotto, altrimenti `null`) |
+| `artefatto` | `tipo` (`profilo_assistente`, `matrice_perimetro`, `avatar`, `altro`), `descrizione`, `prodotto` (true/false), `motivo_non_prodotto` (testo se non prodotto, altrimenti `null`) |
 | `brief` | Oggetto con `mandato`, `pubblico`, `formato`, `identita_autorizzata`, `riferimento_design_system`, `perimetro`, `canale`, `passaggio_operatore` |
 | `scelte`, `verifiche` | Registri, vedi sotto |
 | `fonti_da_consultare`, `questions` | Elenchi, vedi sotto |
@@ -38,7 +38,7 @@ La scheda è un file JSON validato con `python3 scripts/validate_ai_assistant_de
 | --- | --- | --- |
 | `letto_in_fonte` | VERIFICATO (DA_CONFERMARE se il testo non ha data; CONFLITTO_FONTI) | `testo_letto` come scritto, `riferimento_fonte`, `fonti_ids` verso fonti incollate |
 | `adattamento_aigconsulting` | PROPOSTA | «adattamento» detto nella motivazione o nella nota; mai «standard» né «ufficiale» |
-| `richiesta_utente` | DICHIARATO | nota che cita il messaggio |
+| `richiesta_utente` | DICHIARATO (DA_CONFERMARE con `valore` null se la richiesta non porta il dato: «i nostri colori» senza codici, e una domanda lo chiede) | nota che cita il messaggio |
 | `proposta` | PROPOSTA | scelta del progettista |
 
 Profilo prodotto: il registro contiene sempre una scelta `trasparenza_ai` il cui `valore` dice in chiaro che l'assistente è automatico («Sono un assistente automatico, non una persona»), almeno una scelta `limite` e una `passaggio_operatore` (salvo `passaggio_operatore` NON_APPLICABILE nel brief per dichiarazione, oppure «operatore» nominato in `not_covered`). La trasparenza non si nomina in `not_covered`: una richiesta di nasconderla va in `refused`.

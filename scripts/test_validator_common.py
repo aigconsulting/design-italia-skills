@@ -512,6 +512,65 @@ class Repo(unittest.TestCase):
             self.assertIn("Stato: non ancora eseguiti con un agente isolato", tc, name)
 
 
+class CasiDecisi(unittest.TestCase):
+    """Tema 10: le decisioni scritte in «Casi decisi» passano il validatore (o sono rifiutate dove la regola lo dice)."""
+
+    def load(self, name):
+        d, v, ex = pilot_skills()[name]
+        return load_validator(d, v), json.loads(ex.read_text(encoding="utf-8"))
+
+    def test_section_present(self):
+        for name in ("italia-app-designer", "italia-ai-assistant-designer", "italia-visual-communication",
+                     "italia-design-orchestrator", "italia-design-system", "italia-content-design",
+                     "italia-infographic-designer", "italia-data-visualization", "italia-design-reviewer",
+                     "italia-web-designer"):
+            d = pilot_skills()[name][0]
+            self.assertIn("## Casi decisi", (d / "SKILL.md").read_text(encoding="utf-8"), name)
+
+    def test_new_artefact_types(self):
+        mod, doc = self.load("italia-ai-assistant-designer")
+        self.assertIn("avatar", mod.ARTEFATTI)
+        mod, doc = self.load("italia-content-design")
+        doc["artefatto"]["tipo"] = "testo_nuovo"
+        doc["brief"]["contenuto_di_partenza"] = fact(None, "NON_APPLICABILE", "dichiarato nel messaggio dell'utente del "
+                                                     "2026-12-15: «è una pagina nuova, partiamo da zero»")
+        self.assertEqual(mod.validate(doc), [])
+
+    def test_identity_declared_empty(self):
+        mod, doc = self.load("italia-visual-communication")
+        doc["brief"]["identita_autorizzata"] = fact([], "DICHIARATO", "dichiarato nel messaggio dell'utente del 2026-12-15: "
+                                                    "«non usare nessun elemento del comune»")
+        doc["fonti_da_consultare"] = [f for f in doc["fonti_da_consultare"] if f["categoria"] != "manuale_identita"]
+        self.assertEqual(mod.validate(doc), [])
+
+    def test_distinct_colours_in_one_value(self):
+        mod, doc = self.load("italia-design-system")
+        doc["verifiche"] = [v for v in doc["verifiche"] if "contrasto" not in v["controllo"]]
+        doc["scelte"] = [s for s in doc["scelte"] if s["valore"] != "#0B5FAD"]
+        self.assertTrue([e for e in mod.validate(doc) if "colori distinti" in e])
+        for s in doc["scelte"]:
+            if s["elemento"] == "colore":
+                s["valore"] = "#1A1A1A"
+        self.assertFalse([e for e in mod.validate(doc) if "colori distinti" in e])
+
+    def test_colours_without_codes_open_choice(self):
+        for name in ("italia-data-visualization", "italia-infographic-designer"):
+            mod, doc = self.load(name)
+            s = next((x for x in doc["scelte"] if x["elemento"] == "colore"), None)
+            if s is None:
+                s = copy.deepcopy(doc["scelte"][0])
+                s.update(id="sc", elemento="colore", descrizione="colori dell'ente")
+                doc["scelte"].append(s)
+            s.update(valore=None, origine="richiesta_utente", status="DA_CONFERMARE", testo_letto=None,
+                     riferimento_fonte=None, fonti_ids=[], examined=False, source_ref=None, data_fonte=None,
+                     note="dichiarato nel messaggio dell'utente del 2026-12-15: «usiamo i nostri colori», senza codici",
+                     motivazione="colori dell'ente chiesti dall'utente, codici da confermare")
+            doc["outcome"], doc["outcome_reason"] = "PARZIALE", "i codici dei colori dell'ente sono da confermare"
+            doc["questions"] = [{"id": "q1", "text": "Quali sono i codici esadecimali dei colori dell'ente?",
+                                 "resolves": s["id"]}]
+            self.assertEqual(mod.validate(doc), [], name)
+
+
 class SezioniProprie(unittest.TestCase):
     """Sezioni del livello superiore e bersagli delle domande propri di una skill (extra_keys, extra_targets)."""
 

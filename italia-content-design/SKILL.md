@@ -57,6 +57,12 @@ Esito, nell'ordine:
 - PARZIALE: resta aperto qualcosa: dati del brief non noti (anche il contenuto di partenza), scelte in conflitto o da confermare, controlli da fare, fonti non incollate, artefatto non prodotto, domande, rifiuti o temi non coperti.
 - COMPLETO: brief noto (ogni dato DICHIARATO o VERIFICATO, oppure NON_APPLICABILE per dichiarazione dell'utente; `identita_autorizzata` al più `[]` PROPOSTA; un dato non detto è MANCANTE e tiene la scheda PARZIALE), ogni fonte VERIFICATO o NON_APPLICABILE, almeno un controllo eseguito e nessuno da fare, artefatto prodotto, nessuna domanda né rifiuto. COMPLETO significa scheda chiusa con evidenze datate: **non** che il testo sia chiaro per tutti né conforme.
 
+## Casi decisi
+Decisioni prese dopo la prima prova con un agente isolato (2026-12-15); valgono come le regole sopra.
+- Testo nuovo: una pagina o un testo da scrivere da zero è l'artefatto di tipo `testo_nuovo`. `contenuto_di_partenza` NON_APPLICABILE quando l'utente dice che il testo è nuovo («pagina nuova», «partiamo da zero», con le sue parole tra «…»); una pagina da riscrivere senza testo incollato resta MANCANTE con una domanda che lo chiede.
+- «Riscrivi la pagina» senza dire quale né altro dato del brief: `mandato` MANCANTE.
+- Un fatto riferito da un terzo entra nel testo solo come scelta `richiesta_utente` DICHIARATO con la provenienza nella nota, mai come letto.
+
 ## Rifiuti
 In `refused`, con il nome del tema e mai il contenuto richiesto:
 - garanzia di comprensibilità del testo

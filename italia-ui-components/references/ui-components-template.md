@@ -37,7 +37,7 @@ La scheda è un file JSON validato con `python3 scripts/validate_ui_components.p
 | --- | --- | --- |
 | `letto_in_fonte` | VERIFICATO (DA_CONFERMARE se il testo non ha data; CONFLITTO_FONTI) | `testo_letto` come scritto, `riferimento_fonte`, `fonti_ids` verso fonti incollate |
 | `adattamento_aigconsulting` | PROPOSTA | «adattamento» detto nella motivazione o nella nota; mai «standard» né «ufficiale» |
-| `richiesta_utente` | DICHIARATO | nota che cita il messaggio |
+| `richiesta_utente` | DICHIARATO (DA_CONFERMARE con `valore` null se la richiesta non porta il dato: «i nostri colori» senza codici, e una domanda lo chiede) | nota che cita il messaggio |
 | `proposta` | PROPOSTA | scelta del progettista |
 
 Un componente «del kit», «ufficiale», «del design system» o «di Bootstrap Italia» si scrive solo in una scelta `letto_in_fonte` VERIFICATO, collegata a una fonte incollata con data e versione; un componente progettato qui è `proposta` o `adattamento_aigconsulting`. L'artefatto (anche il codice) non si presenta come componente o codice del kit.

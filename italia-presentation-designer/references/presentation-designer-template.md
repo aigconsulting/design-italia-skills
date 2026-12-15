@@ -38,7 +38,7 @@ La scheda è un file JSON validato con `python3 scripts/validate_presentation_de
 | --- | --- | --- |
 | `letto_in_fonte` | VERIFICATO (DA_CONFERMARE se il testo non ha data; CONFLITTO_FONTI) | `testo_letto` come scritto, `riferimento_fonte`, `fonti_ids` verso fonti incollate |
 | `adattamento_aigconsulting` | PROPOSTA | «adattamento» detto nella motivazione o nella nota; mai «standard» né «ufficiale» |
-| `richiesta_utente` | DICHIARATO | nota che cita il messaggio |
+| `richiesta_utente` | DICHIARATO (DA_CONFERMARE con `valore` null se la richiesta non porta il dato: «i nostri colori» senza codici, e una domanda lo chiede) | nota che cita il messaggio |
 | `proposta` | PROPOSTA | scelta del progettista |
 
 Artefatto prodotto: la `descrizione` lo dichiara come adattamento («adattamento AIGConsulting»). Le indicazioni del kit sono scritte per il web: in nessun campo la composizione si presenta come standard, norma o regola per le slide o le presentazioni, né come layout «previsto dal kit» o «dalle linee guida» (è ammesso negarlo: «non uno standard per le slide»).

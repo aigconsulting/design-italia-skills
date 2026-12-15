@@ -34,9 +34,11 @@ def extra(doc, ctx, errs):
         if isinstance(s, dict) and s.get("elemento") == "colore" and isinstance(s.get("valore"), str) \
                 and not HEX_RE.search(s["valore"]):
             errs.append(f"scelta {i}: un colore si scrive come esadecimale (#RRGGBB) per poterne calcolare il contrasto")
-    if len(colori) >= 2 and not any(isinstance(v, dict) and CONTRAST_RE.search(str(v.get("controllo")))
+    # Tema 10: si contano i colori distinti scritti in tutte le scelte «colore» (anche due in uno stesso valore).
+    hexes = {h.upper() for s in colori for h in re.findall(r"#[0-9A-Fa-f]{6}\b", str(s.get("valore") or ""))}
+    if len(hexes) >= 2 and not any(isinstance(v, dict) and CONTRAST_RE.search(str(v.get("controllo")))
                                     for v in doc["verifiche"]):
-        errs.append("verifiche: con due o più colori registrare il calcolo del contrasto delle coppie usate (eseguito con "
+        errs.append("verifiche: con due o più colori distinti registrare il calcolo del contrasto delle coppie usate (eseguito con "
                     "scripts/show_contrast.py o come controllo da fare)")
     for i, v in enumerate(doc["verifiche"], 1):
         if isinstance(v, dict) and v.get("eseguito") is True and "show_contrast" in str(v.get("metodo")) \

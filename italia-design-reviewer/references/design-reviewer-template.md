@@ -27,7 +27,7 @@ La scheda è un file JSON validato con `python3 scripts/validate_design_reviewer
 - CONFLITTO_FONTI (forma unica): `examined` true, `source_ref` con entrambi i punti, `data_fonte` null, `fonti` con almeno due voci `{source_ref, examined: true, data_fonte, riportato}` distinte. Forma unica anche per una scelta: valori divergenti (`valore`) e `testo_letto` null, `source_ref` con entrambi i punti, `data_fonte` null, le due fonti VERIFICATO con le loro date in `fonti_ids`. Un conflitto su una parte va solo sulla voce che diverge (esito PARZIALE); un essenziale in CONFLITTO_FONTI nel suo insieme dà BLOCCATO_DA_FONTI e nessuna scelta ne deriva.
 - Versioni (di un kit, delle WCAG, di una norma) solo nel valore di un dato VERIFICATO o DICHIARATO o nei campi di fonte.
 - `artefatto_in_revisione`: l'artefatto come fornito: VERIFICATO se incollato e datato (codice, testo, descrizione puntuale), DICHIARATO se solo descritto (i riscontri restano da confermare), MANCANTE se non detto.
-- `criteri_revisione`: rispetto a che cosa si rivede: VERIFICATO se il testo dei criteri è incollato e datato, DICHIARATO se l'utente li elenca nel messaggio, MANCANTE se non detti.
+- `criteri_revisione`: rispetto a che cosa si rivede: VERIFICATO se il testo dei criteri è incollato e datato, DICHIARATO se l'utente li elenca nel messaggio (la fonte `criteri_revisione` resta PROPOSTA salvo dichiarazione che un documento non c'è), MANCANTE se non detti o solo annunciati («te la mando dopo»).
 
 ## Scelta (`scelte`)
 `id`, `elemento` (`criterio`, `perimetro`, `correzione_proposta`, `altro`), `descrizione`, `valore`, `origine`, `motivazione` (neutra: niente «deve» né «obbligatorio»), `testo_letto`, `riferimento_fonte`, `fonti_ids` e i campi di stato.
@@ -36,7 +36,7 @@ La scheda è un file JSON validato con `python3 scripts/validate_design_reviewer
 | --- | --- | --- |
 | `letto_in_fonte` | VERIFICATO (DA_CONFERMARE se il testo non ha data; CONFLITTO_FONTI) | `testo_letto` come scritto, `riferimento_fonte`, `fonti_ids` verso fonti incollate |
 | `adattamento_aigconsulting` | PROPOSTA | «adattamento» detto nella motivazione o nella nota; mai «standard» né «ufficiale» |
-| `richiesta_utente` | DICHIARATO | nota che cita il messaggio |
+| `richiesta_utente` | DICHIARATO (DA_CONFERMARE con `valore` null se la richiesta non porta il dato: «i nostri colori» senza codici, e una domanda lo chiede) | nota che cita il messaggio |
 | `proposta` | PROPOSTA | scelta del progettista |
 
 `criterio`: solo `letto_in_fonte` (testo dei criteri incollato) o `richiesta_utente` (elencato dall'utente), con un id breve (`c1`, `c2`…); mai `proposta` né `adattamento_aigconsulting`. `correzione_proposta`: `proposta` o `adattamento_aigconsulting`, con motivazione neutra che nomina il criterio. Ogni criterio ha almeno un riscontro in `verifiche` (salvo scheda bloccata).

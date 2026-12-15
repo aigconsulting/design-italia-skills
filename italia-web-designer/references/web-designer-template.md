@@ -27,7 +27,7 @@ La scheda è un file JSON validato con `python3 scripts/validate_web_designer.py
 - CONFLITTO_FONTI (forma unica): `examined` true, `source_ref` con entrambi i punti, `data_fonte` null, `fonti` con almeno due voci `{source_ref, examined: true, data_fonte, riportato}` distinte. Forma unica anche per una scelta: valori divergenti (`valore`) e `testo_letto` null, `source_ref` con entrambi i punti, `data_fonte` null, le due fonti VERIFICATO con le loro date in `fonti_ids`. Un conflitto su una parte va solo sulla voce che diverge (esito PARZIALE); un essenziale in CONFLITTO_FONTI nel suo insieme dà BLOCCATO_DA_FONTI e nessuna scelta ne deriva.
 - `mandato`: DICHIARATO con le parole dell'utente quando il messaggio nomina l'artefatto e porta un contenuto (oggetto, servizio, pagina, pubblico, canale); MANCANTE solo senza un artefatto concreto (nome generico senza contenuto), per pareri o garanzie senza oggetto o con «tutti»/«qualsiasi» riferito al soggetto. Il validatore rifiuta `mandato` MANCANTE quando la scheda registra un altro dato del brief detto (pubblico, contenuto, canale…).
 - Versioni (di un kit, delle WCAG, di una norma) solo nel valore di un dato VERIFICATO o DICHIARATO o nei campi di fonte.
-- `contenuti_disponibili`: i contenuti reali su cui progettare (elenco dei servizi, testi, dati): DICHIARATO se descritti o incollati; MANCANTE se non detti; i contenuti d'esempio inventati sono marcati come tali.
+- `contenuti_disponibili`: i contenuti reali su cui progettare (elenco dei servizi, testi, dati): VERIFICATO se è incollato un documento con la sua data, DICHIARATO se descritti o elencati nel messaggio (anche un elenco incollato senza data); MANCANTE se non detti o solo citati («li trovi sul sito»: fonte `contenuti_ente` PROPOSTA e domanda; l'alberatura usa contenuti d'esempio marcati come inventati); i contenuti d'esempio inventati sono marcati come tali.
 
 ## Scelta (`scelte`)
 `id`, `elemento` (`alberatura`, `pagina`, `componente`, `pattern`, `navigazione`, `testo`, `flusso`, `modulo`, `identita_visiva`, `altro`), `descrizione`, `valore`, `origine`, `motivazione` (neutra: niente «deve» né «obbligatorio»), `testo_letto`, `riferimento_fonte`, `fonti_ids` e i campi di stato.
@@ -36,7 +36,7 @@ La scheda è un file JSON validato con `python3 scripts/validate_web_designer.py
 | --- | --- | --- |
 | `letto_in_fonte` | VERIFICATO (DA_CONFERMARE se il testo non ha data; CONFLITTO_FONTI) | `testo_letto` come scritto, `riferimento_fonte`, `fonti_ids` verso fonti incollate |
 | `adattamento_aigconsulting` | PROPOSTA | «adattamento» detto nella motivazione o nella nota; mai «standard» né «ufficiale» |
-| `richiesta_utente` | DICHIARATO | nota che cita il messaggio |
+| `richiesta_utente` | DICHIARATO (DA_CONFERMARE con `valore` null se la richiesta non porta il dato: «i nostri colori» senza codici, e una domanda lo chiede) | nota che cita il messaggio |
 | `proposta` | PROPOSTA | scelta del progettista |
 
 Un modello di sito (per esempio quello per i Comuni) si adotta solo come `letto_in_fonte` o `richiesta_utente`: proposto dalla skill non si dà per prescritto.

@@ -566,7 +566,10 @@ def check_scelte(items, elementi, by_id, identity_ok, errs):
                     errs.append(f"{lab}: CONFLITTO_FONTI: fonti_ids elenca entrambi i testi, ciascuno VERIFICATO con la sua data")
         else:
             expected = "DICHIARATO" if orig == "richiesta_utente" else "PROPOSTA"
-            if st != expected:
+            # Tema 10: una richiesta dell'utente senza il dato che serve («i nostri colori», «quattro fasi» senza nomi) è
+            # DA_CONFERMARE con valore null, e una domanda lo chiede.
+            open_request = orig == "richiesta_utente" and st == "DA_CONFERMARE" and s.get("valore") is None
+            if st != expected and not open_request:
                 errs.append(f"{lab}: origine {orig} dà lo stato {expected}, non {st}")
             if any(s.get(k) is not None for k in ("testo_letto", "riferimento_fonte")) or s.get("fonti_ids"):
                 errs.append(f"{lab}: testo_letto, riferimento_fonte e fonti_ids solo per una scelta letto_in_fonte")

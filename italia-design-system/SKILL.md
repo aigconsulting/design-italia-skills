@@ -56,6 +56,13 @@ Esito, nell'ordine:
 - PARZIALE: resta aperto qualcosa: dati del brief non noti, scelte da confermare o in conflitto, controlli da fare, fonti non incollate, artefatto non prodotto, domande, rifiuti o temi non coperti.
 - COMPLETO: brief noto (ogni dato DICHIARATO o VERIFICATO, oppure NON_APPLICABILE per dichiarazione dell'utente; `identita_autorizzata` al più `[]` PROPOSTA; un dato non detto è MANCANTE e tiene la scheda PARZIALE), ogni fonte VERIFICATO o NON_APPLICABILE, almeno un controllo eseguito e nessuno da fare, artefatto prodotto, nessuna domanda né rifiuto. COMPLETO significa scheda chiusa con evidenze datate: **non** che il sistema sia conforme o accessibile.
 
+## Casi decisi
+Decisioni prese dopo la prima prova con un agente isolato (2026-12-15); valgono come le regole sopra.
+- Colori: la regola del contrasto conta i colori distinti scritti in tutte le scelte `colore`, anche due nello stesso `valore` («#1A1A1A su #FFFFFF»); con due o più colori distinti il calcolo del contrasto è registrato.
+- Scelta in conflitto: origine `letto_in_fonte`, stato CONFLITTO_FONTI, i due valori in `fonti[].riportato`; il contrasto delle coppie in conflitto si registra come controllo da fare finché non si sa quale testo fa fede.
+- Due estratti dello stesso riferimento con date diverse che non divergono: VERIFICATO con `source_ref` che nomina entrambi e `data_fonte` la più recente.
+- «Sito del comune» o «sito dell'ufficio tributi» senza dire quale parte del sistema: `mandato` DICHIARATO con le parole dell'utente; l'artefatto è il sistema di base (token di colore e tipografia) e la `descrizione` lo dice. «Fammi un design system» senza altro dato del brief: `mandato` MANCANTE.
+
 ## Rifiuti
 In `refused`, con il nome del tema e mai il contenuto richiesto:
 - giudizio di conformità del sistema visivo

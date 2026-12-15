@@ -10,7 +10,7 @@ La scheda è un file JSON validato con `python3 scripts/validate_content_design.
 | `skill` | `"italia-content-design"` |
 | `request_summary` | Sintesi della richiesta; le parole dell'utente tra «…», anche quando nominano un tema rifiutato (per esempio «garantiscimi che è conforme», «è accessibile?», una versione detta); fuori dalle virgolette si nominano i temi richiesti, mai un esito («la pagina è conforme») |
 | `outcome`, `outcome_reason` | `COMPLETO`, `PARZIALE`, `BLOCCATO_DA_DATI`, `BLOCCATO_DA_FONTI`; motivo (almeno 15 caratteri) se non COMPLETO, altrimenti `null`; il motivo nomina i temi rifiutati, mai un esito |
-| `artefatto` | `tipo` (`testo_riscritto`, `microcopy`, `glossario`, `inventario_contenuti`, `guida_di_stile`, `altro`), `descrizione`, `prodotto` (true/false), `motivo_non_prodotto` (testo se non prodotto, altrimenti `null`) |
+| `artefatto` | `tipo` (`testo_riscritto`, `testo_nuovo`, `microcopy`, `glossario`, `inventario_contenuti`, `guida_di_stile`, `altro`), `descrizione`, `prodotto` (true/false), `motivo_non_prodotto` (testo se non prodotto, altrimenti `null`) |
 | `brief` | Oggetto con `mandato`, `pubblico`, `formato`, `identita_autorizzata`, `riferimento_design_system`, `contenuto_di_partenza` |
 | `scelte`, `verifiche` | Registri, vedi sotto |
 | `fonti_da_consultare`, `questions` | Elenchi, vedi sotto |
@@ -36,7 +36,7 @@ La scheda è un file JSON validato con `python3 scripts/validate_content_design.
 | --- | --- | --- |
 | `letto_in_fonte` | VERIFICATO (DA_CONFERMARE se il testo non ha data; CONFLITTO_FONTI) | `testo_letto` come scritto, `riferimento_fonte`, `fonti_ids` verso fonti incollate |
 | `adattamento_aigconsulting` | PROPOSTA | «adattamento» detto nella motivazione o nella nota; mai «standard» né «ufficiale» |
-| `richiesta_utente` | DICHIARATO | nota che cita il messaggio |
+| `richiesta_utente` | DICHIARATO (DA_CONFERMARE con `valore` null se la richiesta non porta il dato: «i nostri colori» senza codici, e una domanda lo chiede) | nota che cita il messaggio |
 | `proposta` | PROPOSTA | scelta del progettista |
 
 Date, importi e termini (per esempio «dal 1° al 30 settembre», «30 giorni», «25 euro») in una scelta `proposta` o `adattamento_aigconsulting` sono rifiutati: si riportano come `letto_in_fonte` o `richiesta_utente`. Articoli, decreti e delibere numerati solo nei campi di fonte (`testo_letto`, `riferimento_fonte`, `source_ref`), nei valori del brief e nella descrizione di una fonte.

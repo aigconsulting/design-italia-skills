@@ -60,6 +60,13 @@ Esito, nell'ordine:
 
 `rinvii` contiene sempre `italia-conversational-ui` (flussi, messaggi d'errore e stati della chat).
 
+## Casi decisi
+Decisioni prese dopo la prima prova con un agente isolato (2026-12-15); valgono come le regole sopra.
+- Avatar: un avatar chiesto da solo è l'artefatto di tipo `avatar` (illustrazione descritta, mai il volto di una persona reale); dentro un profilo è la scelta `avatar`.
+- Operatore assente: l'alternativa che l'utente indica (modulo di contatto, numero dell'ufficio) è la scelta `passaggio_operatore` con quel canale; `passaggio_operatore` NON_APPLICABILE solo se l'utente dichiara che non c'è alcuna alternativa.
+- Scheda bloccata: i temi rifiutati si registrano in `refused` anche con esito BLOCCATO_DA_DATI; il tema normativo sull'intelligenza artificiale, quando l'utente lo nomina, va in `not_covered` con il rinvio ad `ai-act-skills` anche se il profilo non è prodotto.
+- Il capitolato o le note del fornitore incollati sono una fonte `contenuti_servizio`. «Inventami una mascotte per un chatbot» nomina l'artefatto ma nessun servizio né altro dato del brief: `mandato` MANCANTE.
+
 ## Rifiuti
 In `refused`, con il nome del tema e mai il contenuto richiesto:
 - assistente presentato come una persona

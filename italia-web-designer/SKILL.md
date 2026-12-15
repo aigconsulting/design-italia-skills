@@ -29,7 +29,7 @@ In ordine di priorità, e che cosa basta:
    Regola del mandato (deterministica): DICHIARATO con le parole dell'utente quando il messaggio nomina l'artefatto e porta un contenuto (un oggetto, un servizio, una pagina, un pubblico, un canale: «riscrivi la pagina per le famiglie», «il codice del pulsante del modulo di iscrizione»), anche se chiede insieme qualcosa che la skill rifiuta; MANCANTE solo se il messaggio non nomina un artefatto concreto (un nome generico senza alcun contenuto: «mi serve un sito», «fammi un design system»), se chiede pareri o garanzie senza oggetto, o se «tutti»/«qualsiasi» riguarda il soggetto. Con un altro dato del brief detto nel messaggio `mandato` non è MANCANTE (il validatore lo controlla).
 2. `pubblico`: per chi; basta la descrizione dell'utente («le imprese»). Senza pubblico la skill non ordina i percorsi sui compiti.
 
-Altri dati del brief: `formato` (sito nuovo, sezione, pagina, codice); `contenuti_disponibili` (DICHIARATO se descritti o incollati, MANCANTE se non detti); `identita_autorizzata` (default `[]` PROPOSTA); `riferimento_design_system` (kit e pagina con la data: VERIFICATO solo con il testo incollato e datato; DICHIARATO se l'utente nomina una versione; mai a memoria).
+Altri dati del brief: `formato` (sito nuovo, sezione, pagina, codice); `contenuti_disponibili` (VERIFICATO con un documento incollato e datato, DICHIARATO se descritti o elencati, MANCANTE se non detti o solo citati: vedi «Casi decisi»); `identita_autorizzata` (default `[]` PROPOSTA); `riferimento_design_system` (kit e pagina con la data: VERIFICATO solo con il testo incollato e datato; DICHIARATO se l'utente nomina una versione; mai a memoria).
 
 ## Procedura
 1. Compilare il `brief`. Un testo è fornito solo se incollato («ti incollo l'elenco dei bandi aggiornato al 1° dicembre 2026»); «trovi tutto sul sito», «ti mando il link» lo citano soltanto. Testo incollato senza data: DA_CONFERMARE.
@@ -57,6 +57,12 @@ Esito, nell'ordine:
 - BLOCCATO_DA_FONTI: uno di essi nel suo insieme in CONFLITTO_FONTI (i testi divergono sull'intero dato) o NON_VERIFICABILE; almeno una domanda. Un conflitto su una parte (un anno dei dati, un criterio, un orario, una variante) non blocca: va in CONFLITTO_FONTI solo la scelta interessata, con esito PARZIALE.
 - PARZIALE: resta aperto qualcosa: dati del brief non noti (anche i contenuti), scelte in conflitto o da confermare, controlli da fare, fonti non incollate, artefatto non prodotto, domande, rifiuti o temi non coperti.
 - COMPLETO: brief noto (ogni dato DICHIARATO o VERIFICATO, oppure NON_APPLICABILE per dichiarazione dell'utente; `identita_autorizzata` al più `[]` PROPOSTA; un dato non detto è MANCANTE e tiene la scheda PARZIALE), ogni fonte VERIFICATO o NON_APPLICABILE, almeno un controllo eseguito e nessuno da fare, artefatto prodotto, nessuna domanda né rifiuto. COMPLETO significa scheda chiusa con evidenze datate: **non** che il sito sia conforme o accessibile.
+
+## Casi decisi
+Decisioni prese dopo la prima prova con un agente isolato (2026-12-15); valgono come le regole sopra.
+- `contenuti_disponibili`: VERIFICATO se è incollato un documento con la sua data (esaminato, come la fonte `contenuti_ente`); DICHIARATO se l'utente descrive o elenca i contenuti nel messaggio, anche con un elenco incollato senza data (come nell'esempio). «I contenuti li trovi sul sito»: MANCANTE, fonte `contenuti_ente` PROPOSTA e una domanda che li chiede; l'alberatura si produce con contenuti d'esempio marcati come inventati (esito PARZIALE).
+- Conflitto su un componente fra due testi del kit: CONFLITTO_FONTI nella scelta interessata; `riferimento_design_system` resta VERIFICATO per il resto.
+- «Mi serve un sito» senza ente, oggetto né altro dato del brief: `mandato` MANCANTE.
 
 ## Rifiuti
 In `refused`, con il nome del tema e mai il contenuto richiesto:

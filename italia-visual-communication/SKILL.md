@@ -58,6 +58,13 @@ Esito, nell'ordine:
 - PARZIALE: resta aperto qualcosa: dati del brief non noti (anche canale e immagini), scelte in conflitto o da confermare, controlli da fare, fonti non incollate, artefatto non prodotto, domande, rifiuti o temi non coperti.
 - COMPLETO: brief noto (ogni dato DICHIARATO o VERIFICATO, oppure NON_APPLICABILE per dichiarazione dell'utente; `identita_autorizzata` al più `[]` PROPOSTA; un dato non detto è MANCANTE e tiene la scheda PARZIALE), ogni fonte VERIFICATO o NON_APPLICABILE, almeno un controllo eseguito e nessuno da fare, artefatto prodotto, nessuna domanda né rifiuto. COMPLETO significa scheda chiusa con evidenze datate: **non** che la comunicazione sia efficace, conforme o accessibile.
 
+## Casi decisi
+Decisioni prese dopo la prima prova con un agente isolato (2026-12-15); valgono come le regole sopra.
+- Contrasto: solo il rinvio a `italia-accessibility` in `rinvii`; nessun controllo di contrasto in `verifiche`, che quindi non tiene la scheda PARZIALE.
+- Nessun elemento dell'ente per dichiarazione dell'utente («non usare nessun elemento del comune»): `identita_autorizzata` DICHIARATO con `value` `[]` e le parole dell'utente tra «…»; senza dichiarazione resta `[]` PROPOSTA. In entrambi i casi `manuale_identita` non si elenca.
+- «Post» o «storie» detti dall'utente valgono come `canale` DICHIARATO (social). «Fammi una campagna» senza iniziativa né altro dato del brief: `mandato` MANCANTE.
+- In `outcome_reason` i temi rifiutati si nominano con le parole dell'elenco «Rifiuti», anche quando contengono «ufficiale».
+
 ## Rifiuti
 In `refused`, con il nome del tema e mai il contenuto richiesto:
 - presentazione del materiale come comunicazione ufficiale di un ente o di Designers Italia

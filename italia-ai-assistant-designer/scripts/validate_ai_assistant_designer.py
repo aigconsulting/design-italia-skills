@@ -26,7 +26,7 @@ ESSENZIALI = ("mandato", "pubblico")  # in ordine di priorità delle domande (SK
 BRIEF = vc.BRIEF_COMMON + ("perimetro", "canale", "passaggio_operatore")
 ELEMENTI = {"nome", "ruolo", "tono", "personalita", "perimetro", "limite", "passaggio_operatore", "trasparenza_ai",
             "messaggio", "avatar", "identita_visiva", "altro"}
-ARTEFATTI = {"profilo_assistente", "matrice_perimetro", "altro"}
+ARTEFATTI = {"profilo_assistente", "matrice_perimetro", "avatar", "altro"}  # avatar: Tema 10
 FONTI = {"kit_design_italia", "contenuti_servizio"}
 AUTOMATIC_RE = re.compile(r"\bassistente\s+(?:virtuale\s+)?automatic\w*|\bsistema\s+automatic\w*|\bprogramma\s+automatic\w*|"
                           r"\bnon\s+(?:sono|è)\s+una\s+persona|\bintelligenza\s+artificiale|\brisposte\s+automatic\w+", re.I)

@@ -37,7 +37,7 @@ La scheda è un file JSON validato con `python3 scripts/validate_app_designer.py
 | --- | --- | --- |
 | `letto_in_fonte` | VERIFICATO (DA_CONFERMARE se il testo non ha data; CONFLITTO_FONTI) | `testo_letto` come scritto, `riferimento_fonte`, `fonti_ids` verso fonti incollate |
 | `adattamento_aigconsulting` | PROPOSTA | «adattamento» detto nella motivazione o nella nota; mai «standard» né «ufficiale» |
-| `richiesta_utente` | DICHIARATO | nota che cita il messaggio |
+| `richiesta_utente` | DICHIARATO (DA_CONFERMARE con `valore` null se la richiesta non porta il dato: «i nostri colori» senza codici, e una domanda lo chiede) | nota che cita il messaggio |
 | `proposta` | PROPOSTA | scelta del progettista |
 
 Artefatto di flusso prodotto (`flussi`, `mappa_schermate`, `wireframe`, `specifica_stati`, `prototipo`): il registro contiene almeno una scelta `stato_vuoto`, una `stato_caricamento` e una `stato_errore` (con il percorso di recupero), oppure lo stato non trattato è nominato in `not_covered` («stato vuoto», «caricamento», «errore»).

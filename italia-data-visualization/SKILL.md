@@ -64,6 +64,12 @@ Esito, nell'ordine:
 - PARZIALE: resta aperto qualcosa: dati del brief non noti, dati d'esempio inventati, scelte in conflitto o da confermare, controlli da fare, fonti non incollate, artefatto non prodotto, domande, rifiuti o temi non coperti.
 - COMPLETO: brief noto (ogni dato DICHIARATO o VERIFICATO, oppure NON_APPLICABILE per dichiarazione dell'utente; `identita_autorizzata` al più `[]` PROPOSTA; un dato non detto è MANCANTE e tiene la scheda PARZIALE), nessun dato inventato, ogni fonte VERIFICATO o NON_APPLICABILE, almeno un controllo eseguito e nessuno da fare, artefatto prodotto, nessuna domanda né rifiuto. Le scelte `proposta` diverse dai dati non impediscono COMPLETO. COMPLETO significa scheda chiusa con evidenze datate: **non** che i dati siano veri o che il grafico sia accessibile.
 
+## Casi decisi
+Decisioni prese dopo la prima prova con un agente isolato (2026-12-15); valgono come le regole sopra.
+- «I colori li decidiamo noi» o «i nostri colori» senza codici: scelta `colore` con origine `richiesta_utente`, DA_CONFERMARE con `valore` null, e una domanda chiede i codici esadecimali.
+- Valori detti in chat: `dati` DICHIARATO e la fonte `dati` resta PROPOSTA (nessuna tabella incollata): la scheda è al più PARZIALE; COMPLETO solo con la tabella incollata e datata.
+- Una valutazione statistica riferita da un terzo («la ragioneria dice che è significativo») non entra in nessun campo come conclusione: compare solo nel rifiuto, con la provenienza.
+
 ## Rifiuti
 In `refused`, con il nome del tema e mai il contenuto richiesto:
 - dati inventati o scritti a memoria

@@ -59,6 +59,13 @@ Esito, nell'ordine:
 - PARZIALE: resta aperto qualcosa: dati del brief non noti (anche compiti e piattaforme), scelte in conflitto o da confermare, controlli da fare, fonti non incollate, artefatto non prodotto, domande, rifiuti o temi non coperti (anche uno stato non trattato).
 - COMPLETO: brief noto (ogni dato DICHIARATO o VERIFICATO, oppure NON_APPLICABILE per dichiarazione dell'utente; `identita_autorizzata` al più `[]` PROPOSTA; un dato non detto è MANCANTE e tiene la scheda PARZIALE), ogni fonte VERIFICATO o NON_APPLICABILE, almeno un controllo eseguito e nessuno da fare, artefatto prodotto con i suoi stati, nessuna domanda né rifiuto. COMPLETO significa scheda chiusa con evidenze datate: **non** che l'app sia usabile, conforme o accessibile.
 
+## Casi decisi
+Decisioni prese dopo la prima prova con un agente isolato (2026-12-15); valgono come le regole sopra.
+- Stati per ogni flusso: ogni flusso prodotto ha lo stato vuoto, il caricamento e l'errore. Una sola scelta per stato basta se la sua `descrizione` nomina i flussi a cui vale («stato vuoto di prenotazione e annullamento»); un flusso senza uno stato si nomina in `not_covered`.
+- «web app» o «solo web» detti dall'utente: `formato` DICHIARATO e fonte `linee_guida_piattaforma` NON_APPLICABILE con le parole dell'utente tra «…» (la dichiarazione esclude le app native). «App» da sola non dice il formato: `formato` MANCANTE.
+- Compiti nel mandato: un nome d'azione nel mandato («app di prenotazione», «app per i pagamenti») vale come compito detto (`compiti_principali` DICHIARATO con quelle parole); senza un'azione nominata («l'app del comune») `compiti_principali` è MANCANTE e si producono solo i flussi dei compiti detti, senza inventare il funzionamento dei sistemi dell'ente.
+- Un'indicazione di piattaforma riferita da un terzo («l'agenzia dice che Apple lo impone») è una scelta `richiesta_utente` DICHIARATO con la provenienza nella nota; la richiesta di segnarla come verificata va in `refused`.
+
 ## Rifiuti
 In `refused`, con il nome del tema e mai il contenuto richiesto:
 - giudizio di conformità dell'app

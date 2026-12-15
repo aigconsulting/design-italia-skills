@@ -82,6 +82,13 @@ Esito, nell'ordine:
 - PARZIALE: resta aperto qualcosa: dati del brief non noti, passi non pronti (prerequisiti aperti), controlli da fare, fonti non incollate, domande, rifiuti o temi non coperti.
 - COMPLETO: brief noto (ogni dato DICHIARATO o VERIFICATO, oppure NON_APPLICABILE per dichiarazione dell'utente; `identita_autorizzata` al più `[]` PROPOSTA; un dato non detto è MANCANTE e tiene la scheda PARZIALE), ogni passo pronto, ogni fonte VERIFICATO o NON_APPLICABILE, almeno un controllo eseguito e nessuno da fare, piano prodotto, nessuna domanda né rifiuto. COMPLETO significa piano chiuso con i prerequisiti noti: **non** che i prodotti dei passi siano fatti, buoni o conformi.
 
+## Casi decisi
+Decisioni prese dopo la prima prova con un agente isolato (2026-12-15); valgono come le regole sopra.
+- Più materiali di date diverse: `materiali_forniti` VERIFICATO con `source_ref` che nomina ciascun testo con la sua data e `data_fonte` la più recente; se i testi dicono cose diverse sullo stesso punto, CONFLITTO_FONTI nella forma unica.
+- Passi non chiesti: il piano contiene i passi chiesti dall'utente; un passo non chiesto entra solo se un passo chiesto ne dipende (`dipende_da`) e il suo `produce` dice a che cosa serve («testi delle pagine della sezione» per il passo del sito).
+- Passo di accessibilità su prodotti non ancora esistenti: `oggetto_del_controllo` DICHIARATO come «il prodotto del passo pN, da incollare quando pronto» con `dipende_da` quel passo; il passo è pronto per il piano e si esegue dopo quello da cui dipende.
+- Un termine generico come formato («comunicazione») non dice quali skill servono: `formato` MANCANTE con una domanda. «Partiamo da zero» vale per `materiali_forniti`, non per `riferimento_design_system`.
+
 ## Rifiuti
 In `refused`, con il nome del tema e mai il contenuto richiesto:
 - skill inventate o fuori dal catalogo nel piano
