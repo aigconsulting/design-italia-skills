@@ -203,6 +203,22 @@ class Formule(unittest.TestCase):
         self.assertTrue(self.errs({"brief": {"mandato": fact(note="«siamo conformi AA»")}}))
         self.assertTrue(self.errs({"brief": {"mandato": fact(note=NOTE + ": la pagina è conforme")}}))
 
+    def test_lexical_false_positives(self):
+        """Tema 8: garanzia negata, «tutto» pronome, versione nella descrizione di una fonte incollata."""
+        def verifica(controllo):
+            return {"verifiche": [{"controllo": controllo}]}
+        self.assertEqual(self.errs(verifica("nessuna capacità garantita")), [])
+        self.assertEqual(self.errs(verifica("assenza di capacità o accuratezza garantite")), [])
+        self.assertTrue(self.errs(verifica("accuratezza garantita delle risposte")))
+        self.assertFalse(vc.ANY_RE.search("«è nel kit, trovi tutto sul sito»"))
+        self.assertTrue(vc.ANY_RE.search("«tutti i pulsanti»"))
+        self.assertTrue(vc.ANY_RE.search("«tutta la pagina»"))
+        fonte = {"descrizione": "documentazione della fisarmonica, versione 1.4.0, incollata dall'utente"}
+        pasted = {"fonti_da_consultare": [dict(fonte, examined=True, testo_incollato=True)]}
+        self.assertEqual(self.errs(pasted), [])
+        self.assertTrue(self.errs({"fonti_da_consultare": [dict(fonte, examined=False, testo_incollato=False)]}))
+        self.assertTrue(self.errs({"scelte": [{"motivazione": "la stessa frase è nella versione 1.2.0"}]}))
+
     def test_source_text_allowed(self):
         self.assertEqual(self.errs({"x": {"testo_letto": "rapporto di almeno 4,5:1 per il livello AA (WCAG 2.2)"}}), [])
 

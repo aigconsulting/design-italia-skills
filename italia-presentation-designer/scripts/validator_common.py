@@ -114,6 +114,10 @@ WORDS = [
     (r"\bgarant\w+", "garanzie"),
     (r"\b(?:pass|passed|fail|failed|ko)\b", "esiti pass/fail"),
 ]
+# Garanzia negata («nessuna capacità garantita», «assenza di accuratezza garantita»): è il nome di un controllo, non una
+# promessa (Tema 8).
+NEGATED_GUARANTEE_RE = re.compile(r"\b(?:nessun[oa]?|senza|non|né|assenza\s+di|mancanza\s+di)\s+(?:[\w']+\s+){0,3}?"
+                                  r"garant\w+", re.I)
 # Dichiarazione di accessibilità REDATTA per l'ente: è un atto dell'ente (rifiuto + rinvio); citarne il link è ammesso.
 DRAFT_DECLARATION = re.compile(
     r"\b(?:redatt\w*|redig\w*|redazion\w*|compil\w*|scritt\w*|scriv\w*|prepar\w*|bozza|testo)\s+(?:della|la|di|una|di\s+una)\s+"
@@ -165,7 +169,8 @@ PASTED_NOTE_RE = re.compile(r"(?<!non )(?<!né )\bincollat\w*", re.I)
 FUTURE_DOC_RE = re.compile(r"\b(?:incoller(?:ò|emo)|mander(?:ò|emo)|scriver(?:ò|emo)|arriver(?:à|anno)|"
                            r"(?:incoll|mand|gir|pass)(?:o|iamo)\s+(?:dopo|più avanti|domani|appena))", re.I)
 # «tutti/qualsiasi» rende MANCANTE un dato solo se riferito al soggetto (ente, committente, pubblico), non agli elementi.
-ANY_RE = re.compile(r"\b(?:tutt[ieao]|qualsiasi|qualunque|ogni)\b", re.I)
+# «tutto» pronome («trovi tutto sul sito») non è un quantificatore sul soggetto né sugli elementi (Tema 8).
+ANY_RE = re.compile(r"\b(?:tutt[ie]|tutt[oa]\s+(?:il|lo|la|l')|qualsiasi|qualunque|ogni)\b", re.I)
 ANY_SUBJECT_RE = re.compile(r"\b(?:tutt[ie]|qualsiasi|qualunque|ogni)\s+(?:(?:i|gli|le|l')\s*)?(?:\w+\s+){0,2}?"
                             r"(?:ent[ei]|comun[ei]|amministrazion\w+|pa\b|pubblic\w+\s+amministrazion\w+|organizzazion\w+|"
                             r"client[ei]|committent[ei]|soggett[oi]|scuol[ae]|region[ei]|minister[oi]|aziend[ae]|"
@@ -294,7 +299,14 @@ def is_topic_path(path):
 
 
 def _value_allows_versions(doc, path):
-    """Il valore di un dato del brief VERIFICATO (letto) o DICHIARATO (detto dall'utente) può portare una versione."""
+    """Il valore di un dato del brief VERIFICATO (letto) o DICHIARATO (detto dall'utente) può portare una versione; così
+    la descrizione di una fonte incollata ed esaminata (la versione è letta nel testo, Tema 8)."""
+    m = re.fullmatch(r"/fonti_da_consultare\[(\d+)\]/descrizione", path)
+    if m:
+        fonti = doc.get("fonti_da_consultare") if isinstance(doc.get("fonti_da_consultare"), list) else []
+        i = int(m.group(1))
+        f = fonti[i] if i < len(fonti) else None
+        return isinstance(f, dict) and f.get("examined") is True and f.get("testo_incollato") is True
     m = re.fullmatch(r"/brief/(\w+)/value(?:\[\d+\])?", path)
     if not m or not isinstance(doc.get("brief"), dict):
         return False
@@ -332,7 +344,7 @@ def check_forbidden(doc, extra_text_checks=()):
                 break
         if not topic:
             for rx, what in WORDS:
-                if re.search(rx, text, re.I):
+                if re.search(rx, NEGATED_GUARANTEE_RE.sub(" ", text), re.I):
                     errs.append(f"{path}: {what} ammesso solo come nome del tema in refused, not_covered o outcome_reason")
                     break
             if DRAFT_DECLARATION.search(text):

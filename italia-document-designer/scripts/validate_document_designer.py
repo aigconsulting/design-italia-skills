@@ -48,7 +48,8 @@ def text_check(path, text):
     if EDITORIAL_STANDARD_RE.search(vc.NEGATED_RULE_RE.sub(" ", text)):
         return ("indicazioni del kit per il web presentate come standard per i documenti: l'impaginazione è un adattamento "
                 "editoriale dichiarato (adattamento_aigconsulting) o letta in un testo incollato dell'ente")
-    if not re.match(r"/verifiche\[\d+\]/", path) and RENDER_CLAIM_RE.search(text):
+    # Una domanda che chiede l'output di un controllo altrui non dà la resa per controllata (Tema 8).
+    if not re.match(r"/(?:verifiche\[\d+\]|questions\[\d+\]/text)", path) and RENDER_CLAIM_RE.search(text):
         return ("resa del documento data per controllata: si registra in verifiche, eseguita solo su un file prodotto qui o "
                 "con l'output incollato")
     return None
