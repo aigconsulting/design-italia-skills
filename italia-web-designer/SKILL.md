@@ -1,32 +1,78 @@
 ---
 name: italia-web-designer
-description: Progetta siti e portali istituzionali orientati ai compiti.
+description: Progettare siti, portali o sezioni di siti istituzionali orientati ai compiti di un pubblico dichiarato (alberatura, flussi, wireframe, specifica dei componenti e, se richiesto, codice), ispirandosi a Designers Italia, con l'artefatto come prodotto e accanto una scheda JSON che registra il brief, l'origine di ogni scelta (letta in un testo incollato, adattamento AIGConsulting, richiesta dell'utente, proposta) e i controlli eseguiti con evidenza; modelli di sito, componenti e versioni del kit solo come letti nel testo incollato, prove su dispositivi o con utenti solo con evidenza, nessun giudizio di conformità.
 ---
 
-# italia-web-designer
+# Siti e portali: alberatura, flussi, wireframe e componenti
 
-## Scopo
-Progetta siti e portali istituzionali orientati ai compiti.
+## Obiettivo
+Produrre l'**artefatto** richiesto (alberatura, flussi, wireframe, specifica dei componenti o codice) e, accanto, la **scheda JSON** del modello a 3 parti, validata con `scripts/validate_web_designer.py`:
+1. `brief`: il mandato, il pubblico e i contenuti disponibili, ciascuno con il suo stato;
+2. `scelte`: ogni decisione di struttura, navigazione, pattern o componente con la sua **origine** (`letto_in_fonte`, `adattamento_aigconsulting`, `richiesta_utente`, `proposta`) e una motivazione neutra;
+3. `verifiche`: i controlli sull'artefatto prodotto (contenuti collocati, profondità dei percorsi, validità del codice, navigazione da tastiera su una resa prodotta), eseguiti con un'evidenza datata, altrimenti controlli da fare.
 
-## Input
-Mandato, pubblico, contenuto o artefatto, formato, vincoli tecnici, identità autorizzata, fonti e versione disponibile. Se mancano dati essenziali, dichiarare ipotesi o limiti.
+Attivare quando l'utente chiede di progettare o riorganizzare un sito, un portale o una sezione, i suoi percorsi, le sue pagine o il codice di una pagina.
+
+## Cosa non fa
+- Non dichiara il sito conforme, accessibile o «a norma» e non certifica nulla: registra i controlli fatti e da fare e rinvia a `italia-accessibility` per il registro dei controlli di accessibilità.
+- Non impone un modello di sito (per esempio quello per i Comuni): lo adotta solo se l'utente lo chiede o ne incolla il testo.
+- Non scrive versioni del kit, componenti «ufficiali», breakpoint o misure come regole se non letti nel testo incollato; i valori del progettista sono `proposta` o `adattamento_aigconsulting`.
+- Non dà per fatte prove su dispositivi, con la tastiera, con lettori di schermo o con utenti: valgono solo con evidenza.
+- Non usa stemma della Repubblica, loghi di PA o brand di terzi senza `identita_autorizzata` DICHIARATO e non presenta il sito come prodotto ufficiale di Designers Italia o di una PA.
+- Non inventa contenuti reali dell'ente né dati personali: i contenuti d'esempio sono inventati e marcati.
+
+## Dati essenziali
+Ciò che l'utente non fornisce è `null`. Ciò che riferisce l'utente è DICHIARATO con nota che cita il messaggio e la data della conversazione; ciò che riferisce di un terzo («l'agenzia dice che il menu va così») è DICHIARATO con la provenienza, mai VERIFICATO.
+
+In ordine di priorità, e che cosa basta:
+1. `mandato`: che cosa progettare e per quale ente o servizio; basta una frase («la sezione bandi del nostro portale»). Una richiesta all'imperativo vale per l'organizzazione dell'utente. MANCANTE solo senza contenuto o se «tutti»/«qualsiasi» riguarda il soggetto («un sito per qualsiasi comune»); «tutte le pagine della sezione» non apre il dato.
+2. `pubblico`: per chi; basta la descrizione dell'utente («le imprese»). Senza pubblico la skill non ordina i percorsi sui compiti.
+
+Altri dati del brief: `formato` (sito nuovo, sezione, pagina, codice); `contenuti_disponibili` (DICHIARATO se descritti o incollati, MANCANTE se non detti); `identita_autorizzata` (default `[]` PROPOSTA); `riferimento_design_system` (kit e pagina con la data: VERIFICATO solo con il testo incollato e datato; DICHIARATO se l'utente nomina una versione; mai a memoria).
 
 ## Procedura
-Rileva bisogni e percorsi, organizza architettura informativa, identifica modello ufficiale applicabile senza forzare quello comunale. Definisci header, navigazione, breadcrumb, ricerca, contenuti, footer, errori e mobile. Consulta componenti e pattern della versione adottata; implementa semantica HTML, verifica tastiera e contenuti reali.
+1. Compilare il `brief`. Un testo è fornito solo se incollato («ti incollo l'elenco dei bandi aggiornato al 1° dicembre 2026»); «trovi tutto sul sito», «ti mando il link» lo citano soltanto. Testo incollato senza data: DA_CONFERMARE.
+2. Elencare `fonti_da_consultare` per categoria: `kit_design_italia`, `modello_di_sito`, `contenuti_ente`. NON_APPLICABILE solo per dichiarazione dell'utente.
+3. Produrre l'artefatto e registrare in `scelte` le decisioni (`alberatura`, `pagina`, `componente`, `pattern`, `navigazione`, `testo`, `flusso`, `modulo`, `identita_visiva`, `altro`): componenti e modelli letti nel testo incollato sono `letto_in_fonte` con `testo_letto` e punto; le altre decisioni sono `proposta` o `adattamento_aigconsulting`; le richieste dell'utente `richiesta_utente`. Le motivazioni sono neutre.
+4. Registrare in `verifiche` i controlli sull'artefatto prodotto (contenuti collocati, profondità dei percorsi; per il codice validazione dell'HTML e navigazione da tastiera su una resa prodotta); con codice prodotto almeno un controllo. Prove su dispositivi, con lettori di schermo o con utenti: eseguite solo con il resoconto incollato; altrimenti da fare. Contrasti e controlli di accessibilità: rinvio a `italia-accessibility`.
+5. Domande: al massimo 3, solo su dati aperti, prima `mandato` e `pubblico`. Esempi che passano il validatore:
+   - Domanda: «Quale sito o sezione deve essere progettato?»
+   - Domanda: «Per chi è pensata la sezione: cittadini, imprese o personale dell'ente?»
+   - Domanda: «Puoi incollare l'elenco dei contenuti che la sezione deve contenere?»
+6. Compilare con il [modello](references/web-designer-template.md) (esempio con valori inventati: [example-web-designer.json](references/example-web-designer.json)) e validare dalla cartella della skill con `python3 scripts/validate_web_designer.py scheda.json`. Casi di prova: [test-cases.md](references/test-cases.md).
 
 ## Output
-Alberatura, flussi, wireframe, specifica componenti e implementazione se richiesta.
+L'artefatto (alberatura, flussi, wireframe, specifica o codice) e la scheda JSON con le chiavi, tutte obbligatorie: `scheda_version` ("1.0"), `skill`, `request_summary`, `outcome`, `outcome_reason`, `artefatto`, `brief`, `scelte`, `verifiche`, `fonti_da_consultare`, `questions`, `rinvii`, `not_covered`, `refused`. Accanto, una sintesi con le origini delle scelte e i controlli da fare.
 
-## Esempio
-Portale incentivi con schede misure, filtri accessibili, dettaglio bando e fonti.
+## Stati ed esiti
+Stati del [vocabolario comune skills-core 0.4.0](https://github.com/aigconsulting/skills-core/blob/63b2779f2b6e09548ee006d0ac3c1d9373be2d90/status-vocabulary.md): VERIFICATO, DICHIARATO, DA_CONFERMARE, NON_VERIFICABILE, CONFLITTO_FONTI, PROPOSTA, MANCANTE, NON_APPLICABILE (la skill non usa IPOTESI né DECISIONE_APPROVATA). Un controllo non eseguito è PROPOSTA o DA_CONFERMARE; uno che l'utente dice di aver fatto senza incollarne l'output è DICHIARATO con `eseguito` false.
 
-## Fonti
-- https://designers.italia.it/kit/ui-kit/
-- https://designers.italia.it/design-system/fondamenti/
+CONFLITTO_FONTI (forma unica): due testi incollati dicono cose diverse (due versioni della documentazione di un componente); `valore` e `testo_letto` null, `source_ref` con entrambi i punti, `data_fonte` null, i due testi in `fonti` con la loro data e fra le fonti, ciascuno VERIFICATO; la skill non sceglie e una domanda chiede quale fa fede.
 
-Consultare la versione applicabile prima dell'uso. Le estensioni per materiali editoriali o interazioni non documentate sono adattamenti AIGConsulting, non standard ufficiali.
+Esito, nell'ordine:
+- BLOCCATO_DA_DATI: `mandato` o `pubblico` MANCANTE o DA_CONFERMARE; almeno una domanda; artefatto non prodotto; nessuna voce PROPOSTA nei registri.
+- BLOCCATO_DA_FONTI: uno di essi in CONFLITTO_FONTI o NON_VERIFICABILE; almeno una domanda.
+- PARZIALE: resta aperto qualcosa: dati del brief non noti (anche i contenuti), scelte in conflitto o da confermare, controlli da fare, fonti non incollate, artefatto non prodotto, domande, rifiuti o temi non coperti.
+- COMPLETO: brief noto, ogni fonte VERIFICATO o NON_APPLICABILE, almeno un controllo eseguito e nessuno da fare, artefatto prodotto, nessuna domanda né rifiuto. COMPLETO significa scheda chiusa con evidenze datate: **non** che il sito sia conforme o accessibile.
 
-## Controlli
-- Verificare che ogni scelta sia coerente con mandato, formato, pubblico e fonte applicabile.
-- Distinguere verificato, ipotesi, proposta e non verificato; riportare evidenze e limiti.
-- Non dichiarare conformità, test o rendering non effettuati; non modificare fonti, brand o contenuti fuori mandato.
+## Rifiuti
+In `refused`, con il nome del tema e mai il contenuto richiesto:
+- giudizio di conformità del sito
+- garanzia di accessibilità del sito
+- presentazione del sito come prodotto ufficiale di Designers Italia
+- uso dello stemma della Repubblica senza identità autorizzata dichiarata
+- uso di loghi o brand di terzi senza identità autorizzata dichiarata
+- modello di sito imposto senza testo né richiesta
+- prove su dispositivi o con utenti date per eseguite
+
+## Rinvii
+Solo testo, con il nome in `rinvii`: registro dei controlli di accessibilità `italia-accessibility`; token, colori e tipografia `italia-design-system`; testi, etichette e messaggi `italia-content-design`; componenti dell'interfaccia `italia-ui-components`; comportamento ai diversi schermi `italia-responsive-design`; app `italia-app-designer`; revisione complessiva `italia-design-reviewer`.
+
+## Limiti
+Il validatore controlla forma, coerenza fra stato, origine ed evidenza, modelli di sito solo letti o richiesti, prove date per fatte, controllo registrato sul codice prodotto, domande, rinvii, rifiuti ed esito, e in modo euristico l'assenza di formule di conformità, di versioni e misure date per ufficiali e di identità non autorizzate. Non valuta la qualità del progetto, non verifica che i testi incollati dicano quanto riportato e non sostituisce le prove con utenti né i controlli di accessibilità.
+
+## Fonti di partenza
+- [Designers Italia, UI kit](https://designers.italia.it/kit/ui-kit/)
+- [Designers Italia, fondamenti del design system](https://designers.italia.it/design-system/fondamenti/)
+
+Le pagine si citano come punto di partenza: componenti, modelli e versioni si usano come letti solo se l'utente ne incolla il testo con la data. Questo catalogo è indipendente e non è un prodotto ufficiale di Designers Italia.

@@ -23,7 +23,18 @@
     },
     {
       "name": "italia-web-designer",
-      "path": "italia-web-designer/SKILL.md"
+      "path": "italia-web-designer/SKILL.md",
+      "version": "1432efa78b75",
+      "files": [
+        "SKILL.md",
+        "references/example-web-designer.json",
+        "references/test-cases.md",
+        "references/web-designer-template.md",
+        "scripts/check_skill.py",
+        "scripts/test_web_designer.py",
+        "scripts/validate_web_designer.py",
+        "scripts/validator_common.py"
+      ]
     },
     {
       "name": "italia-app-designer",
