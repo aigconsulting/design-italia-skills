@@ -372,6 +372,38 @@ class Repo(unittest.TestCase):
             doc["request_summary"] = f"«{msg}»"
             self.assertEqual([e for e in mod.validate(doc) if "request_summary" in e], [], (name, msg))
 
+    def test_blocked_card_lists_source_categories(self):
+        """Tema 3: «nessuna voce PROPOSTA» vale per scelte e verifiche; le fonti si elencano per categoria anche in una scheda
+        bloccata; le categorie facoltative (libreria_tecnica, manuale_identita) solo quando il dato è detto."""
+        missing = fact(None, "MANCANTE", "il messaggio dell'utente del 2026-12-15 non lo indica")
+        for name, (d, v, ex) in pilot_skills().items():
+            mod = load_validator(d, v)
+            doc = json.loads(ex.read_text(encoding="utf-8"))
+            ess = mod.ESSENZIALI[0]
+            doc["brief"][ess] = dict(missing)
+            doc["outcome"], doc["outcome_reason"] = "BLOCCATO_DA_DATI", "manca il primo dato essenziale"
+            doc["questions"] = [{"id": "q1", "text": "Che cosa serve, e per quale servizio?", "resolves": ess}]
+            for f in doc["fonti_da_consultare"]:
+                open_target(doc, f["id"])
+            errs = mod.validate(doc)
+            self.assertFalse([e for e in errs if e.startswith("fonti_da_consultare") or e.startswith("fonte ")], (name, errs))
+            doc["fonti_da_consultare"] = doc["fonti_da_consultare"][1:]
+            self.assertTrue([e for e in mod.validate(doc) if "si elencano sempre" in e], name)
+        for name, key, cat in (("italia-ui-components", "libreria_tecnica", "libreria_tecnica"),
+                               ("italia-responsive-design", "libreria_tecnica", "libreria_tecnica"),
+                               ("italia-visual-communication", "identita_autorizzata", "manuale_identita")):
+            d, v, ex = pilot_skills()[name]
+            mod = load_validator(d, v)
+            doc = json.loads(ex.read_text(encoding="utf-8"))
+            doc["fonti_da_consultare"] = [f for f in doc["fonti_da_consultare"] if f["categoria"] != cat]
+            doc["scelte"] = [s for s in doc["scelte"] if not set(s["fonti_ids"]) - {f["id"] for f in doc["fonti_da_consultare"]}]
+            doc["brief"][key] = fact([] if key == "identita_autorizzata" else None, "PROPOSTA" if key == "identita_autorizzata"
+                                     else "MANCANTE", "nessuna identità dichiarata" if key == "identita_autorizzata" else
+                                     "il messaggio dell'utente del 2026-12-15 non lo indica")
+            self.assertFalse([e for e in mod.validate(doc) if "si elencano sempre" in e], name)
+            doc["brief"][key] = fact(["logo del Comune"] if key == "identita_autorizzata" else "libreria scelta dallo sviluppo")
+            self.assertTrue([e for e in mod.validate(doc) if f"mancano: {cat}" in e], name)
+
     def test_test_cases_status_line(self):
         for name, (d, _, _) in pilot_skills().items():
             tc = (d / "references" / "test-cases.md").read_text(encoding="utf-8")

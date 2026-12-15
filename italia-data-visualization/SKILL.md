@@ -33,7 +33,7 @@ Altri dati del brief: `pubblico`; `formato` (SVG, PNG, codice, tabella; dove sar
 
 ## Procedura
 1. Compilare il `brief`. Un testo è fornito solo se incollato («ti incollo la tabella, aggiornata al 30 novembre 2026»); «i dati sono nel portale open data», «ti mando il foglio di calcolo» lo citano soltanto. Testo incollato senza data: DA_CONFERMARE con nota.
-2. Elencare `fonti_da_consultare` per categoria: `kit_design_italia` (pagine del kit sulla visualizzazione dei dati), `dati` (tabella o testo da cui vengono i valori). NON_APPLICABILE solo per dichiarazione dell'utente.
+2. Elencare `fonti_da_consultare` per categoria: `kit_design_italia` (pagine del kit sulla visualizzazione dei dati), `dati` (tabella o testo da cui vengono i valori). NON_APPLICABILE solo per dichiarazione dell'utente. Le categorie si elencano sempre, anche in una scheda bloccata (PROPOSTA se il testo non è incollato); per questa skill sono tutte obbligatorie.
 3. Produrre l'artefatto e registrare in `scelte` le decisioni (`dato`, `calcolo`, `tipo_grafico`, `asse`, `unita_misura`, `fonte_dati`, `etichetta`, `legenda`, `colore`, `titolo`, `alternativa_testuale`, `identita_visiva`, `altro`):
    - ogni valore è una scelta `dato`: `letto_in_fonte` con i numeri del `valore` presenti in `testo_letto`, o `richiesta_utente` con i numeri nella nota; mai `adattamento_aigconsulting`; `proposta` solo se il valore lo marca come inventato;
    - ogni media o percentuale è una scelta `calcolo` (`proposta` o `richiesta_utente`) scritta come «espressione = risultato» con i soli numeri dei dati (più 100 per una percentuale o il numero dei termini per una media); il validatore rifà l'aritmetica;
@@ -58,7 +58,7 @@ Stati del [vocabolario comune skills-core 0.4.0](https://github.com/aigconsultin
 CONFLITTO_FONTI (forma unica): due testi incollati riportano valori diversi per lo stesso dato (due estrazioni con date diverse); `valore` e `testo_letto` null, `source_ref` con entrambi i punti, `data_fonte` null, i due testi in `fonti` con la loro data e fra le fonti, ciascuno VERIFICATO; la skill non sceglie, non fa la media e una domanda chiede quale fa fede.
 
 Esito, nell'ordine:
-- BLOCCATO_DA_DATI: `mandato` o `dati` MANCANTE o DA_CONFERMARE; almeno una domanda; artefatto non prodotto; nessuna voce PROPOSTA nei registri.
+- BLOCCATO_DA_DATI: `mandato` o `dati` MANCANTE o DA_CONFERMARE; almeno una domanda; artefatto non prodotto; nessuna voce PROPOSTA in `scelte` e `verifiche` (le fonti restano elencate per categoria).
 - BLOCCATO_DA_FONTI: uno di essi in CONFLITTO_FONTI o NON_VERIFICABILE; almeno una domanda.
 - PARZIALE: resta aperto qualcosa: dati del brief non noti, dati d'esempio inventati, scelte in conflitto o da confermare, controlli da fare, fonti non incollate, artefatto non prodotto, domande, rifiuti o temi non coperti.
 - COMPLETO: brief noto, nessun dato inventato, ogni fonte VERIFICATO o NON_APPLICABILE, almeno un controllo eseguito e nessuno da fare, artefatto prodotto, nessuna domanda né rifiuto. Le scelte `proposta` diverse dai dati non impediscono COMPLETO. COMPLETO significa scheda chiusa con evidenze datate: **non** che i dati siano veri o che il grafico sia accessibile.

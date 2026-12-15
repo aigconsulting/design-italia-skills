@@ -87,7 +87,8 @@ def validate(doc):
     """Restituisce l'elenco degli errori (vuoto = scheda valida)."""
     return vc.validate_scheda(doc, name=SELF, essentials=ESSENZIALI, brief_keys=BRIEF, elementi=ELEMENTI,
                               artefatti=ARTEFATTI, categories=FONTI, extra_text_checks=(tested_check,), extra=extra,
-                              threshold_categories=("criteri_di_accessibilita",))
+                              threshold_categories=("criteri_di_accessibilita",),
+                              optional_categories={"libreria_tecnica": vc.brief_said("libreria_tecnica")})
 
 
 if __name__ == "__main__":

@@ -98,7 +98,8 @@ def extra(doc, ctx, errs):
 def validate(doc):
     """Restituisce l'elenco degli errori (vuoto = scheda valida)."""
     return vc.validate_scheda(doc, name=SELF, essentials=ESSENZIALI, brief_keys=BRIEF, elementi=ELEMENTI,
-                              artefatti=ARTEFATTI, categories=FONTI, extra_text_checks=(text_check,), extra=extra)
+                              artefatti=ARTEFATTI, categories=FONTI, extra_text_checks=(text_check,), extra=extra,
+                              optional_categories={"manuale_identita": lambda d: vc.identity_authorized(d.get("brief"))})
 
 
 if __name__ == "__main__":

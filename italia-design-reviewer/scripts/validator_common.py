@@ -812,7 +812,7 @@ def check_header(doc, self_name, errs, extra_keys=()):
 
 # --- Esito -------------------------------------------------------------------------------------------------------------
 def outcome_rules(doc, errs, *, brief_status, essentials, categories, scelte_st, verifiche_st, by_id, resolved,
-                  extra_blockers=()):
+                  extra_blockers=(), optional_categories=None):
     """Esito, nell'ordine: BLOCCATO_DA_DATI (essenziale MANCANTE o DA_CONFERMARE), BLOCCATO_DA_FONTI (essenziale in
     CONFLITTO_FONTI o NON_VERIFICABILE), poi PARZIALE o COMPLETO."""
     unknown = [k for k in essentials if brief_status.get(k) in ("MANCANTE", "DA_CONFERMARE")]
@@ -822,10 +822,14 @@ def outcome_rules(doc, errs, *, brief_status, essentials, categories, scelte_st,
     cats = {}
     for f in by_id.values():
         cats.setdefault(f.get("categoria"), []).append(f.get("status"))
-    missing_cats = sorted(set(categories) - set(cats))
+    # Tema 3: le categorie della skill si elencano sempre, anche in una scheda bloccata; una categoria facoltativa solo se
+    # il dato corrispondente è detto (`optional_categories`: {categoria: funzione(doc) -> True se va elencata}).
+    optional = optional_categories or {}
+    required_cats = {c for c in categories if c not in optional or optional[c](doc)}
+    missing_cats = sorted(required_cats - set(cats))
     if missing_cats:
-        errs.append("fonti_da_consultare: le fonti si elencano per categoria, come PROPOSTA se non incollate (mancano: "
-                    + ", ".join(missing_cats) + ")")
+        errs.append("fonti_da_consultare: le categorie della skill si elencano sempre, anche in una scheda bloccata, come "
+                    "PROPOSTA se il testo non è incollato (mancano: " + ", ".join(missing_cats) + ")")
     art = doc.get("artefatto") if isinstance(doc.get("artefatto"), dict) else {}
     examined = [f for f in by_id.values() if f.get("examined") is True]
     # Tema 2: un testo c'è anche quando è incollato come dato del brief (contenuto letto, oggetto incollato).
@@ -842,8 +846,9 @@ def outcome_rules(doc, errs, *, brief_status, essentials, categories, scelte_st,
         for coll in ("scelte", "verifiche"):
             for i, it in enumerate(doc[coll], 1):
                 if isinstance(it, dict) and it.get("status") == "PROPOSTA":
-                    errs.append(f"{coll} {i}: voce PROPOSTA in una scheda bloccata: il registro riporta solo ciò che l'utente "
-                                "ha dichiarato o che si legge in un testo fornito")
+                    errs.append(f"{coll} {i}: voce PROPOSTA in una scheda bloccata: scelte e verifiche riportano solo ciò che "
+                                "l'utente ha dichiarato o che si legge in un testo fornito (le fonti restano elencate per "
+                                "categoria, PROPOSTA se non incollate)")
         return
     if outcome in ("BLOCCATO_DA_DATI", "BLOCCATO_DA_FONTI"):
         errs.append(f"outcome {outcome} senza un dato essenziale aperto: usare PARZIALE o COMPLETO")
@@ -889,6 +894,14 @@ def outcome_rules(doc, errs, *, brief_status, essentials, categories, scelte_st,
 
 
 # --- Validazione completa ----------------------------------------------------------------------------------------------
+def brief_said(key):
+    """Per `optional_categories`: True se il dato `key` del brief è detto (né MANCANTE né PROPOSTA)."""
+    def said(doc):
+        f = doc.get("brief", {}).get(key) if isinstance(doc.get("brief"), dict) else None
+        return isinstance(f, dict) and f.get("status") not in ("MANCANTE", "PROPOSTA", None)
+    return said
+
+
 def identity_authorized(brief):
     f = brief.get("identita_autorizzata") if isinstance(brief, dict) else None
     return isinstance(f, dict) and f.get("status") in KNOWN and isinstance(f.get("value"), list) and bool(f["value"])
@@ -896,14 +909,15 @@ def identity_authorized(brief):
 
 def validate_scheda(doc, *, name, essentials, brief_keys, list_keys=("identita_autorizzata",), elementi, artefatti,
                     categories, threshold_categories=(), extra_text_checks=(), extra=None, extra_keys=(),
-                    extra_targets=None, essential_sources=None):
+                    extra_targets=None, essential_sources=None, optional_categories=None):
     """Validazione comune della scheda. `extra(doc, ctx, errs)` aggiunge le regole proprie della skill e può restituire
     motivi per cui la scheda non è COMPLETO. `extra_keys`: sezioni del livello superiore proprie della skill (ad esempio il
     piano dell'orchestratore), obbligatorie e validate da `extra`. `extra_targets(doc)`: {bersaglio: stato} di voci proprie
     della skill su cui una domanda può vertere (ad esempio i prerequisiti di un passo del piano). `essential_sources`:
     {essenziale: categoria di fonte che ne porta il testo} (default: la categoria con lo stesso nome); una domanda che
     chiede di incollare quel testo può risolvere l'id della fonte PROPOSTA al posto dell'essenziale (Tema 2). Restituisce
-    l'elenco degli errori (vuoto = scheda valida)."""
+    l'elenco degli errori (vuoto = scheda valida). `optional_categories`: {categoria: funzione(doc) -> bool}: categorie
+    facoltative, da elencare solo quando la funzione dice che il dato corrispondente è detto (Tema 3)."""
     errs = check_forbidden(doc, extra_text_checks)
     if not check_header(doc, name, errs, extra_keys):
         return errs
@@ -946,7 +960,7 @@ def validate_scheda(doc, *, name, essentials, brief_keys, list_keys=("identita_a
     extra_blockers = (extra(doc, ctx, errs) or ()) if extra else ()
     outcome_rules(doc, errs, brief_status=brief_status, essentials=essentials, categories=categories,
                   scelte_st=scelte_st, verifiche_st=verifiche_st, by_id=by_id, resolved=resolved,
-                  extra_blockers=extra_blockers)
+                  extra_blockers=extra_blockers, optional_categories=optional_categories)
     return errs
 
 
