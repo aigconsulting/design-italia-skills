@@ -3,12 +3,23 @@
   "skills": [
     {
       "name": "italia-design-orchestrator",
-      "path": "italia-design-orchestrator/SKILL.md"
+      "path": "italia-design-orchestrator/SKILL.md",
+      "version": "3857e8ba26d6",
+      "files": [
+        "SKILL.md",
+        "references/design-orchestrator-template.md",
+        "references/example-design-orchestrator.json",
+        "references/test-cases.md",
+        "scripts/check_skill.py",
+        "scripts/test_design_orchestrator.py",
+        "scripts/validate_design_orchestrator.py",
+        "scripts/validator_common.py"
+      ]
     },
     {
       "name": "italia-design-system",
       "path": "italia-design-system/SKILL.md",
-      "version": "7e63b2bccf16",
+      "version": "b53e49ea72e4",
       "files": [
         "SKILL.md",
         "references/design-system-template.md",
@@ -24,7 +35,7 @@
     {
       "name": "italia-web-designer",
       "path": "italia-web-designer/SKILL.md",
-      "version": "2d7a86c8ea59",
+      "version": "109298774b01",
       "files": [
         "SKILL.md",
         "references/example-web-designer.json",
@@ -39,7 +50,7 @@
     {
       "name": "italia-app-designer",
       "path": "italia-app-designer/SKILL.md",
-      "version": "fd4abcbb25b7",
+      "version": "06c0aed62697",
       "files": [
         "SKILL.md",
         "references/app-designer-template.md",
@@ -54,7 +65,7 @@
     {
       "name": "italia-ui-components",
       "path": "italia-ui-components/SKILL.md",
-      "version": "8937cc0fdd85",
+      "version": "ad973cac9673",
       "files": [
         "SKILL.md",
         "references/example-ui-components.json",
@@ -69,7 +80,7 @@
     {
       "name": "italia-document-designer",
       "path": "italia-document-designer/SKILL.md",
-      "version": "c89b6341d16b",
+      "version": "1b1c32581dd9",
       "files": [
         "SKILL.md",
         "references/document-designer-template.md",
@@ -84,7 +95,7 @@
     {
       "name": "italia-presentation-designer",
       "path": "italia-presentation-designer/SKILL.md",
-      "version": "bc8bdb4cfd95",
+      "version": "8c8482ad7b0b",
       "files": [
         "SKILL.md",
         "references/example-presentation-designer.json",
@@ -99,7 +110,7 @@
     {
       "name": "italia-infographic-designer",
       "path": "italia-infographic-designer/SKILL.md",
-      "version": "c48f40d8b3f1",
+      "version": "14365c182d3f",
       "files": [
         "SKILL.md",
         "references/example-infographic-designer.json",
@@ -114,7 +125,7 @@
     {
       "name": "italia-data-visualization",
       "path": "italia-data-visualization/SKILL.md",
-      "version": "60a0a134ff1b",
+      "version": "1c4193926f37",
       "files": [
         "SKILL.md",
         "references/data-visualization-template.md",
@@ -129,12 +140,23 @@
     },
     {
       "name": "italia-visual-communication",
-      "path": "italia-visual-communication/SKILL.md"
+      "path": "italia-visual-communication/SKILL.md",
+      "version": "ebfe9f071bbb",
+      "files": [
+        "SKILL.md",
+        "references/example-visual-communication.json",
+        "references/test-cases.md",
+        "references/visual-communication-template.md",
+        "scripts/check_skill.py",
+        "scripts/test_visual_communication.py",
+        "scripts/validate_visual_communication.py",
+        "scripts/validator_common.py"
+      ]
     },
     {
       "name": "italia-conversational-ui",
       "path": "italia-conversational-ui/SKILL.md",
-      "version": "45ba58405968",
+      "version": "74f112021706",
       "files": [
         "SKILL.md",
         "references/conversational-ui-template.md",
@@ -148,12 +170,23 @@
     },
     {
       "name": "italia-ai-assistant-designer",
-      "path": "italia-ai-assistant-designer/SKILL.md"
+      "path": "italia-ai-assistant-designer/SKILL.md",
+      "version": "067fef65f881",
+      "files": [
+        "SKILL.md",
+        "references/ai-assistant-designer-template.md",
+        "references/example-ai-assistant-designer.json",
+        "references/test-cases.md",
+        "scripts/check_skill.py",
+        "scripts/test_ai_assistant_designer.py",
+        "scripts/validate_ai_assistant_designer.py",
+        "scripts/validator_common.py"
+      ]
     },
     {
       "name": "italia-content-design",
       "path": "italia-content-design/SKILL.md",
-      "version": "6dbb4bc3be88",
+      "version": "fc7ca1252a4b",
       "files": [
         "SKILL.md",
         "references/content-design-template.md",
@@ -168,7 +201,7 @@
     {
       "name": "italia-accessibility",
       "path": "italia-accessibility/SKILL.md",
-      "version": "6043f1d9d9ef",
+      "version": "ab04288da5d0",
       "files": [
         "SKILL.md",
         "references/accessibility-template.md",
@@ -184,7 +217,7 @@
     {
       "name": "italia-responsive-design",
       "path": "italia-responsive-design/SKILL.md",
-      "version": "c2c5366fd937",
+      "version": "98ddc43feb8f",
       "files": [
         "SKILL.md",
         "references/example-responsive-design.json",
@@ -198,7 +231,18 @@
     },
     {
       "name": "italia-design-reviewer",
-      "path": "italia-design-reviewer/SKILL.md"
+      "path": "italia-design-reviewer/SKILL.md",
+      "version": "13e74483b8ac",
+      "files": [
+        "SKILL.md",
+        "references/design-reviewer-template.md",
+        "references/example-design-reviewer.json",
+        "references/test-cases.md",
+        "scripts/check_skill.py",
+        "scripts/test_design_reviewer.py",
+        "scripts/validate_design_reviewer.py",
+        "scripts/validator_common.py"
+      ]
     }
   ]
 }

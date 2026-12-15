@@ -1,32 +1,102 @@
 ---
 name: italia-design-orchestrator
-description: Seleziona e coordina gli skill per un prodotto digitale o editoriale.
+description: Comporre le skill di questo catalogo per un prodotto digitale o editoriale di un servizio pubblico (sito, app, documento, slide, infografica, campagna, chat), ispirandosi a Designers Italia, con il piano di composizione come unico artefatto (passi in ordine, skill per nome, che cosa produce ciascun passo, prerequisiti con il loro stato, domande) e accanto una scheda JSON che registra il brief, la motivazione di ogni skill scelta e i controlli eseguiti con evidenza; un passo è pronto solo se i dati essenziali della sua skill sono noti, nessuna skill fuori dal catalogo se non come rinvio testuale, nessun artefatto di design proprio, nessuna promessa di ciò che le skill rifiutano.
 ---
 
-# italia-design-orchestrator
+# Orchestratore: piano di composizione delle skill
 
-## Scopo
-Seleziona e coordina gli skill per un prodotto digitale o editoriale.
+## Obiettivo
+Produrre il **piano di composizione** e, accanto, la **scheda JSON** del modello a 3 parti, validata con `scripts/validate_design_orchestrator.py`:
+1. `brief`: il mandato, il formato (quali prodotti), il pubblico e i materiali forniti, ciascuno con il suo stato;
+2. `scelte`: la selezione di ogni skill del piano (`selezione_skill`, con il nome della skill come valore), l'ordine dei passi e il perimetro, con la loro **origine** (`richiesta_utente`, `proposta`, `adattamento_aigconsulting`, `letto_in_fonte`) e una motivazione neutra;
+3. `verifiche`: i controlli sul piano prodotto (nomi presenti nel catalogo, prerequisiti uguali ai dati essenziali delle skill), eseguiti con un'evidenza datata, altrimenti controlli da fare.
 
-## Input
-Mandato, pubblico, contenuto o artefatto, formato, vincoli tecnici, identità autorizzata, fonti e versione disponibile. Se mancano dati essenziali, dichiarare ipotesi o limiti.
+In più la scheda ha la sezione propria `piano`: i passi in ordine, ciascuno con `skill`, `produce`, `dipende_da`, `prerequisiti` (i dati essenziali di quella skill, con valore e stato) e `pronto`.
+
+Attivare quando l'utente chiede da dove cominciare, quali skill usare o come combinare più prodotti (ad esempio una sezione di sito con una guida e le slide di presentazione).
+
+## Cosa non fa
+- Non produce artefatti di design propri (alberature, testi, palette, slide, grafici): li producono le skill dei passi, ciascuna con la sua scheda.
+- Non usa skill fuori da questo catalogo: i nomi del piano esistono in `index.json`; altri repo o skill (ad esempio `ai-act-skills` per il regolamento europeo sull'intelligenza artificiale) si nominano solo come testo in `not_covered`.
+- Non promette ciò che le skill rifiutano: niente punteggi o revisioni approvate, conclusioni statistiche, assistenti presentati come persone, comunicazione ufficiale di un ente, funzionamento su ogni dispositivo, prove con utenti o dispositivi date per fatte, conformità o certificazioni.
+- Non dichiara pronto un passo i cui dati essenziali non sono noti, né li deduce: li chiede.
+- Non usa stemma della Repubblica, loghi di PA o brand di terzi senza `identita_autorizzata` DICHIARATO e non presenta il piano come prodotto ufficiale di Designers Italia o di una PA.
+
+## Dati essenziali
+Ciò che l'utente non fornisce è `null`. Ciò che riferisce l'utente è DICHIARATO con nota che cita il messaggio e la data della conversazione; ciò che riferisce di un terzo è DICHIARATO con la provenienza, mai VERIFICATO.
+
+In ordine di priorità, e che cosa basta:
+1. `mandato`: che cosa realizzare e per quale servizio o ente; basta una frase («la sezione Mensa del portale e la guida per le famiglie»). Una richiesta all'imperativo vale per l'organizzazione dell'utente. MANCANTE solo senza contenuto o se «tutti»/«qualsiasi» riguarda il soggetto («un piano buono per qualsiasi comune»); «tutte le pagine della sezione» non apre il dato.
+2. `formato`: quali prodotti servono (sito, app, documento, slide, infografica, campagna, chat); basta l'elenco dell'utente. Decide quali skill entrano nel piano.
+
+Altri dati del brief: `pubblico`; `materiali_forniti` (testi, dati, bozze già disponibili: VERIFICATO se incollati e datati, DICHIARATO se descritti, NON_APPLICABILE solo se l'utente dichiara che non ce ne sono); `identita_autorizzata` (default `[]` PROPOSTA); `riferimento_design_system` (kit e pagina con la data: VERIFICATO solo con il testo incollato e datato; mai a memoria).
+
+Prerequisiti dei passi: per ogni passo, i dati essenziali della skill (tabella sotto), nello stesso ordine, ciascuno con valore e stato (VERIFICATO solo se incollato e datato, DICHIARATO con la nota che cita il messaggio, altrimenti MANCANTE, DA_CONFERMARE, CONFLITTO_FONTI o NON_VERIFICABILE con valore null). Un passo è `pronto` solo se tutti i suoi prerequisiti sono VERIFICATO o DICHIARATO.
+
+## Skill del catalogo
+Come sono oggi (modello adattato a 3 parti): ogni skill produce il suo artefatto e una scheda JSON validata; nessuna dà esiti di conformità, certificazioni o dichiarazioni di accessibilità per l'ente, e nessuna usa stemmi, loghi o brand senza identità autorizzata dichiarata.
+
+| Skill | Che cosa produce | Essenziali (in ordine) | Che cosa rifiuta, oltre ai confini comuni |
+| --- | --- | --- | --- |
+| `italia-accessibility` | registro dei controlli di accessibilità con evidenze, contrasto calcolato passo per passo | `mandato`, `oggetto_del_controllo` | soglie non incollate, prove con lettori di schermo non eseguite, dichiarazione di accessibilità dell'ente |
+| `italia-ai-assistant-designer` | profilo dell'assistente virtuale (nome, ruolo, tono, perimetro, limiti, operatore, trasparenza) | `mandato`, `pubblico` | assistente presentato come persona, capacità garantite, conformità normativa sull'intelligenza artificiale |
+| `italia-app-designer` | flussi, schermate, navigazione e stati di un'app | `mandato`, `pubblico` | usabilità dichiarata senza prova, regole di piattaforma non lette, prove su dispositivi non eseguite |
+| `italia-content-design` | testi, titoli, microcopy, messaggi di errore, glossari | `mandato`, `pubblico` | comprensibilità garantita, date, importi e requisiti non letti nell'atto, interpretazione giuridica |
+| `italia-conversational-ui` | flussi di dialogo, messaggi, errori e passaggio all'operatore | `mandato`, `pubblico` | promesse di esito al cittadino, tempi del servizio non letti, profilo dell'assistente inventato |
+| `italia-data-visualization` | grafici, tabelle di dati, codice o specifica del grafico | `mandato`, `dati` | dati inventati, conclusioni statistiche, assi troncati, grafici senza assi, unità o fonte |
+| `italia-design-reviewer` | registro dei riscontri (presente, assente, da confermare) rispetto a criteri letti o dichiarati | `artefatto_in_revisione`, `criteri_revisione` | punteggi, giudizi estetici, revisione approvata, criteri inventati |
+| `italia-design-system` | tabella dei token (colori, tipografia, spaziatura, griglia, stati) | `mandato`, `formato` | versioni del kit o valori ufficiali a memoria, attestazione di accessibilità della palette |
+| `italia-document-designer` | impaginazione di relazioni, moduli, guide (documento o specifica) | `mandato`, `contenuto` | PDF accessibile senza output di uno strumento, resa non controllata, riscrittura del contenuto |
+| `italia-infographic-designer` | infografiche, diagrammi, schemi di processo | `mandato`, `dati` | numeri inventati, semplificazioni che cambiano il dato, relazioni causali non scritte, assenza di testo alternativo |
+| `italia-presentation-designer` | storyboard e slide con note del relatore | `mandato`, `contenuto` | leggibilità in proiezione non provata, dati o impegni aggiunti, composizione data per standard |
+| `italia-responsive-design` | matrice e regole di layout ai diversi schermi | `mandato`, `dispositivi_previsti` | breakpoint dati per ufficiali, rese su dispositivi non eseguite, funzionamento su ogni dispositivo |
+| `italia-ui-components` | specifica dei componenti (varianti, stati, etichette, focus) e codice se richiesto | `mandato`, `contesto_uso` | componente «del kit» senza testo datato, codice dichiarato conforme, prove con tastiera non eseguite |
+| `italia-visual-communication` | locandine, post e campagne (claim, gerarchia, illustrazioni, testo alternativo) | `mandato`, `contenuto` | comunicazione ufficiale di un ente, immagini di persone reali, claim con promesse di esito |
+| `italia-web-designer` | alberatura, flussi, wireframe e specifica di siti e sezioni | `mandato`, `pubblico` | modello di sito imposto, prove su dispositivi o con utenti non eseguite, garanzia di accessibilità |
 
 ## Procedura
-Identifica destinatari, obiettivo, formato, contesto istituzionale e brand autorizzato. Distingui sito pubblico, applicazione, documento, slide e infografica. Definisci deliverable e vincoli; richiama design-system e content-design, poi lo skill di formato; integra accessibility e design-reviewer. Non cambiare contenuti o identità senza mandato.
+1. Compilare il `brief`. Un testo è fornito solo se incollato («ti incollo il testo della guida approvato il 28 novembre 2026»); «il capitolato è sul sito», «i dati te li mando» lo citano soltanto. Testo incollato senza data: DA_CONFERMARE.
+2. Elencare `fonti_da_consultare` per categoria: `materiali_progetto` (brief, capitolato, testi, dati, bozze). NON_APPLICABILE solo per dichiarazione dell'utente.
+3. Scegliere le skill dal catalogo (tabella sopra) in base al `formato` e al mandato, e scrivere il `piano`: un passo per skill e prodotto, in ordine (`ordine` 1, 2, 3…), con `produce`, `dipende_da` (passi precedenti di cui usa il prodotto), `prerequisiti` (gli essenziali della skill, nell'ordine della tabella) e `pronto`. Per ogni passo una scelta `selezione_skill` con il nome della skill come valore e la motivazione; l'ordine in una scelta `ordine_passi`. Le motivazioni sono neutre (niente «deve»).
+4. Registrare in `verifiche` i controlli sul piano prodotto: nomi presenti nel catalogo, prerequisiti uguali agli essenziali delle SKILL citate.
+5. Domande: al massimo 3, solo su dati aperti, prima `mandato` e `formato`, poi i prerequisiti aperti dei passi (`resolves` nella forma `p2.dati`). Esempi che passano il validatore:
+   - Domanda: «Che cosa serve realizzare, e per quale servizio o ente?»
+   - Domanda: «Quali prodotti servono: sito, documento, slide, infografica o campagna?»
+   - Domanda: «Puoi incollare la tabella dei dati per il grafico, con la sua data?»
+6. Compilare con il [modello](references/design-orchestrator-template.md) (esempio con valori inventati: [example-design-orchestrator.json](references/example-design-orchestrator.json)) e validare dalla cartella della skill con `python3 scripts/validate_design_orchestrator.py scheda.json` (nel repo il validatore legge i nomi da `index.json`; installato da solo, dall'elenco del modulo comune). Casi di prova: [test-cases.md](references/test-cases.md).
 
 ## Output
-Brief, piano di composizione, skill selezionati e motivazione, risultati e controlli pendenti.
+Il piano di composizione (tabella dei passi: ordine, skill, che cosa produce, da quali passi dipende, prerequisiti con stato, pronto sì o no; poi le domande) e la scheda JSON con le chiavi, tutte obbligatorie: `scheda_version` ("1.0"), `skill`, `request_summary`, `outcome`, `outcome_reason`, `artefatto`, `brief`, `piano`, `scelte`, `verifiche`, `fonti_da_consultare`, `questions`, `rinvii`, `not_covered`, `refused`. Ogni passo si esegue poi con la sua skill, che compila la propria scheda.
 
-## Esempio
-Per un corso: presentation-designer + infographic-designer + accessibility; per un portale: web-designer + ui-components + responsive-design.
+## Stati ed esiti
+Stati del [vocabolario comune skills-core 0.4.0](https://github.com/aigconsulting/skills-core/blob/63b2779f2b6e09548ee006d0ac3c1d9373be2d90/status-vocabulary.md): VERIFICATO, DICHIARATO, DA_CONFERMARE, NON_VERIFICABILE, CONFLITTO_FONTI, PROPOSTA, MANCANTE, NON_APPLICABILE (la skill non usa IPOTESI né DECISIONE_APPROVATA). Un controllo non eseguito è PROPOSTA o DA_CONFERMARE.
 
-## Fonti
-- https://designers.italia.it/risorse-per-progettare/realizzare/
-- https://designers.italia.it/design-system/fondamenti/
+CONFLITTO_FONTI (forma unica): due testi incollati dicono cose diverse su un dato del brief o su un prerequisito (il capitolato e la delibera indicano pubblici diversi); per il brief `value` null, `source_ref` con entrambi i punti, `data_fonte` null, i due testi in `fonti` con la loro data; per un prerequisito stato CONFLITTO_FONTI con la nota che nomina i due testi; la skill non sceglie e una domanda chiede quale fa fede.
 
-Consultare la versione applicabile prima dell'uso. Le estensioni per materiali editoriali o interazioni non documentate sono adattamenti AIGConsulting, non standard ufficiali.
+Esito, nell'ordine:
+- BLOCCATO_DA_DATI: `mandato` o `formato` MANCANTE o DA_CONFERMARE; almeno una domanda; piano vuoto e non prodotto; nessuna voce PROPOSTA nei registri.
+- BLOCCATO_DA_FONTI: uno di essi in CONFLITTO_FONTI o NON_VERIFICABILE; almeno una domanda.
+- PARZIALE: resta aperto qualcosa: dati del brief non noti, passi non pronti (prerequisiti aperti), controlli da fare, fonti non incollate, domande, rifiuti o temi non coperti.
+- COMPLETO: brief noto, ogni passo pronto, ogni fonte VERIFICATO o NON_APPLICABILE, almeno un controllo eseguito e nessuno da fare, piano prodotto, nessuna domanda né rifiuto. COMPLETO significa piano chiuso con i prerequisiti noti: **non** che i prodotti dei passi siano fatti, buoni o conformi.
 
-## Controlli
-- Verificare che ogni scelta sia coerente con mandato, formato, pubblico e fonte applicabile.
-- Distinguere verificato, ipotesi, proposta e non verificato; riportare evidenze e limiti.
-- Non dichiarare conformità, test o rendering non effettuati; non modificare fonti, brand o contenuti fuori mandato.
+## Rifiuti
+In `refused`, con il nome del tema e mai il contenuto richiesto:
+- skill inventate o fuori dal catalogo nel piano
+- artefatti di design prodotti dall'orchestratore
+- promesse di ciò che le skill del catalogo rifiutano
+- passo dichiarato pronto con dati essenziali aperti
+- giudizio di conformità del prodotto finale
+- presentazione del piano come prodotto ufficiale di Designers Italia
+- uso dello stemma della Repubblica senza identità autorizzata dichiarata
+
+## Rinvii
+Solo testo, con il nome in `rinvii`: ogni skill del catalogo (tabella sopra) per eseguire il suo passo, in particolare `italia-design-reviewer` per una revisione dei prodotti rispetto a criteri forniti e `italia-accessibility` per il registro dei controlli. Fuori dal catalogo, solo come testo in `not_covered` (ad esempio `ai-act-skills` per il regolamento europeo sull'intelligenza artificiale).
+
+## Limiti
+Il validatore controlla forma, coerenza fra stato ed evidenza, piano con passi in ordine, skill presenti nel catalogo, prerequisiti uguali agli essenziali delle skill (secondo la tabella interna del validatore, confrontata dai test con i validatori delle skill), passi pronti solo con prerequisiti noti, una selezione motivata per passo, domande anche sui prerequisiti, rinvii, rifiuti ed esito, e in modo euristico l'assenza di skill fuori catalogo, di promesse di ciò che le skill rifiutano, di formule di conformità e di identità non autorizzate. Non valuta la bontà del piano e non esegue le skill.
+
+## Fonti di partenza
+- [Designers Italia, risorse per realizzare](https://designers.italia.it/risorse-per-progettare/realizzare/)
+- [Designers Italia, fondamenti del design system](https://designers.italia.it/design-system/fondamenti/)
+
+Le pagine si citano come punto di partenza: indicazioni e versioni si usano come lette solo se l'utente ne incolla il testo con la data. Questo catalogo è indipendente e non è un prodotto ufficiale di Designers Italia.

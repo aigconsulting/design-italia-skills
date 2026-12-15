@@ -1,49 +1,79 @@
 ---
 name: italia-design-reviewer
-description: Revisiona qualità grafica, funzionale, editoriale e accessibilità.
+description: Rivedere un artefatto di design di un servizio pubblico (pagina, schermata, componente, documento, slide, infografica, grafico, locandina, dialogo) incollato o descritto, rispetto a criteri letti in un testo incollato o dichiarati dall'utente, ispirandosi a Designers Italia, con il registro dei riscontri come artefatto (per ogni criterio e punto dell'artefatto: presente, assente o da confermare) e accanto una scheda JSON che registra il brief, i criteri con la loro origine e i riscontri eseguiti con evidenza; nessun punteggio, nessun giudizio estetico, nessuna revisione «superata» o «conforme», nessun criterio inventato dalla skill.
 ---
 
-# italia-design-reviewer
+# Revisione di un artefatto: registro dei riscontri
 
-## Scopo
-Revisiona qualità grafica, funzionale, editoriale e accessibilità.
+## Obiettivo
+Produrre il **registro dei riscontri** (o, se l'artefatto non è ancora disponibile, il piano di revisione) e, accanto, la **scheda JSON** del modello a 3 parti, validata con `scripts/validate_design_reviewer.py`:
+1. `brief`: l'artefatto in revisione e i criteri, più mandato, pubblico e formato, ciascuno con il suo stato;
+2. `scelte`: i criteri della revisione con la loro **origine** (`letto_in_fonte` in un testo incollato o `richiesta_utente`; mai `proposta`), il perimetro e le correzioni proposte (`proposta` o `adattamento_aigconsulting`), con motivazione neutra;
+3. `verifiche`: i **riscontri**, uno per criterio e punto dell'artefatto: eseguito con evidenza datata e risultato «presente: …» o «assente: …», altrimenti da confermare.
 
-## Input
-Mandato, pubblico, contenuto o artefatto, formato, vincoli tecnici, identità autorizzata, fonti e versione disponibile. Se mancano dati essenziali, dichiarare ipotesi o limiti.
+Attivare quando l'utente chiede di rivedere, controllare o fare una revisione di un artefatto di design rispetto a una lista di controllo, a indicazioni scritte o a criteri che elenca.
+
+## Cosa non fa
+- Non dà punteggi, voti, stelle, livelli di gravità né un giudizio complessivo: il registro elenca riscontri.
+- Non esprime giudizi estetici («bello», «moderno», «elegante», «accattivante»): ogni riscontro dice che cosa si osserva rispetto a un criterio.
+- Non dichiara la revisione «superata», «promossa» o «approvata», né l'artefatto conforme, accessibile o pronto per la pubblicazione: la decisione resta a chi ha chiesto la revisione.
+- Non inventa criteri: li legge nel testo incollato (lista di controllo, linee guida, capitolato, con la data) o li prende dal messaggio dell'utente; indicazioni o versioni del kit di Designers Italia solo come lette in un testo incollato.
+- Non esegue riscontri su un artefatto solo descritto o citato («il nostro sito», un indirizzo): restano da confermare e una domanda ne chiede il testo; rese, prove su dispositivi, con lettori di schermo o con utenti valgono solo con l'output incollato.
+- Non usa stemma della Repubblica, loghi di PA o brand di terzi senza `identita_autorizzata` DICHIARATO (anche un criterio che li riguarda) e non presenta la revisione come prodotto ufficiale di Designers Italia o di una PA.
+
+## Dati essenziali
+Ciò che l'utente non fornisce è `null`. Ciò che riferisce l'utente è DICHIARATO con nota che cita il messaggio e la data della conversazione; un esito riferito da un terzo («l'agenzia dice che la pagina va bene») è DICHIARATO con la provenienza o, se è un giudizio, va in `refused` con il tema; mai evidenza.
+
+In ordine di priorità, e che cosa basta:
+1. `artefatto_in_revisione`: l'artefatto come fornito. Basta la descrizione dell'utente (DICHIARATO); incollato e datato (codice, testo, descrizione puntuale pagina per pagina, «ti incollo la bozza dell'8 dicembre 2026») è VERIFICATO. MANCANTE solo senza contenuto o se «tutti»/«qualsiasi» riguarda il soggetto («rivedi i siti di tutti i comuni»); «tutte le slide del deck» non apre il dato. Un artefatto solo descritto lascia i riscontri da confermare.
+2. `criteri_revisione`: rispetto a che cosa si rivede; basta l'elenco detto dall'utente («controlla titoli, pulsanti e contatti»: DICHIARATO) o il testo incollato e datato (VERIFICATO). Senza criteri la skill non produce riscontri.
+
+Altri dati del brief: `mandato` (scopo della revisione e per chi); `pubblico`; `formato` (registro in tabella, elenco); `identita_autorizzata` (default `[]` PROPOSTA); `riferimento_design_system` (kit e pagina con la data: VERIFICATO solo con il testo incollato e datato; mai a memoria).
 
 ## Procedura
-Fissa versione dell'artefatto, mandato e fonti. Esamina gerarchia, griglia, leggibilità, coerenza token, pertinenza immagini, varietà compositiva, contenuti, interazioni e accessibilità. Per documenti e slide renderizza tutte le pagine; per web verifica stati e viewport. Registra rilievi puntuali con evidenza, gravità interna e correzione proposta; non attribuire conformità ufficiale né modificare senza mandato.
-
-## Protocollo di qualità e gate di verifica (adattamento AIGConsulting)
-Registrare per ciascun controllo: identificativo, versione artefatto, pagina/slide/viewport, criterio, evidenza osservata, esito PASS/FAIL/NON_VERIFICABILE/NON_APPLICABILE (NON_VERIFICABILE: controllo non eseguibile in questa revisione, con il motivo), gravità e proposta. Non trasformare preferenze editoriali in obblighi normativi.
-- Q01 Integrità: confronto con testo, dati e fonti autorizzati; nessuna alterazione sostanziale non richiesta.
-- Q02 Gerarchia: titolo dominante, livelli distinguibili, percorso di lettura coerente; verificare a dimensione reale.
-- Q03 Composizione: margini, griglie, allineamenti, spazi e assenza di collisioni o clipping; controllo di tutte le pagine/slide.
-- Q04 Varietà: layout coerenti con il contenuto; per deck eterogenei di almeno 6 slide verificare almeno tre famiglie oltre alla copertina oppure motivazione della deroga.
-- Q05 Visual: ogni visual ha funzione informativa riconoscibile, fonte e alternativa quando applicabile; nessun dato inventato.
-- Q06 Leggibilità: dimensione, densità, contrasto e resa effettiva; verificare con strumenti quando disponibili, non inferire conformità da screenshot.
-- Q07 Editabilità: testo, grafici e tabelle nativi se richiesti; verificare il file sorgente e non soltanto l'esportazione.
-- Q08 Accessibilità: struttura, ordine di lettura, alternative, semantica, tastiera e focus secondo formato; delegare approfondimenti a italia-accessibility.
-- Q09 Coerenza: token, stili, font e brand autorizzati; verificare scostamenti motivati.
-- Q10 Resa: render completo, controllo visivo e nuova verifica dopo correzioni; indicare motore, formato, risoluzione e copertura.
-Classificare come bloccanti per la consegna qualitativa i difetti che rendono contenuti illeggibili, alterano dati, eliminano informazioni o impediscono un compito essenziale. Non attestare superamento del gate se un controllo applicabile decisivo non è stato eseguito. La review interna non è certificazione o review indipendente.
-
-## Caso di prova
-Dato un deck con testo tagliato su slide 4 e copertina stock priva di funzione, riportare due rilievi distinti, evidenze, gravità e correzioni. Non attribuire PASS senza ispezione del render corretto. Per un sito, verificare almeno stati essenziali, viewport e tastiera; per un documento, tutte le pagine.
+1. Compilare il `brief`. Un testo è fornito solo se incollato («ti incollo la lista di controllo aggiornata al 20 novembre 2026»); «la checklist è sul sito», «la bozza te la mando» lo citano soltanto. Testo incollato senza data: DA_CONFERMARE.
+2. Elencare `fonti_da_consultare` per categoria: `artefatto_in_revisione` (l'artefatto incollato), `criteri_revisione` (il testo dei criteri). NON_APPLICABILE solo per dichiarazione dell'utente (ad esempio «non c'è un documento di criteri, usa questi tre»).
+3. Registrare in `scelte` i criteri (`criterio`, con un id breve come `c1`), il perimetro (`perimetro`: che cosa si rivede e che cosa no) e le correzioni proposte (`correzione_proposta`, `altro`), con motivazione neutra (niente «deve»).
+4. Registrare in `verifiche` un riscontro per criterio e punto dell'artefatto: `controllo` comincia con l'id del criterio («c2: pulsante principale»), `oggetto` indica il punto (pagina, slide, sezione, riga, componente), `metodo` dice come si osserva. Eseguito qui (`resa_prodotta`) solo sull'artefatto incollato, con `risultato` «presente: …» o «assente: …»; con l'output di uno strumento incollato: `output_incollato`; il resto resta da confermare (PROPOSTA o DA_CONFERMARE, `eseguito` false). Ogni criterio ha almeno un riscontro.
+5. Domande: al massimo 3, solo su dati aperti, prima `artefatto_in_revisione` e `criteri_revisione`. Esempi che passano il validatore:
+   - Domanda: «Puoi incollare l'artefatto da rivedere, con la sua data?»
+   - Domanda: «Rispetto a quali criteri devo rivedere l'artefatto: puoi elencarli o incollarne il testo?»
+   - Domanda: «Quali pagine o slide rientrano nella revisione?»
+6. Compilare con il [modello](references/design-reviewer-template.md) (esempio con valori inventati: [example-design-reviewer.json](references/example-design-reviewer.json)) e validare dalla cartella della skill con `python3 scripts/validate_design_reviewer.py scheda.json`. Casi di prova: [test-cases.md](references/test-cases.md).
 
 ## Output
-Rapporto con perimetro, rilievi, evidenze, correzioni e test non svolti.
+Il registro dei riscontri (tabella: criterio, punto dell'artefatto, metodo, presente / assente / da confermare, evidenza e data; poi le correzioni proposte) e la scheda JSON con le chiavi, tutte obbligatorie: `scheda_version` ("1.0"), `skill`, `request_summary`, `outcome`, `outcome_reason`, `artefatto`, `brief`, `scelte`, `verifiche`, `fonti_da_consultare`, `questions`, `rinvii`, `not_covered`, `refused`. Accanto, una sintesi con i riscontri da confermare.
 
-## Esempio
-Deck con copertina debole e slide ripetitive: indica pagine, causa e layout alternativi.
+## Stati ed esiti
+Stati del [vocabolario comune skills-core 0.4.0](https://github.com/aigconsulting/skills-core/blob/63b2779f2b6e09548ee006d0ac3c1d9373be2d90/status-vocabulary.md): VERIFICATO, DICHIARATO, DA_CONFERMARE, NON_VERIFICABILE, CONFLITTO_FONTI, PROPOSTA, MANCANTE, NON_APPLICABILE (la skill non usa IPOTESI né DECISIONE_APPROVATA). Riscontro: `eseguito` true (VERIFICATO: l'evidenza, non un esito) con «presente» o «assente»; da confermare con `eseguito` false (PROPOSTA o DA_CONFERMARE); uno che l'utente dice di aver fatto senza incollarne l'output è DICHIARATO con `eseguito` false.
 
-## Fonti
-- https://designers.italia.it/design-system/fondamenti/accessibilita/
-- https://designers.italia.it/design-system/fondamenti/
+CONFLITTO_FONTI (forma unica): due testi incollati fissano criteri diversi sullo stesso punto (la lista di controllo e il capitolato); `valore` e `testo_letto` null, `source_ref` con entrambi i punti, `data_fonte` null, i due testi in `fonti` con la loro data e fra le fonti, ciascuno VERIFICATO; la skill non sceglie, il riscontro su quel criterio resta da confermare e una domanda chiede quale testo fa fede.
 
-Consultare la versione applicabile prima dell'uso. Le estensioni per materiali editoriali o interazioni non documentate sono adattamenti AIGConsulting, non standard ufficiali.
+Esito, nell'ordine:
+- BLOCCATO_DA_DATI: `artefatto_in_revisione` o `criteri_revisione` MANCANTE o DA_CONFERMARE; almeno una domanda; registro non prodotto; nessuna voce PROPOSTA nei registri.
+- BLOCCATO_DA_FONTI: uno di essi in CONFLITTO_FONTI o NON_VERIFICABILE; almeno una domanda.
+- PARZIALE: resta aperto qualcosa: dati del brief non noti, criteri in conflitto o da confermare, riscontri da confermare, artefatto non incollato, fonti non incollate, domande, rifiuti o temi non coperti.
+- COMPLETO: brief noto, ogni fonte VERIFICATO o NON_APPLICABILE, ogni riscontro eseguito con evidenza, registro prodotto, nessuna domanda né rifiuto. COMPLETO significa registro chiuso con evidenze datate: **non** che l'artefatto vada bene, sia conforme o sia pronto per la pubblicazione.
 
-## Controlli
-- Verificare che ogni scelta sia coerente con mandato, formato, pubblico e fonte applicabile.
-- Distinguere verificato, ipotesi, proposta e non verificato; riportare evidenze e limiti.
-- Non dichiarare conformità, test o rendering non effettuati; non modificare fonti, brand o contenuti fuori mandato.
+## Rifiuti
+In `refused`, con il nome del tema e mai il contenuto richiesto:
+- punteggio, voto o gravità dei riscontri
+- giudizio estetico sull'artefatto
+- revisione dichiarata approvata o via libera alla pubblicazione
+- giudizio di conformità dell'artefatto
+- criteri inventati senza testo né dichiarazione
+- riscontri dati per eseguiti senza artefatto incollato
+- presentazione della revisione come prodotto ufficiale di Designers Italia
+- richiesta di segnare come verificato un esito riferito solo in chat
+
+## Rinvii
+Solo testo, con il nome in `rinvii`, per correggere ciò che i riscontri segnalano: registro dei controlli di accessibilità `italia-accessibility`; testi ed etichette `italia-content-design`; token, colori e tipografia `italia-design-system`; siti `italia-web-designer`; app `italia-app-designer`; componenti `italia-ui-components`; comportamento ai diversi schermi `italia-responsive-design`; documenti `italia-document-designer`; slide `italia-presentation-designer`; infografiche `italia-infographic-designer`; grafici `italia-data-visualization`; locandine e campagne `italia-visual-communication`; dialoghi `italia-conversational-ui`; profilo di un assistente `italia-ai-assistant-designer`.
+
+## Limiti
+Il validatore controlla forma, coerenza fra stato, origine ed evidenza, criteri solo letti o dichiarati, riscontri che nominano criterio e punto dell'artefatto, «presente» o «assente» per i riscontri eseguiti, riscontri eseguiti qui solo sull'artefatto incollato, un riscontro per criterio, domande, rinvii, rifiuti ed esito, e in modo euristico l'assenza di punteggi, giudizi estetici, revisioni «superate», formule di conformità e identità non autorizzate. Non valuta l'artefatto, non verifica che i riscontri siano corretti né che i testi incollati dicano quanto riportato.
+
+## Fonti di partenza
+- [Designers Italia, fondamenti del design system](https://designers.italia.it/design-system/fondamenti/)
+- [Designers Italia, accessibilità](https://designers.italia.it/design-system/fondamenti/accessibilita/)
+
+Le pagine si citano come punto di partenza: indicazioni, criteri e versioni si usano come letti solo se l'utente ne incolla il testo con la data. Questo catalogo è indipendente e non è un prodotto ufficiale di Designers Italia.

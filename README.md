@@ -35,6 +35,8 @@ Nelle skill pilotate l'artefatto di design (alberatura, wireframe, specifica, te
 
 La scheda riporta anche l'artefatto prodotto (o perché non lo è), le fonti da consultare, al massimo tre domande, rifiuti, temi non coperti, rinvii ad altre skill del catalogo e l'esito (COMPLETO, PARZIALE, BLOCCATO_DA_DATI, BLOCCATO_DA_FONTI) secondo regole deterministiche. COMPLETO vuol dire scheda chiusa con evidenze datate, non conformità.
 
+Una skill può aggiungere una sezione propria: l'orchestratore registra il `piano` di composizione (passi in ordine, skill del catalogo, prerequisiti con il loro stato; un passo è pronto solo se i dati essenziali della sua skill sono noti); la revisione usa il registro delle verifiche come registro dei riscontri (presente, assente, da confermare).
+
 Confini comuni: nessuna formula di conformità o certificazione e nessuna dichiarazione di accessibilità redatta per l'ente; nessuno stemma, logo di PA o brand di terzi senza identità autorizzata dichiarata; versioni del kit, soglie WCAG e misure solo come lette in un testo incollato; nessun dato personale reale negli esempi.
 
 `scripts/show_contrast.py` mostra passo per passo il calcolo del rapporto di contrasto fra due colori esadecimali, senza soglie né giudizi; è copiato nelle skill che lo usano.
@@ -53,12 +55,16 @@ Confini comuni: nessuna formula di conformità o certificazione e nessuna dichia
 - [italia-presentation-designer](italia-presentation-designer/SKILL.md)
 - [italia-infographic-designer](italia-infographic-designer/SKILL.md)
 - [italia-data-visualization](italia-data-visualization/SKILL.md)
+- [italia-visual-communication](italia-visual-communication/SKILL.md)
+- [italia-ai-assistant-designer](italia-ai-assistant-designer/SKILL.md)
+- [italia-design-reviewer](italia-design-reviewer/SKILL.md)
+- [italia-design-orchestrator](italia-design-orchestrator/SKILL.md)
 
-Le altre skill restano nella forma storica finché non vengono pilotate.
+Tutte le 16 skill del catalogo sono pilotate; `scripts/check_catalog.py` richiede la forma pilotata per ciascuna.
 
 ## Verifica
 
-`python3 scripts/check_catalog.py` controlla indice, frontmatter e struttura minima (forma storica o pilotata); non valida risultati grafici, accessibilità o efficacia agentica. Per le skill pilotate: `python3 <skill>/scripts/check_skill.py`, `python3 <skill>/scripts/test_<nome>.py`, `python3 scripts/test_validator_common.py`, `python3 scripts/sync_common.py --check` (copie dei moduli comuni), `python3 scripts/check_index.py` (versioni e file del catalogo; `--print-recipe` per ricalcolarle) e il validatore di ogni skill sul proprio esempio, anche da copia isolata. La stessa sequenza gira in CI.
+`python3 scripts/check_catalog.py` controlla indice, frontmatter, sezioni del modello e voci di `index.json` con versione e file; non valida risultati grafici, accessibilità o efficacia agentica. Per ogni skill: `python3 <skill>/scripts/check_skill.py`, `python3 <skill>/scripts/test_<nome>.py`, `python3 scripts/test_validator_common.py`, `python3 scripts/sync_common.py --check` (copie dei moduli comuni), `python3 scripts/check_index.py` (versioni e file del catalogo; `--print-recipe` per ricalcolarle) e il validatore di ogni skill sul proprio esempio, anche da copia isolata. La stessa sequenza gira in CI.
 
 ## Fonti
 

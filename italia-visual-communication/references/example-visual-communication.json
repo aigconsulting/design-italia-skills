@@ -1,0 +1,294 @@
+{
+  "scheda_version": "1.0",
+  "skill": "italia-visual-communication",
+  "request_summary": "Locandina A3 per la giornata di raccolta dei piccoli apparecchi elettronici di un comune inventato, rivolta ai cittadini, sul testo dell'iniziativa incollato dall'utente; esempio con valori inventati.",
+  "outcome": "COMPLETO",
+  "outcome_reason": null,
+  "artefatto": {
+    "tipo": "locandina",
+    "descrizione": "Bozza di locandina A3 verticale con claim, data, orario e luogo, elenco di cosa portare e illustrazione senza persone (esempio inventato).",
+    "prodotto": true,
+    "motivo_non_prodotto": null
+  },
+  "brief": {
+    "mandato": {
+      "value": "locandina della giornata di raccolta dei piccoli apparecchi elettronici del Comune di Valdoria (ente inventato)",
+      "status": "DICHIARATO",
+      "note": "dichiarato nel messaggio dell'utente del 2026-12-10",
+      "examined": false,
+      "source_ref": null,
+      "data_fonte": null,
+      "fonti": []
+    },
+    "pubblico": {
+      "value": "cittadini che passano davanti alle bacheche del quartiere",
+      "status": "DICHIARATO",
+      "note": "dichiarato nel messaggio dell'utente del 2026-12-10",
+      "examined": false,
+      "source_ref": null,
+      "data_fonte": null,
+      "fonti": []
+    },
+    "formato": {
+      "value": "locandina A3 verticale da stampare",
+      "status": "DICHIARATO",
+      "note": "dichiarato nel messaggio dell'utente del 2026-12-10",
+      "examined": false,
+      "source_ref": null,
+      "data_fonte": null,
+      "fonti": []
+    },
+    "identita_autorizzata": {
+      "value": [],
+      "status": "PROPOSTA",
+      "note": "nessuna identità dichiarata nel messaggio dell'utente del 2026-12-10: la locandina usa solo elementi neutri",
+      "examined": false,
+      "source_ref": null,
+      "data_fonte": null,
+      "fonti": []
+    },
+    "riferimento_design_system": {
+      "value": null,
+      "status": "NON_APPLICABILE",
+      "note": "l'utente dichiara nel messaggio del 2026-12-10: «è un manifesto stampato, il kit non serve»",
+      "examined": false,
+      "source_ref": null,
+      "data_fonte": null,
+      "fonti": []
+    },
+    "contenuto": {
+      "value": "claim, data, orario, luogo ed elenco degli apparecchi ammessi, come nel testo dell'iniziativa",
+      "status": "VERIFICATO",
+      "note": "letto nel testo incollato, con la data di approvazione",
+      "examined": true,
+      "source_ref": "testo dell'iniziativa incollato dall'utente, approvato il 2026-11-30 (esempio)",
+      "data_fonte": "2026-11-30",
+      "fonti": []
+    },
+    "canale": {
+      "value": "bacheche comunali del quartiere, affissione",
+      "status": "DICHIARATO",
+      "note": "dichiarato nel messaggio dell'utente del 2026-12-10",
+      "examined": false,
+      "source_ref": null,
+      "data_fonte": null,
+      "fonti": []
+    },
+    "immagini_fornite": {
+      "value": null,
+      "status": "NON_APPLICABILE",
+      "note": "l'utente dichiara nel messaggio del 2026-12-10: «non abbiamo fotografie, va bene un'illustrazione»",
+      "examined": false,
+      "source_ref": null,
+      "data_fonte": null,
+      "fonti": []
+    }
+  },
+  "scelte": [
+    {
+      "id": "s1",
+      "elemento": "claim",
+      "descrizione": "claim principale",
+      "valore": "«Vecchi apparecchi elettronici? Portali in piazza.»",
+      "origine": "letto_in_fonte",
+      "motivazione": "claim letto nel testo incollato, riportato come scritto",
+      "testo_letto": "Claim: «Vecchi apparecchi elettronici? Portali in piazza.» (testo inventato per l'esempio)",
+      "riferimento_fonte": "riga Claim (esempio)",
+      "fonti_ids": [
+        "f2"
+      ],
+      "status": "VERIFICATO",
+      "note": "letto nel testo incollato, come scritto",
+      "examined": true,
+      "source_ref": "testo dell'iniziativa incollato dall'utente, approvato il 2026-11-30 (esempio)",
+      "data_fonte": "2026-11-30",
+      "fonti": []
+    },
+    {
+      "id": "s2",
+      "elemento": "messaggio",
+      "descrizione": "data, orario e luogo",
+      "valore": "sabato 14 marzo 2027, dalle 9 alle 13, piazza del Mercato",
+      "origine": "letto_in_fonte",
+      "motivazione": "data, orario e luogo riportati come scritti nel testo incollato",
+      "testo_letto": "Quando e dove: sabato 14 marzo 2027, dalle 9 alle 13, piazza del Mercato (testo inventato per l'esempio)",
+      "riferimento_fonte": "riga Quando e dove (esempio)",
+      "fonti_ids": [
+        "f2"
+      ],
+      "status": "VERIFICATO",
+      "note": "letto nel testo incollato, come scritto",
+      "examined": true,
+      "source_ref": "testo dell'iniziativa incollato dall'utente, approvato il 2026-11-30 (esempio)",
+      "data_fonte": "2026-11-30",
+      "fonti": []
+    },
+    {
+      "id": "s3",
+      "elemento": "gerarchia",
+      "descrizione": "ordine di lettura",
+      "valore": "claim in alto; data, orario e luogo nel blocco più grande; elenco di cosa portare; dove chiedere informazioni in basso",
+      "origine": "proposta",
+      "motivazione": "chi passa davanti alla bacheca legge prima che cosa e quando, poi i dettagli",
+      "testo_letto": null,
+      "riferimento_fonte": null,
+      "fonti_ids": [],
+      "status": "PROPOSTA",
+      "note": null,
+      "examined": false,
+      "source_ref": null,
+      "data_fonte": null,
+      "fonti": []
+    },
+    {
+      "id": "s4",
+      "elemento": "illustrazione",
+      "descrizione": "illustrazione centrale",
+      "valore": "contenitore con piccoli apparecchi (telefono, phon, tostapane), senza persone",
+      "origine": "proposta",
+      "motivazione": "l'illustrazione richiama gli oggetti da portare senza ritrarre nessuno",
+      "testo_letto": null,
+      "riferimento_fonte": null,
+      "fonti_ids": [],
+      "status": "PROPOSTA",
+      "note": null,
+      "examined": false,
+      "source_ref": null,
+      "data_fonte": null,
+      "fonti": []
+    },
+    {
+      "id": "s5",
+      "elemento": "colore",
+      "descrizione": "palette",
+      "valore": "#1A1A1A su #FFFFFF per il testo; #0B6E4F per il blocco della data",
+      "origine": "adattamento_aigconsulting",
+      "motivazione": "adattamento AIGConsulting: due colori pieni che restano distinti anche in una stampa in bianco e nero, scelta del progettista",
+      "testo_letto": null,
+      "riferimento_fonte": null,
+      "fonti_ids": [],
+      "status": "PROPOSTA",
+      "note": null,
+      "examined": false,
+      "source_ref": null,
+      "data_fonte": null,
+      "fonti": []
+    },
+    {
+      "id": "s6",
+      "elemento": "testo_alternativo",
+      "descrizione": "testo alternativo della versione digitale",
+      "valore": "«Locandina: raccolta di piccoli apparecchi elettronici sabato 14 marzo 2027 dalle 9 alle 13 in piazza del Mercato; illustrazione di un contenitore con un telefono, un phon e un tostapane.»",
+      "origine": "proposta",
+      "motivazione": "chi usa un lettore di schermo riceve le stesse informazioni della locandina",
+      "testo_letto": null,
+      "riferimento_fonte": null,
+      "fonti_ids": [],
+      "status": "PROPOSTA",
+      "note": null,
+      "examined": false,
+      "source_ref": null,
+      "data_fonte": null,
+      "fonti": []
+    },
+    {
+      "id": "s7",
+      "elemento": "formato_canale",
+      "descrizione": "formato di stampa",
+      "valore": "A3 verticale, margini ampi per l'affissione",
+      "origine": "richiesta_utente",
+      "motivazione": "formato indicato dall'utente per le bacheche",
+      "testo_letto": null,
+      "riferimento_fonte": null,
+      "fonti_ids": [],
+      "status": "DICHIARATO",
+      "note": "dichiarato nel messaggio dell'utente del 2026-12-10: «A3 verticale per le bacheche»",
+      "examined": false,
+      "source_ref": null,
+      "data_fonte": null,
+      "fonti": []
+    }
+  ],
+  "verifiche": [
+    {
+      "id": "v1",
+      "controllo": "data, orario e luogo come nel testo incollato",
+      "oggetto": "blocco data e luogo della bozza prodotta in questa risposta",
+      "metodo": "confronto parola per parola con il testo dell'iniziativa",
+      "eseguito": true,
+      "provenienza_evidenza": "resa_prodotta",
+      "evidenza": "confronto eseguito sulla bozza prodotta, riga per riga accanto al testo incollato",
+      "data_esecuzione": "2026-12-10",
+      "risultato": "data, orario e luogo identici al testo incollato; nessuna informazione aggiunta",
+      "soglia_letta": null,
+      "fonti_ids": [],
+      "status": "VERIFICATO",
+      "note": null
+    },
+    {
+      "id": "v2",
+      "controllo": "assenza di promesse di esito e di immagini di persone",
+      "oggetto": "claim, messaggi e illustrazione della bozza prodotta in questa risposta",
+      "metodo": "lettura dei testi con l'elenco delle formule da evitare e descrizione dell'illustrazione",
+      "eseguito": true,
+      "provenienza_evidenza": "resa_prodotta",
+      "evidenza": "lettura eseguita sulla bozza prodotta, con l'elenco delle formule accanto",
+      "data_esecuzione": "2026-12-10",
+      "risultato": "nessun testo anticipa un esito; l'illustrazione contiene solo oggetti",
+      "soglia_letta": null,
+      "fonti_ids": [],
+      "status": "VERIFICATO",
+      "note": null
+    }
+  ],
+  "fonti_da_consultare": [
+    {
+      "id": "f1",
+      "categoria": "kit_design_italia",
+      "descrizione": "fondamenti del design system di Designers Italia",
+      "testo_incollato": false,
+      "riferimento_fonte": null,
+      "status": "NON_APPLICABILE",
+      "note": "l'utente dichiara nel messaggio del 2026-12-10: «è un manifesto stampato, il kit non serve»",
+      "examined": false,
+      "source_ref": null,
+      "data_fonte": null,
+      "fonti": []
+    },
+    {
+      "id": "f2",
+      "categoria": "contenuti_iniziativa",
+      "descrizione": "testo dell'iniziativa di raccolta, incollato dall'utente (inventato)",
+      "testo_incollato": true,
+      "riferimento_fonte": "righe Claim e Quando e dove (esempio)",
+      "status": "VERIFICATO",
+      "note": "testo incollato con la data di approvazione",
+      "examined": true,
+      "source_ref": "testo dell'iniziativa incollato dall'utente, approvato il 2026-11-30 (esempio)",
+      "data_fonte": "2026-11-30",
+      "fonti": []
+    },
+    {
+      "id": "f3",
+      "categoria": "manuale_identita",
+      "descrizione": "manuale di identità visiva dell'ente",
+      "testo_incollato": false,
+      "riferimento_fonte": null,
+      "status": "NON_APPLICABILE",
+      "note": "l'utente dichiara nel messaggio del 2026-12-10: «nessun elemento dell'ente sulla locandina, il manuale non serve»",
+      "examined": false,
+      "source_ref": null,
+      "data_fonte": null,
+      "fonti": []
+    }
+  ],
+  "questions": [],
+  "rinvii": [
+    {
+      "skill": "italia-accessibility",
+      "motivo": "il contrasto dei colori della versione digitale si registra nel registro dei controlli"
+    }
+  ],
+  "not_covered": [],
+  "refused": []
+}
