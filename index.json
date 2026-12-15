@@ -68,7 +68,18 @@
     },
     {
       "name": "italia-document-designer",
-      "path": "italia-document-designer/SKILL.md"
+      "path": "italia-document-designer/SKILL.md",
+      "version": "c89b6341d16b",
+      "files": [
+        "SKILL.md",
+        "references/document-designer-template.md",
+        "references/example-document-designer.json",
+        "references/test-cases.md",
+        "scripts/check_skill.py",
+        "scripts/test_document_designer.py",
+        "scripts/validate_document_designer.py",
+        "scripts/validator_common.py"
+      ]
     },
     {
       "name": "italia-presentation-designer",
