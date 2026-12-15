@@ -5,7 +5,8 @@ Sorgenti uniche in scripts/ alla radice del repo; ogni skill installata da sola 
 senza il resto del repo:
 - `validator_common.py`: in ogni cartella italia-*/scripts/ che contiene un validate_*.py che importa `validator_common`;
 - `show_contrast.py`: in ogni skill pilotata la cui SKILL.md cita `scripts/show_contrast.py` (oggi italia-design-system,
-  che dichiara le coppie di colori, e italia-accessibility, che registra il calcolo come controllo eseguito).
+  che dichiara le coppie di colori, italia-accessibility, che registra il calcolo come controllo eseguito, e
+  italia-data-visualization, che calcola il contrasto della palette del grafico e rinvia la soglia ad accessibility).
 
 Uso:
   python3 scripts/sync_common.py          copia le sorgenti nelle skill (crea o sovrascrive le copie)

@@ -113,7 +113,19 @@
     },
     {
       "name": "italia-data-visualization",
-      "path": "italia-data-visualization/SKILL.md"
+      "path": "italia-data-visualization/SKILL.md",
+      "version": "60a0a134ff1b",
+      "files": [
+        "SKILL.md",
+        "references/data-visualization-template.md",
+        "references/example-data-visualization.json",
+        "references/test-cases.md",
+        "scripts/check_skill.py",
+        "scripts/show_contrast.py",
+        "scripts/test_data_visualization.py",
+        "scripts/validate_data_visualization.py",
+        "scripts/validator_common.py"
+      ]
     },
     {
       "name": "italia-visual-communication",

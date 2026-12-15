@@ -52,6 +52,7 @@ Confini comuni: nessuna formula di conformità o certificazione e nessuna dichia
 - [italia-document-designer](italia-document-designer/SKILL.md)
 - [italia-presentation-designer](italia-presentation-designer/SKILL.md)
 - [italia-infographic-designer](italia-infographic-designer/SKILL.md)
+- [italia-data-visualization](italia-data-visualization/SKILL.md)
 
 Le altre skill restano nella forma storica finché non vengono pilotate.
 

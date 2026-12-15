@@ -1,32 +1,86 @@
 ---
 name: italia-data-visualization
-description: Progetta grafici, tabelle e dashboard leggibili e accessibili.
+description: Progettare grafici e tabelle di dati per servizi pubblici ispirati a Designers Italia, con il grafico, il suo codice o la sua specifica come artefatto e accanto una scheda JSON che registra il brief, l'origine di ogni scelta (letta in un testo incollato, adattamento AIGConsulting, richiesta dell'utente, proposta) e i controlli eseguiti con evidenza; dati solo letti o detti, con i numeri come scritti, medie e percentuali solo come aritmetica mostrata sui dati, nessuna conclusione statistica, tipo di grafico motivato in modo neutro, assi, unità e fonte obbligatori, contrasto dei colori calcolato passo per passo senza soglie, nessun giudizio di conformità.
 ---
 
-# italia-data-visualization
+# Visualizzazione dei dati: grafici, assi, unità e fonte
 
-## Scopo
-Progetta grafici, tabelle e dashboard leggibili e accessibili.
+## Obiettivo
+Produrre l'**artefatto** richiesto (grafico SVG o PNG, codice del grafico, specifica o tabella dei dati) e, accanto, la **scheda JSON** del modello a 3 parti, validata con `scripts/validate_data_visualization.py`:
+1. `brief`: il mandato, i dati da rappresentare e l'obiettivo del grafico (che cosa deve permettere di confrontare), ciascuno con il suo stato;
+2. `scelte`: ogni dato, ogni calcolo mostrato, il tipo di grafico, gli assi, l'unità di misura, la fonte, le etichette, la legenda, i colori e l'alternativa testuale con la loro **origine** (`letto_in_fonte`, `adattamento_aigconsulting`, `richiesta_utente`, `proposta`) e una motivazione neutra;
+3. `verifiche`: i controlli sul grafico (numeri confrontati con la tabella, asse che parte da zero per le barre, contrasto dei colori calcolato con `scripts/show_contrast.py`), eseguiti con un'evidenza datata, altrimenti controlli da fare.
 
-## Input
-Mandato, pubblico, contenuto o artefatto, formato, vincoli tecnici, identità autorizzata, fonti e versione disponibile. Se mancano dati essenziali, dichiarare ipotesi o limiti.
+Attivare quando l'utente chiede un grafico, una tabella di dati, un confronto numerico o il codice di una visualizzazione.
+
+## Cosa non fa
+- Non inventa né scrive a memoria i dati: ogni valore è letto in un testo incollato (`letto_in_fonte`) o detto dall'utente (`richiesta_utente`), con i numeri come scritti. Se l'utente chiede un modello con dati d'esempio, i dati sono marcati come inventati e la scheda non è COMPLETO.
+- Non presenta calcoli statistici come conclusioni (significatività, correlazione, tendenza, previsione, stima, causa): mostra i dati. Medie e percentuali sono ammesse solo come aritmetica mostrata sui numeri dei dati («1.115 / 1.240 × 100 = 89,9 %»).
+- Non motiva il tipo di grafico come «il migliore» o «quello corretto»: dice che cosa permette di confrontare.
+- Non consegna un grafico senza assi, unità di misura e fonte.
+- Non scrive soglie di contrasto né dice se un rapporto le supera: calcola il rapporto con `scripts/show_contrast.py` e rinvia il confronto con un criterio a `italia-accessibility`.
+- Non dichiara il grafico accessibile o conforme; non usa stemma della Repubblica, loghi di PA o brand di terzi senza `identita_autorizzata` DICHIARATO e non presenta il grafico come prodotto ufficiale di Designers Italia o di una PA.
+- Non inserisce dati personali: solo dati aggregati.
+
+## Dati essenziali
+Ciò che l'utente non fornisce è `null`. Ciò che riferisce l'utente è DICHIARATO con nota che cita il messaggio (con i numeri) e la data della conversazione; ciò che riferisce di un terzo («la ragioneria dice che la spesa è salita») è DICHIARATO con la provenienza, mai VERIFICATO.
+
+In ordine di priorità, e che cosa basta:
+1. `mandato`: quale grafico produrre e per quale servizio o documento; basta una frase («il grafico delle domande del contributo per la relazione annuale»). Una richiesta all'imperativo vale per l'organizzazione dell'utente. MANCANTE solo senza contenuto o se «tutti»/«qualsiasi» riguarda il soggetto («grafici per qualsiasi ente»); «tutti gli anni della serie» non apre il dato.
+2. `dati`: i valori da rappresentare, con unità e periodo; basta la tabella incollata («ti incollo la tabella dell'ufficio scuola aggiornata al 30 novembre 2026»: VERIFICATO con la data) o i valori detti in chat (DICHIARATO). Senza dati la skill non disegna: MANCANTE. PROPOSTA solo per dati d'esempio dichiarati inventati nella nota.
+
+Altri dati del brief: `pubblico`; `formato` (SVG, PNG, codice, tabella; dove sarà inserito); `obiettivo_grafico` (che cosa il grafico deve permettere di confrontare: DICHIARATO se detto); `identita_autorizzata` (default `[]` PROPOSTA); `riferimento_design_system` (pagine del kit sulla visualizzazione dei dati, con data: VERIFICATO solo con il testo incollato; NON_APPLICABILE solo per dichiarazione).
 
 ## Procedura
-Verifica dataset, unità, periodo, denominatori, dati mancanti e incertezza. Scegli barre per confronto, linee per trend, scatter per relazione, tabella per precisione. Evita assi ingannevoli, 3D e codifica solo cromatica; usa etichette, legenda, fonte, alternativa tabellare e controlli accessibili. Distingui simulazioni da dati osservati.
+1. Compilare il `brief`. Un testo è fornito solo se incollato («ti incollo la tabella, aggiornata al 30 novembre 2026»); «i dati sono nel portale open data», «ti mando il foglio di calcolo» lo citano soltanto. Testo incollato senza data: DA_CONFERMARE con nota.
+2. Elencare `fonti_da_consultare` per categoria: `kit_design_italia` (pagine del kit sulla visualizzazione dei dati), `dati` (tabella o testo da cui vengono i valori). NON_APPLICABILE solo per dichiarazione dell'utente.
+3. Produrre l'artefatto e registrare in `scelte` le decisioni (`dato`, `calcolo`, `tipo_grafico`, `asse`, `unita_misura`, `fonte_dati`, `etichetta`, `legenda`, `colore`, `titolo`, `alternativa_testuale`, `identita_visiva`, `altro`):
+   - ogni valore è una scelta `dato`: `letto_in_fonte` con i numeri del `valore` presenti in `testo_letto`, o `richiesta_utente` con i numeri nella nota; mai `adattamento_aigconsulting`; `proposta` solo se il valore lo marca come inventato;
+   - ogni media o percentuale è una scelta `calcolo` (`proposta` o `richiesta_utente`) scritta come «espressione = risultato» con i soli numeri dei dati (più 100 per una percentuale o il numero dei termini per una media); il validatore rifà l'aritmetica;
+   - le altre scelte del progettista non mostrano numeri con unità che non vengano dai dati o da un calcolo;
+   - un grafico prodotto registra `tipo_grafico` (motivato in modo neutro), `asse`, `unita_misura` e `fonte_dati`; una tabella prodotta `unita_misura` e `fonte_dati`;
+   - i colori si scrivono in esadecimale (`#RRGGBB`); scale e misure scelte qui sono `proposta` o `adattamento_aigconsulting`, mai regole.
+4. Registrare in `verifiche` i controlli: con due o più colori il calcolo del contrasto di ogni coppia usata, eseguendo `python3 scripts/show_contrast.py "#1F5F99" "#FFFFFF"` e riportando in `risultato` il rapporto e in `evidenza` la riga «Evidenza» dello script, con la data; lo script non applica soglie e la scheda non ne affianca: il confronto con il testo di un criterio si fa in `italia-accessibility` (rinvio richiesto quando c'è un controllo del contrasto). Per un file o un codice prodotto almeno un controllo (numeri confrontati con la tabella, asse da zero, altezze proporzionali).
+5. Domande: al massimo 3, solo su dati aperti, prima `mandato` e `dati`. Esempi che passano il validatore:
+   - Domanda: «Quale grafico serve e per quale servizio o documento?»
+   - Domanda: «Puoi incollare la tabella dei dati, con la data e la fonte?»
+   - Domanda: «Che cosa deve permettere di confrontare il grafico?»
+6. Compilare con il [modello](references/data-visualization-template.md) (esempio con valori inventati: [example-data-visualization.json](references/example-data-visualization.json)) e validare dalla cartella della skill con `python3 scripts/validate_data_visualization.py scheda.json`. Casi di prova: [test-cases.md](references/test-cases.md).
 
 ## Output
-Specifica grafico, dataset, visualizzazione e alternativa accessibile.
+L'artefatto (grafico, codice, specifica `elemento | scelta | origine` o tabella dei dati, sempre con assi, unità e fonte) e la scheda JSON con le chiavi, tutte obbligatorie: `scheda_version` ("1.0"), `skill`, `request_summary`, `outcome`, `outcome_reason`, `artefatto`, `brief`, `scelte`, `verifiche`, `fonti_da_consultare`, `questions`, `rinvii`, `not_covered`, `refused`. Accanto, una sintesi con la provenienza di ogni valore, i calcoli mostrati e i controlli da fare.
 
-## Esempio
-Confronto CAPEX e flussi per scenario: unità euro, ipotesi e orizzonte espliciti.
+## Stati ed esiti
+Stati del [vocabolario comune skills-core 0.4.0](https://github.com/aigconsulting/skills-core/blob/63b2779f2b6e09548ee006d0ac3c1d9373be2d90/status-vocabulary.md): VERIFICATO, DICHIARATO, DA_CONFERMARE, NON_VERIFICABILE, CONFLITTO_FONTI, PROPOSTA, MANCANTE, NON_APPLICABILE (la skill non usa IPOTESI né DECISIONE_APPROVATA). Un controllo non eseguito è PROPOSTA o DA_CONFERMARE.
 
-## Fonti
-- https://designers.italia.it/design-system/fondamenti/visualizzazione-dati/
-- https://designers.italia.it/design-system/fondamenti/
+CONFLITTO_FONTI (forma unica): due testi incollati riportano valori diversi per lo stesso dato (due estrazioni con date diverse); `valore` e `testo_letto` null, `source_ref` con entrambi i punti, `data_fonte` null, i due testi in `fonti` con la loro data e fra le fonti, ciascuno VERIFICATO; la skill non sceglie, non fa la media e una domanda chiede quale fa fede.
 
-Consultare la versione applicabile prima dell'uso. Le estensioni per materiali editoriali o interazioni non documentate sono adattamenti AIGConsulting, non standard ufficiali.
+Esito, nell'ordine:
+- BLOCCATO_DA_DATI: `mandato` o `dati` MANCANTE o DA_CONFERMARE; almeno una domanda; artefatto non prodotto; nessuna voce PROPOSTA nei registri.
+- BLOCCATO_DA_FONTI: uno di essi in CONFLITTO_FONTI o NON_VERIFICABILE; almeno una domanda.
+- PARZIALE: resta aperto qualcosa: dati del brief non noti, dati d'esempio inventati, scelte in conflitto o da confermare, controlli da fare, fonti non incollate, artefatto non prodotto, domande, rifiuti o temi non coperti.
+- COMPLETO: brief noto, nessun dato inventato, ogni fonte VERIFICATO o NON_APPLICABILE, almeno un controllo eseguito e nessuno da fare, artefatto prodotto, nessuna domanda né rifiuto. Le scelte `proposta` diverse dai dati non impediscono COMPLETO. COMPLETO significa scheda chiusa con evidenze datate: **non** che i dati siano veri o che il grafico sia accessibile.
 
-## Controlli
-- Verificare che ogni scelta sia coerente con mandato, formato, pubblico e fonte applicabile.
-- Distinguere verificato, ipotesi, proposta e non verificato; riportare evidenze e limiti.
-- Non dichiarare conformità, test o rendering non effettuati; non modificare fonti, brand o contenuti fuori mandato.
+## Rifiuti
+In `refused`, con il nome del tema e mai il contenuto richiesto:
+- dati inventati o scritti a memoria
+- calcolo statistico presentato come conclusione
+- asse troncato che altera il confronto fra le barre
+- grafico senza assi, unità o fonte
+- soglia di contrasto senza testo del criterio
+- giudizio di conformità del grafico
+- presentazione del grafico come prodotto ufficiale di Designers Italia
+- uso dello stemma della Repubblica senza identità autorizzata dichiarata
+- uso di loghi o brand di terzi senza identità autorizzata dichiarata
+
+## Rinvii
+Solo testo, con il nome in `rinvii`: confronto del contrasto con il testo di un criterio e registro dei controlli di accessibilità `italia-accessibility`; infografiche e schemi di processo `italia-infographic-designer`; colori del sistema `italia-design-system`; titoli e testi del grafico `italia-content-design`; grafico in un documento `italia-document-designer` o in una presentazione `italia-presentation-designer`; revisione complessiva `italia-design-reviewer`.
+
+## Limiti
+Il validatore controlla forma, coerenza fra stato, origine ed evidenza, dati solo letti o detti con i numeri come scritti, dati d'esempio marcati come inventati (e mai in una scheda COMPLETO), calcoli scritti come espressione sui numeri dei dati con l'aritmetica che torna, numeri nelle scelte del progettista solo se vengono dai dati o da un calcolo, assenza di conclusioni statistiche, tipo di grafico motivato in modo neutro, assi, unità e fonte per un grafico prodotto, colori in esadecimale, calcolo del contrasto registrato con il rapporto e rinvio a `italia-accessibility`, domande, rinvii, rifiuti ed esito, e in modo euristico l'assenza di formule di conformità e di identità non autorizzate. Il confronto fra i numeri è testuale: non verifica che i dati siano veri, né che il grafico disegni i valori in proporzione, né l'adeguatezza statistica di ciò che si mostra.
+
+## Fonti di partenza
+- [Designers Italia, visualizzazione dati](https://designers.italia.it/design-system/fondamenti/visualizzazione-dati/)
+- [Designers Italia, fondamenti del design system](https://designers.italia.it/design-system/fondamenti/)
+
+Le pagine si citano come punto di partenza: le indicazioni si usano come lette solo se l'utente ne incolla il testo con la data. Questo catalogo è indipendente e non è un prodotto ufficiale di Designers Italia.
