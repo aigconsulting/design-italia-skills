@@ -38,7 +38,18 @@
     },
     {
       "name": "italia-app-designer",
-      "path": "italia-app-designer/SKILL.md"
+      "path": "italia-app-designer/SKILL.md",
+      "version": "fd4abcbb25b7",
+      "files": [
+        "SKILL.md",
+        "references/app-designer-template.md",
+        "references/example-app-designer.json",
+        "references/test-cases.md",
+        "scripts/check_skill.py",
+        "scripts/test_app_designer.py",
+        "scripts/validate_app_designer.py",
+        "scripts/validator_common.py"
+      ]
     },
     {
       "name": "italia-ui-components",

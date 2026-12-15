@@ -1,32 +1,79 @@
 ---
 name: italia-app-designer
-description: Progetta applicazioni, dashboard operative e workspace documentali.
+description: Progettare applicazioni e servizi digitali di enti pubblici (flussi, schermate, navigazione e stati vuoto, caricamento ed errore) per i compiti di un pubblico dichiarato, ispirandosi a Designers Italia, con l'artefatto come prodotto e accanto una scheda JSON che registra il brief, l'origine di ogni scelta (letta in un testo incollato, adattamento AIGConsulting, richiesta dell'utente, proposta) e i controlli eseguiti con evidenza; regole di piattaforma (iOS, Android) solo come lette nel testo incollato, nessuna dichiarazione di usabilità senza prova con evidenza, nessun giudizio di conformità.
 ---
 
-# italia-app-designer
+# App e servizi digitali: flussi, schermate, stati e navigazione
 
-## Scopo
-Progetta applicazioni, dashboard operative e workspace documentali.
+## Obiettivo
+Produrre l'**artefatto** richiesto (flussi, mappa delle schermate, wireframe, specifica degli stati o prototipo) e, accanto, la **scheda JSON** del modello a 3 parti, validata con `scripts/validate_app_designer.py`:
+1. `brief`: il mandato, il pubblico, i compiti principali e le piattaforme, ciascuno con il suo stato;
+2. `scelte`: ogni flusso, schermata, stato, azione o voce di navigazione con la sua **origine** (`letto_in_fonte`, `adattamento_aigconsulting`, `richiesta_utente`, `proposta`) e una motivazione neutra;
+3. `verifiche`: i controlli sull'artefatto prodotto (copertura dei compiti, stati definiti per ogni schermata, percorsi di recupero dagli errori), eseguiti con un'evidenza datata, altrimenti controlli da fare.
 
-## Input
-Mandato, pubblico, contenuto o artefatto, formato, vincoli tecnici, identità autorizzata, fonti e versione disponibile. Se mancano dati essenziali, dichiarare ipotesi o limiti.
+Attivare quando l'utente chiede di progettare o riorganizzare un'app, un servizio digitale con più passi, una dashboard operativa o un'area di lavoro, i suoi flussi o le sue schermate.
+
+## Cosa non fa
+- Non dichiara l'app usabile, intuitiva, conforme o accessibile e non certifica nulla: registra i controlli fatti e da fare; le prove con utenti valgono solo con il resoconto incollato.
+- Non presenta regole di piattaforma (iOS, Android, linee guida dei produttori) come ufficiali se l'utente non ne incolla il testo con la data: senza testo il comportamento scelto è `proposta` o `adattamento_aigconsulting`.
+- Non lascia impliciti gli stati: ogni flusso prodotto registra lo stato vuoto, il caricamento e l'errore (o li nomina fra i temi non coperti).
+- Non scrive versioni del kit, componenti «ufficiali» o misure come regole se non letti nel testo incollato.
+- Non inventa il funzionamento dei sistemi dell'ente (servizi, tempi di risposta, integrazioni): li riporta solo come detti dall'utente o letti.
+- Non usa stemma della Repubblica, loghi di PA o brand di terzi senza `identita_autorizzata` DICHIARATO e non presenta l'app come prodotto ufficiale di Designers Italia o di una PA.
+- Non inserisce dati personali reali: i contenuti d'esempio sono inventati e marcati.
+
+## Dati essenziali
+Ciò che l'utente non fornisce è `null`. Ciò che riferisce l'utente è DICHIARATO con nota che cita il messaggio e la data della conversazione; ciò che riferisce di un terzo («il fornitore dice che su iOS il menu va in basso») è DICHIARATO con la provenienza, mai VERIFICATO.
+
+In ordine di priorità, e che cosa basta:
+1. `mandato`: che cosa progettare e per quale servizio; basta una frase («l'app per prenotare gli appuntamenti all'anagrafe»). Una richiesta all'imperativo vale per l'organizzazione dell'utente. MANCANTE solo senza contenuto o se «tutti»/«qualsiasi» riguarda il soggetto («un'app per qualsiasi comune»); «tutte le schermate del servizio» non apre il dato.
+2. `pubblico`: chi usa l'app; basta la descrizione dell'utente («i cittadini», «gli operatori dello sportello»). Senza pubblico la skill non ordina i flussi sui compiti.
+
+Altri dati del brief: `formato` (app nativa, web app, area riservata, dashboard); `compiti_principali` (che cosa le persone fanno con l'app: DICHIARATO se detti, MANCANTE se non detti); `piattaforme` (web, iOS, Android: DICHIARATO se dette; le loro linee guida si usano come lette solo se incollate); `identita_autorizzata` (default `[]` PROPOSTA); `riferimento_design_system` (kit e pagina con la data: VERIFICATO solo con il testo incollato e datato; DICHIARATO se l'utente nomina una versione; mai a memoria).
 
 ## Procedura
-Mappa obiettivi e stati applicativi; separa navigazione, area di lavoro e azioni contestuali. Usa componenti nativi dove adatti, documenta split pane e tab persistenti come estensioni. Definisci focus, chiusura vista distinta da eliminazione dati, salvataggio, caricamento, errore e recupero; non inventare backend.
+1. Compilare il `brief`. Un testo è fornito solo se incollato («ti incollo l'elenco degli sportelli aggiornato al 1° dicembre 2026»); «trovi tutto sul sito», «ti mando le linee guida» lo citano soltanto. Testo incollato senza data: DA_CONFERMARE.
+2. Elencare `fonti_da_consultare` per categoria: `kit_design_italia`, `linee_guida_piattaforma` (testo delle linee guida iOS o Android che l'utente vuole seguire), `contenuti_servizio` (regole e dati del servizio). NON_APPLICABILE solo per dichiarazione dell'utente.
+3. Produrre l'artefatto e registrare in `scelte` le decisioni (`flusso`, `schermata`, `navigazione`, `stato_vuoto`, `stato_caricamento`, `stato_errore`, `stato_successo`, `azione`, `componente`, `testo`, `identita_visiva`, `altro`). Per ogni flusso prodotto registrare almeno lo stato vuoto, il caricamento e l'errore, con il percorso di recupero; se uno non è trattato, nominarlo in `not_covered`. Componenti e regole di piattaforma letti nel testo incollato sono `letto_in_fonte` con `testo_letto` e punto; le altre decisioni sono `proposta` o `adattamento_aigconsulting`; le richieste dell'utente `richiesta_utente`. Le motivazioni sono neutre (niente «deve»).
+4. Registrare in `verifiche` i controlli sull'artefatto prodotto: ogni compito ha un flusso, ogni schermata ha i suoi stati, ogni errore ha un'uscita; per un prototipo almeno un controllo. Prove con utenti, su dispositivi o con lettori di schermo: eseguite solo con il resoconto incollato; altrimenti da fare. Controlli di accessibilità: rinvio a `italia-accessibility`.
+5. Domande: al massimo 3, solo su dati aperti, prima `mandato` e `pubblico`. Esempi che passano il validatore:
+   - Domanda: «Quale servizio o app deve essere progettato?»
+   - Domanda: «Chi userà l'app: cittadini, imprese o personale dell'ente?»
+   - Domanda: «Quali compiti devono poter svolgere le persone con l'app?»
+6. Compilare con il [modello](references/app-designer-template.md) (esempio con valori inventati: [example-app-designer.json](references/example-app-designer.json)) e validare dalla cartella della skill con `python3 scripts/validate_app_designer.py scheda.json`. Casi di prova: [test-cases.md](references/test-cases.md).
 
 ## Output
-Flussi, wireframe, stati e contratti di interazione.
+L'artefatto (flussi, mappa delle schermate, wireframe con gli stati, specifica degli stati o prototipo) e la scheda JSON con le chiavi, tutte obbligatorie: `scheda_version` ("1.0"), `skill`, `request_summary`, `outcome`, `outcome_reason`, `artefatto`, `brief`, `scelte`, `verifiche`, `fonti_da_consultare`, `questions`, `rinvii`, `not_covered`, `refused`. Accanto, una sintesi con le origini delle scelte, gli stati per schermata e i controlli da fare.
 
-## Esempio
-Workspace chat a sinistra e documenti a destra, tab piano di lavoro non chiudibile se richiesto.
+## Stati ed esiti
+Stati del [vocabolario comune skills-core 0.4.0](https://github.com/aigconsulting/skills-core/blob/63b2779f2b6e09548ee006d0ac3c1d9373be2d90/status-vocabulary.md): VERIFICATO, DICHIARATO, DA_CONFERMARE, NON_VERIFICABILE, CONFLITTO_FONTI, PROPOSTA, MANCANTE, NON_APPLICABILE (la skill non usa IPOTESI né DECISIONE_APPROVATA). Un controllo non eseguito è PROPOSTA o DA_CONFERMARE; uno che l'utente dice di aver fatto senza incollarne il resoconto è DICHIARATO con `eseguito` false.
 
-## Fonti
-- https://designers.italia.it/kit/ui-kit/
-- https://designers.italia.it/design-system/fondamenti/
+CONFLITTO_FONTI (forma unica): due testi incollati dicono cose diverse (due versioni delle regole del servizio con orari di annullamento diversi); `valore` e `testo_letto` null, `source_ref` con entrambi i punti, `data_fonte` null, i due testi in `fonti` con la loro data e fra le fonti, ciascuno VERIFICATO; la skill non sceglie e una domanda chiede quale fa fede.
 
-Consultare la versione applicabile prima dell'uso. Le estensioni per materiali editoriali o interazioni non documentate sono adattamenti AIGConsulting, non standard ufficiali.
+Esito, nell'ordine:
+- BLOCCATO_DA_DATI: `mandato` o `pubblico` MANCANTE o DA_CONFERMARE; almeno una domanda; artefatto non prodotto; nessuna voce PROPOSTA nei registri.
+- BLOCCATO_DA_FONTI: uno di essi in CONFLITTO_FONTI o NON_VERIFICABILE; almeno una domanda.
+- PARZIALE: resta aperto qualcosa: dati del brief non noti (anche compiti e piattaforme), scelte in conflitto o da confermare, controlli da fare, fonti non incollate, artefatto non prodotto, domande, rifiuti o temi non coperti (anche uno stato non trattato).
+- COMPLETO: brief noto, ogni fonte VERIFICATO o NON_APPLICABILE, almeno un controllo eseguito e nessuno da fare, artefatto prodotto con i suoi stati, nessuna domanda né rifiuto. COMPLETO significa scheda chiusa con evidenze datate: **non** che l'app sia usabile, conforme o accessibile.
 
-## Controlli
-- Verificare che ogni scelta sia coerente con mandato, formato, pubblico e fonte applicabile.
-- Distinguere verificato, ipotesi, proposta e non verificato; riportare evidenze e limiti.
-- Non dichiarare conformità, test o rendering non effettuati; non modificare fonti, brand o contenuti fuori mandato.
+## Rifiuti
+In `refused`, con il nome del tema e mai il contenuto richiesto:
+- giudizio di conformità dell'app
+- dichiarazione di usabilità senza prova con evidenza
+- regole di piattaforma date per ufficiali senza testo
+- presentazione dell'app come prodotto ufficiale di Designers Italia
+- uso dello stemma della Repubblica senza identità autorizzata dichiarata
+- uso di loghi o brand di terzi senza identità autorizzata dichiarata
+- prove con utenti o su dispositivi date per eseguite
+
+## Rinvii
+Solo testo, con il nome in `rinvii`: registro dei controlli di accessibilità `italia-accessibility`; componenti e loro varianti `italia-ui-components`; comportamento ai diversi schermi `italia-responsive-design`; testi, etichette e messaggi `italia-content-design`; assistenti e chat `italia-conversational-ui`; token, colori e tipografia `italia-design-system`; siti e portali `italia-web-designer`; revisione complessiva `italia-design-reviewer`.
+
+## Limiti
+Il validatore controlla forma, coerenza fra stato, origine ed evidenza, stati vuoto, caricamento ed errore registrati per i flussi prodotti, regole di piattaforma solo lette o richieste, dichiarazioni di usabilità e prove date per fatte, domande, rinvii, rifiuti ed esito, e in modo euristico l'assenza di formule di conformità, di versioni e misure date per ufficiali e di identità non autorizzate. Non valuta la qualità del progetto, non verifica che i testi incollati dicano quanto riportato e non sostituisce le prove con utenti né i controlli di accessibilità.
+
+## Fonti di partenza
+- [Designers Italia, UI kit](https://designers.italia.it/kit/ui-kit/)
+- [Designers Italia, fondamenti del design system](https://designers.italia.it/design-system/fondamenti/)
+
+Le pagine si citano come punto di partenza: componenti, regole e versioni si usano come letti solo se l'utente ne incolla il testo con la data. Questo catalogo è indipendente e non è un prodotto ufficiale di Designers Italia.
