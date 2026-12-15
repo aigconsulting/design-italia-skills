@@ -63,7 +63,18 @@
     },
     {
       "name": "italia-content-design",
-      "path": "italia-content-design/SKILL.md"
+      "path": "italia-content-design/SKILL.md",
+      "version": "856ae54bb3bb",
+      "files": [
+        "SKILL.md",
+        "references/content-design-template.md",
+        "references/example-content-design.json",
+        "references/test-cases.md",
+        "scripts/check_skill.py",
+        "scripts/test_content_design.py",
+        "scripts/validate_content_design.py",
+        "scripts/validator_common.py"
+      ]
     },
     {
       "name": "italia-accessibility",
